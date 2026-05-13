@@ -1,0 +1,65 @@
+{
+  "id": "status-review",
+  "name": "Project / program status review",
+  "description": "Lightweight status update for an ongoing project or program. Reports progress, surfaces risks/blockers, names asks. Skips strategist (no thesis) and critic (low stakes).",
+  "when_to_use": [
+    "Recurring status meeting (weekly/biweekly/monthly) for a project or program.",
+    "Audience is a project sponsor or steering committee, not the full board.",
+    "Goal is updating, surfacing blockers, and getting unblocked — not persuading."
+  ],
+  "audience": "internal",
+  "default_length_pages": [4, 10],
+  "pipeline": {
+    "agents": ["researcher", "architect", "writer", "producer"],
+    "overrides": {
+      "researcher": { "web_research": "off", "focus": "company-self" },
+      "architect":  { "enforce_required_sequence": true }
+    }
+  },
+  "voice": {
+    "register": "governance-conversational",
+    "tense": "mixed",
+    "person": "first-plural",
+    "hedging": "moderate",
+    "cta": "soft",
+    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+  },
+  "structure": {
+    "required_sequence": [
+      { "slide_type": "cover",                 "count": 1, "position": "first" },
+      { "slide_type": "cross-cutting-insight", "count": [0, 1] },
+      { "slide_type": "workstream",            "count": [1, 2] },
+      { "slide_type": "stream-detail",         "count": [1, 4] },
+      { "slide_type": "timeline",              "count": [0, 1] },
+      { "slide_type": "close",                 "count": 1, "position": "last" }
+    ],
+    "allowed_slide_types": [
+      "cover", "cross-cutting-insight", "workstream", "stream-detail",
+      "timeline", "section-break", "close"
+    ],
+    "banned_slide_types": [
+      "mandate-restatement", "engagement-model", "compare-2col",
+      "phase-detail", "proof-grid"
+    ]
+  },
+  "data_artifacts": {
+    "tables_supported": true,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "relaxed",
+    "specificity_required_pages": "default",
+    "caveat_density": "relaxed"
+  },
+  "intake": {
+    "required": [
+      { "key": "project_name",   "prompt": "Project / program name?" },
+      { "key": "review_period",  "prompt": "Reporting period (week of, month, sprint #)?" }
+    ],
+    "optional": [
+      { "key": "blockers",       "prompt": "Open blockers needing decisions?" },
+      { "key": "ragstatus",      "prompt": "Overall RAG status?" }
+    ]
+  }
+}

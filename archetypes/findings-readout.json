@@ -1,0 +1,67 @@
+{
+  "id": "findings-readout",
+  "name": "Findings & recommendations readout",
+  "description": "Diagnostic readout after an assessment but before a paid engagement. Lays out what was assessed, what the consultant found, and recommended actions — without a defended thesis or an engagement-model pitch.",
+  "when_to_use": [
+    "Closing out a paid diagnostic / assessment phase.",
+    "Sharing findings with the client; recommendations may inform a follow-on proposal but this deck does not pitch one.",
+    "There are concrete findings backed by evidence, not arguments to defend."
+  ],
+  "audience": "external",
+  "default_length_pages": [12, 22],
+  "pipeline": {
+    "agents": ["researcher", "strategist", "architect", "writer", "critic", "producer"],
+    "overrides": {
+      "researcher": { "web_research": "gated", "focus": "client" },
+      "strategist": { "thesis_required": false, "stress_test_rounds": 1 },
+      "architect":  { "enforce_required_sequence": true },
+      "critic":     { "evidence_routing": "strict" }
+    }
+  },
+  "voice": {
+    "register": "analytical-neutral",
+    "tense": "past",
+    "person": "first-plural",
+    "hedging": "moderate",
+    "cta": "soft",
+    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+  },
+  "structure": {
+    "required_sequence": [
+      { "slide_type": "cover",                 "count": 1, "position": "first" },
+      { "slide_type": "mandate-restatement",   "count": 1 },
+      { "slide_type": "cross-cutting-insight", "count": [1, 4] },
+      { "slide_type": "workstream",            "count": [1, 3] },
+      { "slide_type": "stream-detail",         "count": [2, 8] },
+      { "slide_type": "compare-2col",          "count": [0, 3] },
+      { "slide_type": "proof-grid",            "count": [0, 2] },
+      { "slide_type": "close",                 "count": 1, "position": "last" }
+    ],
+    "allowed_slide_types": [
+      "cover", "mandate-restatement", "cross-cutting-insight",
+      "workstream", "stream-detail", "compare-2col", "proof-grid",
+      "timeline", "section-break", "close"
+    ],
+    "banned_slide_types": ["engagement-model"]
+  },
+  "data_artifacts": {
+    "tables_supported": true,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "strict",
+    "specificity_required_pages": "strict",
+    "caveat_density": "default"
+  },
+  "intake": {
+    "required": [
+      { "key": "client_name",        "prompt": "Who is the client?" },
+      { "key": "assessment_scope",   "prompt": "What was assessed? (one sentence)" }
+    ],
+    "optional": [
+      { "key": "assessment_period",  "prompt": "Over what period was the assessment run?" },
+      { "key": "follow_on_intended", "prompt": "Will a paid follow-on engagement be discussed in this meeting?" }
+    ]
+  }
+}

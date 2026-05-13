@@ -1,0 +1,68 @@
+{
+  "id": "strategy-planning",
+  "name": "Strategy / annual planning",
+  "description": "Forward-looking strategic plan or annual planning deck. Multi-horizon, framework-driven, sets direction for the next 12-36 months.",
+  "when_to_use": [
+    "Annual planning cycle, three-year strategy review, or strategic offsite.",
+    "Audience is leadership team or extended leadership; not investors.",
+    "Goal is alignment and direction-setting, not approval of a specific transaction."
+  ],
+  "audience": "internal",
+  "default_length_pages": [15, 28],
+  "pipeline": {
+    "agents": ["researcher", "strategist", "architect", "writer", "critic", "producer"],
+    "overrides": {
+      "researcher": { "web_research": "encouraged", "focus": "mixed" },
+      "strategist": { "thesis_required": true, "stress_test_rounds": 1 },
+      "architect":  { "enforce_required_sequence": true },
+      "critic":     { "evidence_routing": "default" }
+    }
+  },
+  "voice": {
+    "register": "analytical-formal",
+    "tense": "future",
+    "person": "first-plural",
+    "hedging": "moderate",
+    "cta": "explicit",
+    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+  },
+  "structure": {
+    "required_sequence": [
+      { "slide_type": "cover",                 "count": 1, "position": "first" },
+      { "slide_type": "cross-cutting-insight", "count": [1, 3] },
+      { "slide_type": "compare-2col",          "count": [0, 3] },
+      { "slide_type": "workstream",            "count": [1, 4] },
+      { "slide_type": "stream-detail",         "count": [2, 8] },
+      { "slide_type": "timeline",              "count": [0, 2] },
+      { "slide_type": "phase-detail",          "count": [0, 4] },
+      { "slide_type": "section-break",         "count": [0, 4] },
+      { "slide_type": "close",                 "count": 1, "position": "last" }
+    ],
+    "allowed_slide_types": [
+      "cover", "cross-cutting-insight", "compare-2col", "workstream",
+      "stream-detail", "timeline", "phase-detail", "proof-grid",
+      "section-break", "close"
+    ],
+    "banned_slide_types": ["mandate-restatement", "engagement-model"]
+  },
+  "data_artifacts": {
+    "tables_supported": true,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "default",
+    "specificity_required_pages": "strict",
+    "caveat_density": "default"
+  },
+  "intake": {
+    "required": [
+      { "key": "org_unit",       "prompt": "Which organization or unit is planning?" },
+      { "key": "horizon_years",  "prompt": "Planning horizon in years (1, 3, 5)?" }
+    ],
+    "optional": [
+      { "key": "ratifying_body", "prompt": "Who needs to ratify the plan?" },
+      { "key": "anchor_metrics", "prompt": "Anchor metrics or OKRs the plan should ladder to?" }
+    ]
+  }
+}

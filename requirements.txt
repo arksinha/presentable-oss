@@ -1,0 +1,9 @@
+# Render + validation pipeline
+jinja2>=3.1
+jsonschema>=4.0
+playwright>=1.40
+Pillow>=10.0
+
+# PPTX subsystem (added 2026-05-03)
+python-pptx==0.6.23
+fontTools>=4.50

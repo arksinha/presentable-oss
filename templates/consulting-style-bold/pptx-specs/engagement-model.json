@@ -1,0 +1,194 @@
+{
+  "slide_type": "engagement-model",
+  "library": "consulting-style-bold",
+  "page_size_px": {
+    "w": 1920,
+    "h": 1080
+  },
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "page-logo",
+      "kind": "image",
+      "rect_px": {
+        "x": 1570.0,
+        "y": 64.0,
+        "w": 230.0,
+        "h": 43.19
+      }
+    },
+    {
+      "id": "page-kicker",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 60.0,
+        "w": 1680.0,
+        "h": 43.0
+      },
+      "text": {
+        "value": "How we would work",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h3",
+        "size_pt": 19.5,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 120.0
+      }
+    },
+    {
+      "id": "page-header-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 123.0,
+        "w": 1680.0,
+        "h": 1.5
+      },
+      "fill_token": "rule-strong"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 144.5,
+        "w": 1680.0,
+        "h": 21.0
+      },
+      "text": {
+        "value": "06 / HOW WE WOULD WORK",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 10.5,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.28,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "engagement-headline",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 210.0,
+        "w": 1500.0,
+        "h": 132.16
+      },
+      "text": {
+        "value": "Ten weeks, four phases, one co-led team \u2014 a defensible FY27 pick by end of Q2.",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h2",
+        "size_pt": 42.0,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 118.0
+      }
+    },
+    {
+      "id": "phase-grid",
+      "kind": "object-list",
+      "rect_px": {
+        "x": 120.0,
+        "y": 386.16,
+        "w": 1680.0,
+        "h": 518.95
+      },
+      "layout": {
+        "cols": 4,
+        "gap_px": 28,
+        "max_items": 4
+      },
+      "item_template": []
+    },
+    {
+      "id": "team-summary",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 941.11,
+        "w": 1500.0,
+        "h": 42.89
+      },
+      "text": {
+        "value": "1 partner at 0.3 FTE \u00b7 2 EMs and 3 associates at 1.0 FTE each \u00b7 6.3 FTE total, co-led with the Halcyon strategy lead.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Decks built for decisions",
+        "color_token": "ink",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "style": "italic",
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 680.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Strictly Private & Confidential",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1240.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "10 / 12",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "weight": 500,
+        "letter_spacing_em": 0.04,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

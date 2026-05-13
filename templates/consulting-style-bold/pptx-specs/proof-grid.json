@@ -1,0 +1,256 @@
+{
+  "slide_type": "proof-grid",
+  "library": "consulting-style-bold",
+  "page_size_px": {
+    "w": 1920,
+    "h": 1080
+  },
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "page-logo",
+      "kind": "image",
+      "rect_px": {
+        "x": 1570.0,
+        "y": 64.0,
+        "w": 230.0,
+        "h": 43.19
+      }
+    },
+    {
+      "id": "page-kicker",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 60.0,
+        "w": 1680.0,
+        "h": 43.0
+      },
+      "text": {
+        "value": "Six streams",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h3",
+        "size_pt": 19.5,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 120.0
+      }
+    },
+    {
+      "id": "page-header-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 123.0,
+        "w": 1680.0,
+        "h": 1.5
+      },
+      "fill_token": "rule-strong"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 144.5,
+        "w": 1680.0,
+        "h": 21.0
+      },
+      "text": {
+        "value": "05 / SIX STREAMS",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 10.5,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.28,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pg-headline",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 190.0,
+        "w": 1500.0,
+        "h": 127.66
+      },
+      "text": {
+        "value": "Six streams, two priorities \u2014 what the reset actually touches.",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h2",
+        "size_pt": 42.0,
+        "weight": 700,
+        "letter_spacing_em": -0.014,
+        "leading_pct": 114.0
+      }
+    },
+    {
+      "id": "pg-intro",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 341.66,
+        "w": 1280.0,
+        "h": 55.78
+      },
+      "text": {
+        "value": "Every stream has a named owner on our side and a counterpart at Halcyon. The first two streams move in Q2; the other four run in parallel from Q3 on a shared cadence.",
+        "color_token": "ink-muted",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "pg-grid",
+      "kind": "object-list",
+      "rect_px": {
+        "x": 120.0,
+        "y": 441.44,
+        "w": 1680.0,
+        "h": 452.78
+      },
+      "layout": {
+        "cols": 3,
+        "gap_px": 28.0,
+        "max_items": 6
+      },
+      "item_template": [
+        {
+          "id": "pg-tile",
+          "kind": "rect",
+          "rect_px": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 541.33,
+            "h": 212.39
+          },
+          "fill_token": "bg"
+        }
+      ]
+    },
+    {
+      "id": "pg-closing",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 894.22,
+        "w": 1680.0,
+        "h": 108.69
+      },
+      "fill_token": "accent"
+    },
+    {
+      "id": "pg-closing-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 156.0,
+        "y": 928.22,
+        "w": 220.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Our point of view",
+        "color_token": "bg",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "weight": 700,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.16,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pg-closing-body",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 416.0,
+        "y": 922.22,
+        "w": 1300.0,
+        "h": 52.69
+      },
+      "text": {
+        "value": "Streams are sequenced around one decision: which motion gets compounding investment in FY27. The first two change the answer; the other four make the answer sustainable.",
+        "color_token": "bg",
+        "font_family_token": "body",
+        "size_token": "meta-value",
+        "size_pt": 12.75,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Decks built for decisions",
+        "color_token": "ink",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "style": "italic",
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 680.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Strictly Private & Confidential",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1240.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "07 / 12",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "weight": 500,
+        "letter_spacing_em": 0.04,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

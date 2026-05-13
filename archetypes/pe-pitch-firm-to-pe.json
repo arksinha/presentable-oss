@@ -1,0 +1,68 @@
+{
+  "id": "pe-pitch-firm-to-pe",
+  "name": "PE pitch (firm raising from PE)",
+  "description": "Firm pitching itself to PE for growth capital, recap, secondary, or buyout. Closer to investor-pitch than to a CIM/teaser; emphasizes firm story, moat, and founder/management role going forward.",
+  "when_to_use": [
+    "Firm seeking PE investment (growth, recap, secondary, or strategic buyout).",
+    "Audience is professional PE investors (mid-market or growth equity).",
+    "There is a specific transaction shape being proposed (use of proceeds, ownership split, hold period)."
+  ],
+  "audience": "external",
+  "default_length_pages": [12, 18],
+  "pipeline": {
+    "agents": ["researcher", "strategist", "architect", "writer", "critic", "producer"],
+    "overrides": {
+      "researcher": { "web_research": "encouraged", "focus": "company-self" },
+      "strategist": { "thesis_required": true, "stress_test_rounds": 2 },
+      "architect":  { "enforce_required_sequence": true },
+      "critic":     { "evidence_routing": "strict" }
+    }
+  },
+  "voice": {
+    "register": "confident-positioning",
+    "tense": "present",
+    "person": "first-plural",
+    "hedging": "moderate",
+    "cta": "explicit",
+    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+  },
+  "structure": {
+    "required_sequence": [
+      { "slide_type": "cover",                 "count": 1, "position": "first" },
+      { "slide_type": "cross-cutting-insight", "count": [1, 2] },
+      { "slide_type": "workstream",            "count": [1, 2] },
+      { "slide_type": "compare-2col",          "count": [0, 2] },
+      { "slide_type": "timeline",              "count": [0, 1] },
+      { "slide_type": "proof-grid",            "count": [1, 2] },
+      { "slide_type": "stream-detail",         "count": [0, 4] },
+      { "slide_type": "close",                 "count": 1, "position": "last" }
+    ],
+    "allowed_slide_types": [
+      "cover", "cross-cutting-insight", "workstream", "compare-2col",
+      "timeline", "proof-grid", "stream-detail", "section-break", "close"
+    ],
+    "banned_slide_types": ["mandate-restatement", "engagement-model"]
+  },
+  "data_artifacts": {
+    "tables_supported": true,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "strict",
+    "specificity_required_pages": "strict",
+    "caveat_density": "default"
+  },
+  "intake": {
+    "required": [
+      { "key": "firm_name",        "prompt": "Which firm is raising?" },
+      { "key": "transaction_shape","prompt": "Transaction shape (growth equity / recap / secondary / buyout)?" },
+      { "key": "ask_amount",       "prompt": "How much are you raising? (USD, range OK)" }
+    ],
+    "optional": [
+      { "key": "target_pe_segment","prompt": "Target PE segment (mid-market / growth / sector specialist)?" },
+      { "key": "ebitda_range",     "prompt": "Current EBITDA range (USD)?" },
+      { "key": "competitive_processes", "prompt": "Are there competitive processes the deck must address?" }
+    ]
+  }
+}

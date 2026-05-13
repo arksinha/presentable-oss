@@ -1,0 +1,66 @@
+{
+  "id": "qbr",
+  "name": "Quarterly business review (QBR)",
+  "description": "Cross-functional quarterly review of progress against goals, with metrics, wins, blockers, and asks. Broader than a status update, narrower than a board deck.",
+  "when_to_use": [
+    "Quarterly review with executive leadership or a major customer.",
+    "Audience expects a structured walkthrough of metrics + commentary.",
+    "There are decisions or asks tied to the next quarter."
+  ],
+  "audience": "internal",
+  "default_length_pages": [10, 20],
+  "pipeline": {
+    "agents": ["researcher", "architect", "writer", "critic", "producer"],
+    "overrides": {
+      "researcher": { "web_research": "off", "focus": "company-self" },
+      "architect":  { "enforce_required_sequence": true },
+      "critic":     { "evidence_routing": "default" }
+    }
+  },
+  "voice": {
+    "register": "governance-conversational",
+    "tense": "mixed",
+    "person": "first-plural",
+    "hedging": "moderate",
+    "cta": "soft",
+    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+  },
+  "structure": {
+    "required_sequence": [
+      { "slide_type": "cover",                 "count": 1, "position": "first" },
+      { "slide_type": "cross-cutting-insight", "count": [1, 2] },
+      { "slide_type": "workstream",            "count": [1, 3] },
+      { "slide_type": "stream-detail",         "count": [2, 6] },
+      { "slide_type": "compare-2col",          "count": [0, 2] },
+      { "slide_type": "timeline",              "count": [0, 1] },
+      { "slide_type": "close",                 "count": 1, "position": "last" }
+    ],
+    "allowed_slide_types": [
+      "cover", "cross-cutting-insight", "workstream", "stream-detail",
+      "compare-2col", "timeline", "section-break", "close"
+    ],
+    "banned_slide_types": [
+      "mandate-restatement", "engagement-model", "phase-detail"
+    ]
+  },
+  "data_artifacts": {
+    "tables_supported": true,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "default",
+    "specificity_required_pages": "strict",
+    "caveat_density": "relaxed"
+  },
+  "intake": {
+    "required": [
+      { "key": "review_period", "prompt": "Which period is being reviewed? (Q3 FY26, etc.)" },
+      { "key": "audience_role", "prompt": "Audience role (exec team, customer, partner)?" }
+    ],
+    "optional": [
+      { "key": "headline_metric", "prompt": "Headline metric the review hangs on?" },
+      { "key": "blockers_to_surface", "prompt": "Blockers that need exec attention?" }
+    ]
+  }
+}

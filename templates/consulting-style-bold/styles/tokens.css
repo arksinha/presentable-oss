@@ -1,0 +1,55 @@
+:root {
+  /* Palette */
+  --color-ink: #0E1626;
+  --color-ink-muted: #5A6A85;
+  --color-rule: #E8ECF1;
+  --color-rule-strong: #B8C2D0;
+  --color-bg: #FFFFFF;
+  --color-accent: #0B1A2E;
+  --color-warm: #C9A661;
+  --color-accent-tint: #F4F0E6;
+  --color-accent-dark: #0B1A2E;
+
+  /* Typography families */
+  --font-heading: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-metadata: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Type scale */
+  --text-h1: 64px;
+  --text-h2: 56px;
+  --text-h3: 26px;
+  --text-display: 72px;
+  --text-subtitle-large: 24px;
+  --text-subtitle: 22px;
+  --text-body-large: 20px;
+  --text-body: 18px;
+  --text-meta-value: 17px;
+  --text-body-medium: 16px;
+  --text-body-small: 15px;
+  --text-body-tiny: 13px;
+  --text-section-marker: 14px;
+  --text-section-label: 12px;
+  --text-label: 11px;
+  --text-metadata: 12px;
+  --text-page-kicker: 26px;
+
+  /* Page geometry */
+  --page-width: 1920px;
+  --page-height: 1080px;
+  --margin-top: 96px;
+  --margin-bottom: 96px;
+  --margin-left: 120px;
+  --margin-right: 120px;
+  --content-width: 1680px;
+  --content-height: 888px;
+
+  /* Grid */
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+
+  /* Detail */
+  --metadata-tracking: 0.16em;
+  --section-tracking: 0.28em;
+  --rule-weight: 1px;
+}

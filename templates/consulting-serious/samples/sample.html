@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deck</title>
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+:root {
+  /* Palette */
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #6b6b6b;
+  --color-rule: #d4d4d4;
+  --color-bg: #fdfdfc;
+  --color-accent: #1a2847;       /* deeper navy */
+  --color-warm: #c97b4a;         /* used sparingly — exactly 3 places */
+  --color-accent-tint: #eef0f4;  /* light navy tint — commentary bands */
+  --color-accent-dark: #0f1a2e;  /* section-break backgrounds */
+
+  /* Typography families */
+  --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-metadata: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Type scale */
+  --text-h1: 48px;
+  --text-h2: 32px;
+  --text-h3: 22px;
+  --text-body: 18px;             /* prose body — sized for slide viewing */
+  --text-body-small: 15px;       /* dense list contexts where 18 would wrap */
+  --text-section-marker: 13px;   /* top-left section marker */
+  --text-section-label: 13px;    /* column / zone labels (EVIDENCE, WHO WE ENGAGE, etc.) */
+  --text-label: 12px;            /* in-page tile-level category tags (STREAM 01, PHASE 0) */
+  --text-metadata: 11px;         /* footer + contact line */
+
+  /* Page geometry */
+  --page-width: 1920px;
+  --page-height: 1080px;
+  --margin-top: 96px;
+  --margin-bottom: 96px;
+  --margin-left: 120px;
+  --margin-right: 120px;
+  --content-width: 1680px;   /* page-width − margin-left − margin-right */
+  --content-height: 888px;   /* page-height − margin-top − margin-bottom */
+
+  /* Grid */
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+
+  /* Detail */
+  --metadata-tracking: 0.14em;
+  --section-tracking: 0.24em;  /* wider tracking for top-left section marker */
+  --rule-weight: 1px;
+}
+
+/* Self-hosted fonts — variable WOFF2.
+   Paths are relative to this stylesheet. render.py rewrites them to
+   absolute file:// URLs when inlining so Playwright can resolve them.
+
+   IMPORTANT — do not convert TTF to WOFF2 when adding fonts here.
+   Download the pre-produced WOFF2 files from Google Fonts' CDN directly.
+   Conversion via fontTools + brotli has produced WOFF2 files with
+   broken cmap tables in the past: visual rendering looks correct but
+   PDF text extraction produces garbled output. Google Fonts' CDN
+   ships cmap-correct WOFF2 files. If Google Fonts doesn't host the
+   family, find another distribution of a pre-built WOFF2 — never
+   convert locally. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("file:///Users/anuragsinha/presentation/templates/consulting-serious/assets/fonts/InterVariable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("file:///Users/anuragsinha/presentation/templates/consulting-serious/assets/fonts/InterVariable-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("file:///Users/anuragsinha/presentation/templates/consulting-serious/assets/fonts/SourceSerif4.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("file:///Users/anuragsinha/presentation/templates/consulting-serious/assets/fonts/SourceSerif4-Italic.woff2") format("woff2");
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Color preservation in print/PDF */
+* {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Ligatures disabled globally. Headless Chromium's PDF text-layer
+     generation loses underlying Unicode codepoints when ligatures form,
+     even with correctly-encoded WOFF2 fonts. Visual cost is minimal at
+     display sizes. Do not re-enable unless PDF rendering pipeline changes.
+     Keep kerning on; disable common (liga), contextual (clig), and
+     discretionary (dlig) ligatures. Leave calt (contextual alternates)
+     alone — that's shaping, not a ligature issue. */
+  font-feature-settings: "kern" 1, "liga" 0, "clig" 0, "dlig" 0;
+  font-variant-ligatures: none;
+  font-optical-sizing: auto;
+  text-rendering: auto;
+}
+
+/* Page container — one per slide */
+.page {
+  position: relative;
+  width: var(--page-width);
+  height: var(--page-height);
+  padding: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+  background: var(--color-bg);
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.page-body {
+  position: relative;
+  width: var(--content-width);
+  height: var(--content-height);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Headings */
+h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1);
+  font-weight: 350;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  color: var(--color-ink);
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.006em;
+  color: var(--color-accent);
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: 450;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+/* Body prose */
+p {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+p + p {
+  margin-top: 14px;
+}
+
+/* Lists */
+ul, ol {
+  list-style: none;
+}
+
+/* Hairline rule */
+.hairline {
+  border: 0;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  margin: 16px 0;
+}
+
+/* Metadata / small-caps label style */
+.meta-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+@media print {
+  html, body { background: var(--color-bg); }
+}
+
+/* ==================================================
+   Shared components: section number, footer
+   ================================================== */
+
+.section-number {
+  position: absolute;
+  top: var(--margin-top);
+  left: var(--margin-left);
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-marker);
+  font-weight: 600;
+  letter-spacing: var(--section-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.page-footer {
+  position: absolute;
+  left: var(--margin-left);
+  right: var(--margin-right);
+  bottom: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 400;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding-top: 12px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+}
+
+.footer-zone { flex: 1 1 0; }
+.footer-left { text-align: left; }
+.footer-center { text-align: center; }
+.footer-right { text-align: right; }
+
+/* ==================================================
+   1. Cover
+   ================================================== */
+
+.page-cover {
+  background: var(--color-bg);
+}
+
+.page-cover .page-body {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  row-gap: 28px;
+}
+
+.cover-title {
+  align-self: end;
+  font-family: var(--font-heading);
+  font-size: 72px;
+  font-weight: 350;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  color: var(--color-ink);
+  max-width: 1500px;
+}
+
+.cover-subtitle {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+  max-width: 1200px;
+}
+
+.cover-metadata-strip {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  column-gap: 72px;
+  padding-top: 28px;
+  margin-top: 8px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  align-items: start;
+}
+
+.cover-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cover-meta-label {
+  font-family: var(--font-metadata);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.cover-meta-value {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+/* First warm-accent appearance: firm name on cover. */
+.cover-meta-firm .cover-meta-value {
+  color: var(--color-warm);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.002em;
+}
+
+/* ==================================================
+   2. Mandate restatement
+   ================================================== */
+
+.mandate-headline {
+  max-width: 1500px;
+  margin-top: 32px;
+  margin-bottom: 56px;
+}
+
+.mandate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  column-gap: 64px;
+  flex: 1 1 auto;
+  align-items: start;
+}
+
+.mandate-body {
+  max-width: 1040px;
+}
+
+.mandate-body p {
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.mandate-citation {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  font-family: var(--font-metadata);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-muted);
+}
+
+.mandate-pullquote {
+  border-left: 2px solid var(--color-accent);
+  padding: 8px 0 8px 24px;
+}
+
+.mandate-pullquote blockquote {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.42;
+  color: var(--color-ink);
+}
+
+.mandate-pullquote cite {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  font-style: normal;
+}
+
+/* ==================================================
+   3. Workstream
+   ================================================== */
+
+.ws-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 36px;
+}
+
+.ws-body {
+  max-width: 1280px;
+  flex: 1 1 auto;
+}
+
+.ws-body p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.ws-evidence {
+  margin-top: auto;
+  padding: 4px 0 4px 22px;
+  border-left: 2px solid var(--color-accent);
+  max-width: 1500px;
+}
+
+.evidence-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.evidence-list li {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.evidence-list li::before {
+  content: "—";
+  color: var(--color-ink-muted);
+  flex-shrink: 0;
+}
+
+.evidence-claim { color: var(--color-ink); font-size: 13px; }
+.evidence-citation {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--color-ink-muted);
+  margin-left: 8px;
+  letter-spacing: 0.01em;
+}
+
+/* ==================================================
+   4. Compare 2-col
+   ================================================== */
+
+.compare-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.compare-framing {
+  max-width: 1300px;
+  color: var(--color-ink-muted);
+  font-size: 16px;
+  line-height: 1.55;
+  margin-bottom: 44px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  column-gap: 56px;
+  flex: 1 1 auto;
+}
+
+.compare-divider {
+  width: 1px;
+  background: var(--color-rule);
+}
+
+.compare-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.compare-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+}
+
+.compare-body p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+/* ==================================================
+   5. Timeline
+   ================================================== */
+
+.timeline-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.timeline-intro {
+  max-width: 1300px;
+  color: var(--color-ink-muted);
+  font-size: 16px;
+  line-height: 1.55;
+  margin-bottom: 56px;
+}
+
+.timeline-horizontal {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 28px;
+  position: relative;
+  padding-top: 40px;
+  flex: 0 0 auto;
+}
+
+.timeline-horizontal::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(26, 40, 71, 0.25);  /* accent at low opacity */
+}
+
+.timeline-horizontal .milestone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding-top: 26px;
+  padding-right: 16px;
+}
+
+.timeline-horizontal .milestone::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+.milestone-period {
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.milestone-label {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 450;
+  color: var(--color-ink);
+  line-height: 1.22;
+  margin-bottom: 10px;
+}
+
+.milestone-description {
+  font-size: var(--text-body);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.timeline-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 24px;
+  border-left: var(--rule-weight) solid var(--color-rule);
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.timeline-vertical .milestone {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  column-gap: 40px;
+  align-items: start;
+  position: relative;
+  padding-left: 8px;
+}
+
+.timeline-vertical .milestone::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+.timeline-vertical .milestone-period {
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.timeline-vertical .milestone-body > .milestone-label {
+  margin-bottom: 6px;
+}
+
+/* ==================================================
+   6. Cross-cutting insight
+   ================================================== */
+
+.insight-frame {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  row-gap: 96px;
+  align-content: center;
+  justify-items: start;
+  height: 100%;
+  padding: 72px 0;
+}
+
+.insight-headline {
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+  max-width: 1500px;
+}
+
+.insight-body {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+  max-width: 1320px;
+}
+
+.insight-support {
+  width: 100%;
+  align-self: end;
+  padding-top: 44px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+}
+
+.insight-support-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 80px;
+}
+
+.insight-support-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 80px;
+  row-gap: 36px;
+}
+
+.insight-support-item {
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-ink);
+  padding-right: 8px;
+}
+
+.insight-support-item::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--color-accent);
+  margin-bottom: 14px;
+}
+
+/* ==================================================
+   7. Engagement model
+   ================================================== */
+
+.engagement-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 44px;
+}
+
+.phase-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 28px;
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+
+.phase {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 18px;
+  border-left: 2px solid var(--color-accent);
+}
+
+.phase-name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 450;
+  color: var(--color-accent);
+  line-height: 1.22;
+}
+
+.phase-duration {
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-bottom: 10px;
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+}
+
+.phase-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phase-block-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.phase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phase-list li {
+  font-size: var(--text-body-small);
+  line-height: 1.45;
+  color: var(--color-ink);
+  padding-left: 22px;
+  position: relative;
+}
+
+.phase-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+}
+
+.team-summary {
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-ink);
+  max-width: 1500px;
+}
+
+/* ==================================================
+   8. Close
+   ================================================== */
+
+.page-close .page-body {
+  justify-content: flex-end;
+}
+
+.close-frame {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  row-gap: 28px;
+  padding-bottom: 72px;
+}
+
+.close-headline {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  max-width: 1500px;
+}
+
+.close-body {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  max-width: 1200px;
+}
+
+.close-next-step {
+  padding: 22px 28px;
+  border-left: 2px solid var(--color-accent);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-ink);
+  max-width: 1300px;
+  background: var(--color-accent-tint);
+}
+
+.close-signoff {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+/* Second warm-accent appearance: firm name at close. */
+.close-firmmark {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--color-warm);
+  letter-spacing: -0.002em;
+}
+
+.close-contact {
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* ==================================================
+   9. Proof grid
+   ================================================== */
+
+.pg-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 18px;
+}
+
+.pg-intro {
+  max-width: 1200px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  margin-bottom: 44px;
+}
+
+.pg-grid {
+  display: grid;
+  gap: 36px 40px;
+  flex: 1 1 auto;
+  align-content: start;
+}
+
+.pg-grid-3,
+.pg-grid-6 { grid-template-columns: repeat(3, 1fr); }
+.pg-grid-4 { grid-template-columns: repeat(2, 1fr); }
+.pg-grid-5 { grid-template-columns: repeat(3, 1fr); }
+
+.pg-tile {
+  display: flex;
+  flex-direction: column;
+  padding-top: 18px;
+  padding-right: 16px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  gap: 10px;
+}
+
+.pg-tile-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.pg-tile-heading {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 450;
+  line-height: 1.22;
+  color: var(--color-ink);
+  margin-bottom: 2px;
+}
+
+.pg-tile-body {
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  max-width: 520px;
+}
+
+.pg-closing {
+  margin-top: 32px;
+  padding: 22px 28px 22px 24px;
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-accent-tint);
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  column-gap: 40px;
+  align-items: baseline;
+}
+
+.pg-closing-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.pg-closing-body {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  max-width: 1200px;
+}
+
+/* ==================================================
+   10. Stream detail
+   ================================================== */
+
+.sd-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 14px;
+}
+
+.sd-subhead {
+  max-width: 1280px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  margin-bottom: 48px;
+}
+
+.sd-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 72px;
+  flex: 1 1 auto;
+  align-items: start;
+}
+
+.sd-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.sd-col-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+}
+
+.sd-points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sd-points li {
+  position: relative;
+  padding-left: 24px;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.sd-points li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-ink-muted);
+}
+
+.sd-right-body p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  max-width: 720px;
+}
+
+.sd-questions {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+}
+
+.sd-questions-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 14px;
+}
+
+.sd-questions-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 56px;
+  row-gap: 10px;
+}
+
+.sd-questions-list li {
+  position: relative;
+  padding-left: 28px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.sd-questions-list li::before {
+  content: "?";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+/* ==================================================
+   11. Phase detail
+   ================================================== */
+
+.pd-header {
+  display: flex;
+  align-items: baseline;
+  gap: 36px;
+  margin-top: 28px;
+  margin-bottom: 36px;
+}
+
+/* Warm accent (--color-warm) is reserved for wayfinding elements only:
+   cover firm mark, section-break section number, close firm mark,
+   and phase-detail phase chips. Do not use warm for body emphasis,
+   headlines, or decoration. */
+.pd-label {
+  font-family: var(--font-metadata);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--color-warm);
+  padding: 10px 18px;
+}
+
+.pd-name {
+  /* inherits h2 defaults: Source Serif 4, 32px, weight 600, navy */
+  max-width: 1400px;
+}
+
+.pd-metadata {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 40px;
+  padding: 20px 28px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+  background: rgba(26, 40, 71, 0.04);
+  margin-bottom: 44px;
+}
+
+.pd-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pd-meta-key {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.pd-meta-value {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.35;
+}
+
+.pd-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 72px;
+  flex: 1 1 auto;
+  align-items: start;
+}
+
+.pd-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.pd-col-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+}
+
+.pd-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pd-points li {
+  position: relative;
+  padding-left: 24px;
+  font-size: var(--text-body-small);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.pd-points li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+}
+
+/* ==================================================
+   12. Section break — full-bleed dark navy page.
+   This page IS the section marker. Its template
+   suppresses the top-left .section-number marker
+   and the standard footer.
+   ================================================== */
+
+.page-section-break {
+  background: var(--color-accent-dark);
+  color: #f3f0ea;
+}
+
+.page-section-break .page-body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  row-gap: 64px;
+  height: 100%;
+}
+
+/* Third warm-accent appearance: section-break "PART TWO" label. */
+.sb-number {
+  font-family: var(--font-metadata);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-warm);
+  padding-top: 4px;
+}
+
+.sb-title-block {
+  align-self: end;
+  max-width: 1500px;
+}
+
+.sb-title {
+  font-family: var(--font-heading);
+  font-size: 72px;
+  font-weight: 350;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  color: #f3f0ea;
+  margin-bottom: 28px;
+}
+
+.sb-framing {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 24px;
+  line-height: 1.45;
+  color: #a8b0be;
+  max-width: 1200px;
+}
+
+.sb-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(243, 240, 234, 0.18);
+  max-width: 900px;
+}
+
+.sb-preview li {
+  font-family: var(--font-metadata);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a8b0be;
+  padding-left: 20px;
+  position: relative;
+}
+
+.sb-preview li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  font-size: 16px;
+  color: #a8b0be;
+}
+
+</style>
+</head>
+<body>
+<section class="page page-cover" data-slide-type="cover">
+  <main class="page-body">
+<h1 class="cover-title">From $180M to $500M — the second act for Halcyon without breaking the product</h1>
+<p class="cover-subtitle">A go-to-market reset — prepared for the Halcyon April leadership offsite</p>
+<div class="cover-metadata-strip">
+  <div class="cover-meta-item">
+    <span class="cover-meta-label">Prepared for</span>
+    <span class="cover-meta-value">Halcyon Systems</span>
+  </div>
+  <div class="cover-meta-item cover-meta-firm">
+    <span class="cover-meta-label">Prepared by</span>
+    <span class="cover-meta-value">Meridian Partners</span>
+  </div>
+  <div class="cover-meta-item">
+    <span class="cover-meta-label">Date</span>
+    <span class="cover-meta-value">April 30, 2026</span>
+  </div>
+</div>
+  </main>
+</section>
+<section class="page page-mandate" data-slide-type="mandate-restatement">
+    <div class="section-number">01 / MANDATE</div>
+  <main class="page-body">
+<h2 class="mandate-headline">A ten-week diagnostic: where the next $100M of ARR comes from, and how fast it banks.</h2>
+<div class="mandate-grid">
+  <div class="mandate-body">
+    <p>You asked us to pressure-test the FY27 plan. The board believes mid-market is the growth engine. The CRO believes enterprise is. The product team thinks both assumptions miss the unit-economics story underneath.</p>
+    <p>The ask is specific — by end of Q2, a defensible pick, a sequenced plan, and a team you can greenlight in the same meeting.</p>
+    <div class="mandate-citation">[from-file: halcyon-rfp-2026-03.pdf · §2.1]</div>
+  </div>
+  <aside class="mandate-pullquote">
+    <blockquote>&ldquo;We&#39;ve been growing, but the mix is drifting, enterprise CAC is climbing, and mid-market churn surprised us in Q4. Before we re-bet, we need a clear-eyed read on where the next hundred actually comes from.&rdquo;</blockquote>
+    <cite>Halcyon Q1 board update, 2026-02-18</cite>
+  </aside>
+</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">2 / 12</span>
+    </footer>
+</section>
+<section class="page page-workstream" data-slide-type="workstream">
+    <div class="section-number">02 / WHERE TO PLAY</div>
+  <main class="page-body">
+<h2 class="ws-headline">Mid-market is the growth engine, not enterprise — the gap widens when you weight for retention.</h2>
+<div class="ws-body">
+  <p>The story the CRO tells is straightforward: enterprise deals are larger, so enterprise compounds faster. The math only works if you look at new ARR and ignore the rest.</p>
+  <p>Layer in net retention, expansion velocity, and acquisition cost, and the picture inverts. Mid-market accounts expand — they double seats within a year in the cohorts we reviewed — while enterprise accounts compress on renewal. The FY25 numbers tell it cleanly: mid-market NDR ran 127% against enterprise at 108%, and enterprise CAC grew 41% on flat win rates.</p>
+  <p>The strategic question isn&#39;t whether to keep selling enterprise. It&#39;s how much to feed the motion before it starves the engine that&#39;s already working.</p>
+</div>
+<div class="ws-evidence">
+  <div class="evidence-label">Evidence</div>
+  <ul class="evidence-list">
+    <li><span><span class="evidence-claim">Mid-market NDR ran 127% versus enterprise 108% in FY25.</span><span class="evidence-citation">[from-file: halcyon-fy25-board-pack.pdf · p.14]</span></span></li>
+    <li><span><span class="evidence-claim">Enterprise CAC grew 41% YoY while mid-market CAC grew 6%.</span><span class="evidence-citation">[from-file: halcyon-gtm-metrics-q4.xlsx · tab: CAC]</span></span></li>
+    <li><span><span class="evidence-claim">The top three mid-market accounts expanded to four or more seats within twelve months.</span><span class="evidence-citation">[user-stated]</span></span></li>
+  </ul>
+</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">3 / 12</span>
+    </footer>
+</section>
+<section class="page page-compare" data-slide-type="compare-2col">
+    <div class="section-number">02 / WHERE TO PLAY</div>
+  <main class="page-body">
+<h2 class="compare-headline">Two playbooks — the one you&#39;re running, and the one the retention numbers say to run.</h2>
+<p class="compare-framing">The FY27 plan&#39;s assumptions about sales motion, territory, and quota haven&#39;t been revisited since the Series C.</p>
+<div class="compare-grid">
+  <div class="compare-column compare-left">
+    <div class="compare-label">Incumbent playbook</div>
+    <div class="compare-body">
+      <p>Enterprise-led. Named-account coverage, eighteen-month sales cycles, RFP-driven motion, product customization on the margins. Works when deal size exceeds $300K and expansion is a two-year story told to a champion who rotates.</p>
+    </div>
+  </div>
+  <div class="compare-divider"></div>
+  <div class="compare-column compare-right">
+    <div class="compare-label">What retention says</div>
+    <div class="compare-body">
+      <p>Mid-market-led. Segmented territories, product-led trials, four-week cycles, seat-based expansion. Works when onboarding is a one-week loop and the second purchase decision is made by the same buyer who bought first.</p>
+    </div>
+  </div>
+</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">4 / 12</span>
+    </footer>
+</section>
+<section class="page page-timeline" data-slide-type="timeline">
+    <div class="section-number">03 / THE PATH</div>
+  <main class="page-body">
+<h2 class="timeline-headline">The shift is one quarter — it compounds in the three after.</h2>
+<p class="timeline-intro">A sequenced reset rather than a reorg. Commit in Q2, ship in Q3, read results by Q4, double down in Q1 FY27.</p>
+<div class="timeline timeline-horizontal">
+  <div class="milestone">
+    <div class="milestone-period">Q2 FY26 · Weeks 1–6</div>
+    <div class="milestone-label">Segment cut</div>
+    <div class="milestone-description">Formally separate mid-market and enterprise ownership; reassign coverage map.</div>
+  </div>
+  <div class="milestone">
+    <div class="milestone-period">Q2 FY26 · Weeks 7–10</div>
+    <div class="milestone-label">Quota and comp reset</div>
+    <div class="milestone-description">New quotas, plan docs, SPIFFs aligned to seat expansion.</div>
+  </div>
+  <div class="milestone">
+    <div class="milestone-period">Q3 FY26</div>
+    <div class="milestone-label">Trial motion live</div>
+    <div class="milestone-description">Product-led trial flow, self-serve onboarding loop, analytics in place.</div>
+  </div>
+  <div class="milestone">
+    <div class="milestone-period">Q4 FY26</div>
+    <div class="milestone-label">First read</div>
+    <div class="milestone-description">NDR and CAC-payback signals; board update with actuals, not projections.</div>
+  </div>
+  <div class="milestone">
+    <div class="milestone-period">Q1 FY27</div>
+    <div class="milestone-label">Scale decision</div>
+    <div class="milestone-description">Scale mid-market investment 2× or recalibrate based on observed signals.</div>
+  </div>
+</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">5 / 12</span>
+    </footer>
+</section>
+<section class="page page-insight" data-slide-type="cross-cutting-insight">
+    <div class="section-number">04 / WHAT CONNECTS IT</div>
+  <main class="page-body">
+<div class="insight-frame">
+  <h2 class="insight-headline">The mix isn&#39;t drifting — the org chart is telling the mix to drift.</h2>
+  <p class="insight-body">Enterprise ownership sits above mid-market ownership in the org, so quota, comp, and attention cascade down in that order. Fix the structure and the mix numbers correct themselves in two quarters — without any strategy document pretending to move them.</p>
+  <div class="insight-support insight-support-row">
+    <div class="insight-support-item">Page 3: mid-market retention outperforms enterprise across every cohort we measured.</div>
+    <div class="insight-support-item">Page 4: incumbent playbook and retention picture point to different motions — and different owners.</div>
+    <div class="insight-support-item">Page 5: the first milestone is a segment-ownership cut, not a strategy doc.</div>
+  </div>
+</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">6 / 12</span>
+    </footer>
+</section>
+<section class="page page-proof-grid" data-slide-type="proof-grid">
+    <div class="section-number">05 / SIX STREAMS</div>
+  <main class="page-body">
+<h2 class="pg-headline">Six streams, two priorities — what the reset actually touches.</h2>
+<p class="pg-intro">Every stream has a named owner on our side and a counterpart at Halcyon. The first two streams move in Q2; the other four run in parallel from Q3 on a shared cadence.</p>
+<div class="pg-grid pg-grid-6">
+  <article class="pg-tile">
+    <div class="pg-tile-label">STREAM 01</div>
+    <h3 class="pg-tile-heading">Segment cut</h3>
+    <p class="pg-tile-body">Redraw account ownership between mid-market and enterprise. Coverage map, territory definitions, and carry redistributed in two weeks.</p>
+  </article>
+  <article class="pg-tile">
+    <div class="pg-tile-label">STREAM 02</div>
+    <h3 class="pg-tile-heading">Quota &amp; comp</h3>
+    <p class="pg-tile-body">Rebuild plans around expansion ARR, not only new logos. Accelerators on seat growth, retired carry on frozen accounts.</p>
+  </article>
+  <article class="pg-tile">
+    <div class="pg-tile-label">STREAM 03</div>
+    <h3 class="pg-tile-heading">Trial motion</h3>
+    <p class="pg-tile-body">Self-serve trial and one-week onboarding loop inside the existing product. Activation metrics, not only signup counts.</p>
+  </article>
+  <article class="pg-tile">
+    <div class="pg-tile-label">STREAM 04</div>
+    <h3 class="pg-tile-heading">Retention ops</h3>
+    <p class="pg-tile-body">CS pods anchored on renewal month, not assignment date. Named-account coverage only for the top twenty enterprise logos.</p>
+  </article>
+  <article class="pg-tile">
+    <div class="pg-tile-label">STREAM 05</div>
+    <h3 class="pg-tile-heading">Pricing &amp; packaging</h3>
+    <p class="pg-tile-body">Tighten the mid-market SKU set to three tiers; retire two SKUs below the ARR floor. Enterprise price book untouched until Q4.</p>
+  </article>
+  <article class="pg-tile">
+    <div class="pg-tile-label">STREAM 06</div>
+    <h3 class="pg-tile-heading">Demand engine</h3>
+    <p class="pg-tile-body">Lead routing rebuilt for four-week cycles. SDR bench reweighted toward outbound on mid-market; enterprise remains RFP-driven.</p>
+  </article>
+</div>
+<div class="pg-closing">
+  <div class="pg-closing-label">Our point of view</div>
+  <p class="pg-closing-body">Streams are sequenced around one decision: which motion gets compounding investment in FY27. The first two change the answer; the other four make the answer sustainable.</p>
+</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">7 / 12</span>
+    </footer>
+</section>
+<section class="page page-stream-detail" data-slide-type="stream-detail">
+    <div class="section-number">05 / SIX STREAMS</div>
+  <main class="page-body">
+<h2 class="sd-headline">Stream 01 — segment cut: the ownership map is the strategy.</h2>
+<p class="sd-subhead">Before any quota reshuffle, a clean segment definition. We don&#39;t redraw until we name what mid-market and enterprise mean for the next four quarters.</p>
+<div class="sd-columns">
+  <section class="sd-col sd-left">
+    <div class="sd-col-label">What we know to validate</div>
+    <ul class="sd-points">
+      <li>Top twenty enterprise accounts drove 62% of ARR in FY25 but 78% of CS hours. [from-file: halcyon-cs-utilization-q4.xlsx]</li>
+      <li>Thirty-four accounts sit in the $40–80K band that both teams currently claim. [from-file: halcyon-account-master-2026-01.csv]</li>
+      <li>Mid-market ownership rotates every 11 months on average; enterprise every 26. [from-file: halcyon-tenure-report-fy25.pdf · p.7]</li>
+      <li>The CRO has declined to confirm a segment boundary in writing for three quarters. [user-stated]</li>
+    </ul>
+  </section>
+  <section class="sd-col sd-right">
+    <div class="sd-col-label">Acceleration lever</div>
+    <div class="sd-right-body">
+      <p>Name the boundary at $100K ACV by end of week two. Reassign the thirty-four disputed accounts to the mid-market pod by week three. Freeze enterprise new-logo outbound below the boundary until quota is published.</p>
+      <p>The cost of ambiguity is bigger than the cost of a boundary we can move in Q4. The lever is not a better map — it is publishing the map you already have.</p>
+    </div>
+  </section>
+</div>
+<div class="sd-questions">
+  <div class="sd-questions-label">Open questions</div>
+  <ul class="sd-questions-list">
+    <li>Does the $100K ACV boundary hold, or does the board want $150K for mix reasons?</li>
+    <li>Is there appetite to move mid-tenure enterprise reps to mid-market with no pay cut?</li>
+    <li>Which three accounts will the CRO escalate on — we should know now, not after publication.</li>
+    <li>How does this interact with the partner-channel motion Priya mentioned in January?</li>
+  </ul>
+</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">8 / 12</span>
+    </footer>
+</section>
+<section class="page page-section-break" data-slide-type="section-break">
+  <main class="page-body">
+<div class="sb-number">PART TWO</div>
+<div class="sb-title-block">
+  <h2 class="sb-title">The Approach</h2>
+  <p class="sb-framing">How we&#39;d run it, what you&#39;d see by week two, and how we know when it&#39;s working.</p>
+</div>
+<ul class="sb-preview">
+  <li>Phase structure and cadence</li>
+  <li>Team composition and working model</li>
+  <li>The first read by end of Q2</li>
+</ul>
+  </main>
+</section>
+<section class="page page-engagement" data-slide-type="engagement-model">
+    <div class="section-number">06 / HOW WE WOULD WORK</div>
+  <main class="page-body">
+<h2 class="engagement-headline">Ten weeks, four phases, one co-led team — a defensible FY27 pick by end of Q2.</h2>
+<div class="phase-grid phase-grid-4">
+  <div class="phase">
+    <div class="phase-name">Baseline &amp; frame</div>
+    <div class="phase-duration">Weeks 1–2</div>
+    <div class="phase-block">
+      <div class="phase-block-label">Activities</div>
+      <ul class="phase-list">
+        <li>Interview leadership across GTM, product, CS, and finance</li>
+        <li>Pull unit-economics by segment and cohort</li>
+        <li>Synthesize working hypotheses with the Halcyon team</li>
+      </ul>
+    </div>
+    <div class="phase-block">
+      <div class="phase-block-label">Deliverables</div>
+      <ul class="phase-list">
+        <li>Hypotheses memo</li>
+        <li>Baseline diagnostic read-out</li>
+      </ul>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="phase-name">Pressure-test</div>
+    <div class="phase-duration">Weeks 3–5</div>
+    <div class="phase-block">
+      <div class="phase-block-label">Activities</div>
+      <ul class="phase-list">
+        <li>Customer interviews across MM and ENT cohorts</li>
+        <li>Competitor and adjacent-market read</li>
+        <li>Scenario model on mix and payback</li>
+      </ul>
+    </div>
+    <div class="phase-block">
+      <div class="phase-block-label">Deliverables</div>
+      <ul class="phase-list">
+        <li>Scenario model v1</li>
+        <li>Interim read-out to CEO, CRO, CFO</li>
+      </ul>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="phase-name">Pick &amp; sequence</div>
+    <div class="phase-duration">Weeks 6–8</div>
+    <div class="phase-block">
+      <div class="phase-block-label">Activities</div>
+      <ul class="phase-list">
+        <li>Lock the FY27 pick with leadership</li>
+        <li>Sequence operational moves across four quarters</li>
+        <li>Draft quota, comp, and coverage changes</li>
+      </ul>
+    </div>
+    <div class="phase-block">
+      <div class="phase-block-label">Deliverables</div>
+      <ul class="phase-list">
+        <li>Locked FY27 pick memo</li>
+        <li>Sequenced operating plan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="phase-name">Board &amp; greenlight</div>
+    <div class="phase-duration">Weeks 9–10</div>
+    <div class="phase-block">
+      <div class="phase-block-label">Activities</div>
+      <ul class="phase-list">
+        <li>Prepare board narrative</li>
+        <li>Stress-test with CFO and board chair</li>
+        <li>Hand off to the execution team</li>
+      </ul>
+    </div>
+    <div class="phase-block">
+      <div class="phase-block-label">Deliverables</div>
+      <ul class="phase-list">
+        <li>Board-ready deck</li>
+        <li>Execution hand-off pack</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="team-summary">1 partner at 0.3 FTE · 2 EMs and 3 associates at 1.0 FTE each · 6.3 FTE total, co-led with the Halcyon strategy lead.</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">10 / 12</span>
+    </footer>
+</section>
+<section class="page page-phase-detail" data-slide-type="phase-detail">
+    <div class="section-number">06 / HOW WE WORK</div>
+  <main class="page-body">
+<div class="pd-header">
+  <span class="pd-label">PHASE 0</span>
+  <h2 class="pd-name">Acceleration plan — the two weeks before week one.</h2>
+</div>
+<div class="pd-metadata">
+  <div class="pd-meta-row">
+    <div class="pd-meta-key">Duration</div>
+    <div class="pd-meta-value">2 to 3 weeks, before Phase 1 starts</div>
+  </div>
+  <div class="pd-meta-row">
+    <div class="pd-meta-key">Team</div>
+    <div class="pd-meta-value">Whitfield (partner) + Kim (EM), 0.4 FTE each</div>
+  </div>
+  <div class="pd-meta-row">
+    <div class="pd-meta-key">Cadence</div>
+    <div class="pd-meta-value">Twice-weekly with Priya; full-team kickoff in week 2</div>
+  </div>
+  <div class="pd-meta-row">
+    <div class="pd-meta-key">Starts</div>
+    <div class="pd-meta-value">Week of May 5, subject to Thursday decision</div>
+  </div>
+</div>
+<div class="pd-columns">
+  <section class="pd-col">
+    <div class="pd-col-label">Who we engage</div>
+    <ul class="pd-points">
+      <li>CEO and CFO — baseline alignment on what a defensible pick means</li>
+      <li>CRO (Priya Raman) — named point of contact for GTM data and account access</li>
+      <li>Head of Finance — read-only access to FY25 actuals and FY26 plan file</li>
+      <li>Head of CS — short conversation on renewal-cohort definitions</li>
+      <li>Data engineering lead — one-hour call on account-data slicing conventions</li>
+      <li>Legal — MSA and NDA signed on Meridian&#39;s standard templates</li>
+    </ul>
+  </section>
+  <section class="pd-col">
+    <div class="pd-col-label">What the client gets</div>
+    <ul class="pd-points">
+      <li>A written scoping memo — what we will and will not answer in ten weeks</li>
+      <li>Access and data checklist — signed and routed</li>
+      <li>Phase 1 interview calendar pre-populated with eighteen named slots</li>
+      <li>One-page diagnostic pre-read — what we think we already know, for Phase 1 to test</li>
+      <li>Agreed definitions of ARR, NDR, and CAC across finance and sales systems</li>
+      <li>Phase 1 kickoff agenda distributed to all attendees</li>
+    </ul>
+  </section>
+</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">11 / 12</span>
+    </footer>
+</section>
+<section class="page page-close" data-slide-type="close">
+    <div class="section-number">07 / NEXT STEP</div>
+  <main class="page-body">
+<div class="close-frame">
+  <h2 class="close-headline">A sixty-minute decision session with you, Priya, and Rafael by Thursday April 30.</h2>
+  <p class="close-body">The faster we lock diagnostic scope, the earlier sequencing can start. If a co-led engagement isn&#39;t the right shape, say so in the session — we&#39;d rather hear it there than three emails later.</p>
+  <div class="close-next-step">Decision session, 60 minutes, on-site Austin. Proposed: Thursday April 30, 14:00 CT. Attendees: CEO, Priya Raman (CRO), Rafael Ortega (CFO). Meridian: Sarah Whitfield (partner), Jordan Kim (EM).</div>
+  <div class="close-signoff">
+    <div class="close-firmmark">Meridian Partners</div>
+    <div class="close-contact">Sarah Whitfield · sarah.whitfield@meridianpartners.com · +1 415 555 0188</div>
+  </div>
+</div>
+  </main>
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">Meridian Partners</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">12 / 12</span>
+    </footer>
+</section>
+</body>
+</html>

@@ -1,0 +1,191 @@
+{
+  "_comment": "Marks close-headline / close-body / close-next-step / close-firmmark / close-contact as content placeholders. Supplies size_pt for the close-headline one-off display size (48px/36pt). Includes layout-static page-kicker + page-header-rule.",
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "page-logo",
+      "kind": "image",
+      "rect_px": {
+        "x": 1570.0,
+        "y": 64.0,
+        "w": 230.0,
+        "h": 43.19
+      }
+    },
+    {
+      "id": "page-kicker",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 60.0,
+        "w": 1680.0,
+        "h": 43.0
+      },
+      "text": {
+        "value": "Next step",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h3",
+        "size_pt": 19.5,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 120.0
+      }
+    },
+    {
+      "id": "page-header-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 123.0,
+        "w": 1680.0,
+        "h": 1.5
+      },
+      "fill_token": "rule-strong"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 144.5,
+        "w": 1680.0,
+        "h": 21.0
+      },
+      "text": {
+        "value": "07 / NEXT STEP",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 10.5,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.28,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "close-headline",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.headline",
+      "ph_type": "title",
+      "rect_px": {
+        "x": 120.0,
+        "y": 491.06,
+        "w": 1500.0,
+        "h": 110.38
+      },
+      "text": {
+        "value": "A sixty-minute decision session with you, Priya, and Rafael by Thursday April 30.",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": null,
+        "size_pt": 36.0,
+        "weight": 600,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 115.0
+      }
+    },
+    {
+      "id": "close-body",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.body",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 629.44,
+        "w": 1200.0,
+        "h": 55.78
+      },
+      "text": {
+        "value": "The faster we lock diagnostic scope, the earlier sequencing can start. If a co-led engagement isn't the right shape, say so in the session — we'd rather hear it there than three emails later.",
+        "color_token": "ink-muted",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "close-next-step",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.next_step",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 713.22,
+        "w": 1300.0,
+        "h": 99.78
+      },
+      "text": {
+        "value": "Decision session, 60 minutes, on-site Austin. Proposed: Thursday April 30, 14:00 CT. Attendees: CEO, Priya Raman (CRO), Rafael Ortega (CFO). Meridian: Sarah Whitfield (partner), Jordan Kim (EM).",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "close-firmmark",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "meta.firm_name",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 853.0,
+        "w": 1680.0,
+        "h": 33.0
+      },
+      "text": {
+        "value": "Meridian Partners",
+        "color_token": "warm",
+        "font_family_token": "body",
+        "size_token": "subtitle",
+        "size_pt": 16.5,
+        "weight": 500,
+        "style": "italic",
+        "letter_spacing_em": -0.002,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "close-contact",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.contact",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 894.0,
+        "w": 1680.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Sarah Whitfield · sarah.whitfield@meridianpartners.com · +1 415 555 0188",
+        "color_token": "ink-muted",
+        "font_family_token": "body",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "weight": 500,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.16,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

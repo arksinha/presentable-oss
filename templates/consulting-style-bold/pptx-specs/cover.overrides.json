@@ -1,0 +1,193 @@
+{
+  "_comment": "Marks cover-title (fields.title) and cover-subtitle (fields.subtitle) as content placeholders. Like consulting-style-bold, the page fill is accent (deep navy) with bg (white) text. Prepared-for / prepared-by / date metadata stays layout-static (cover field contract only declares title + subtitle).",
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "accent"
+    },
+    {
+      "id": "page-logo",
+      "kind": "image",
+      "rect_px": {
+        "x": 1570.0,
+        "y": 64.0,
+        "w": 230.0,
+        "h": 43.19
+      }
+    },
+    {
+      "id": "cover-title",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.title",
+      "ph_type": "title",
+      "rect_px": {
+        "x": 120.0,
+        "y": 650.91,
+        "w": 1500.0,
+        "h": 155.5
+      },
+      "text": {
+        "value": "From $180M to $500M \u2014 the second act for Halcyon without breaking the product",
+        "color_token": "bg",
+        "font_family_token": "body",
+        "size_token": "display",
+        "size_pt": 54.0,
+        "weight": 350,
+        "letter_spacing_em": -0.018,
+        "leading_pct": 108.0
+      }
+    },
+    {
+      "id": "cover-subtitle",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.subtitle",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 834.41,
+        "w": 1200.0,
+        "h": 33.59
+      },
+      "text": {
+        "value": "A go-to-market reset \u2014 prepared for the Halcyon April leadership offsite",
+        "color_token": "bg",
+        "font_family_token": "body",
+        "size_token": "subtitle-large",
+        "size_pt": 18.0,
+        "style": "italic",
+        "leading_pct": 140.0
+      }
+    },
+    {
+      "id": "cover-meta-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 933.0,
+        "w": 138.73,
+        "h": 19.5
+      },
+      "text": {
+        "value": "Prepared for",
+        "color_token": "warm",
+        "font_family_token": "metadata",
+        "size_token": "body-tiny",
+        "size_pt": 9.75,
+        "weight": 500,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.16,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "cover-meta-value",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 958.5,
+        "w": 138.73,
+        "h": 25.5
+      },
+      "text": {
+        "value": "Halcyon Systems",
+        "color_token": "bg",
+        "font_family_token": "body",
+        "size_token": "meta-value",
+        "size_pt": 12.75,
+        "weight": 500,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "cover-meta-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 330.73,
+        "y": 933.0,
+        "w": 143.8,
+        "h": 19.5
+      },
+      "text": {
+        "value": "Prepared by",
+        "color_token": "warm",
+        "font_family_token": "metadata",
+        "size_token": "body-tiny",
+        "size_pt": 9.75,
+        "weight": 500,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.16,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "cover-meta-value",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 330.73,
+        "y": 958.5,
+        "w": 143.8,
+        "h": 25.5
+      },
+      "text": {
+        "value": "Meridian Partners",
+        "color_token": "bg",
+        "font_family_token": "body",
+        "size_token": "meta-value",
+        "size_pt": 12.75,
+        "weight": 500,
+        "style": "italic",
+        "letter_spacing_em": -0.002,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "cover-meta-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 546.53,
+        "y": 933.0,
+        "w": 114.25,
+        "h": 19.5
+      },
+      "text": {
+        "value": "Date",
+        "color_token": "warm",
+        "font_family_token": "metadata",
+        "size_token": "body-tiny",
+        "size_pt": 9.75,
+        "weight": 500,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.16,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "cover-meta-value",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 546.53,
+        "y": 958.5,
+        "w": 114.25,
+        "h": 25.5
+      },
+      "text": {
+        "value": "April 30, 2026",
+        "color_token": "bg",
+        "font_family_token": "body",
+        "size_token": "meta-value",
+        "size_pt": 12.75,
+        "weight": 500,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

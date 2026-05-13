@@ -1,0 +1,30 @@
+{#
+  _base.html — one page section.
+  Individual slide templates extend this and override {% block content %}.
+  Cover overrides section_number and footer to empty.
+#}
+<section class="page {% block page_class %}page-default{% endblock %}" data-slide-type="{{ page.slide_type }}">
+  {% if manifest.get('logo') and manifest.logo.get('variants') %}
+    {% set logo_primary = manifest.logo.variants.get('primary') %}
+    {% set logo_light = manifest.logo.variants.get('light') %}
+    <div class="page-logo-zone">
+      {% if logo_primary %}<img class="page-logo page-logo-dark" src="{{ assets_url }}/logos/{{ logo_primary.path | replace('assets/logos/', '') }}" alt="">{% endif %}
+      {% if logo_light %}<img class="page-logo page-logo-light" src="{{ assets_url }}/logos/{{ logo_light.path | replace('assets/logos/', '') }}" alt="">{% endif %}
+    </div>
+  {% endif %}
+  {% block section_number %}
+    {% set sn_num = page.get('section_number', 1) %}
+    {% set sn_name = page.get('section_name') or page.slide_type | replace('-', ' ') %}
+    <div class="section-number">{{ "%02d" | format(sn_num) }} / {{ sn_name | upper }}</div>
+  {% endblock %}
+  <main class="page-body">
+    {% block content %}{% endblock %}
+  </main>
+  {% block footer %}
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">{{ meta.get('firm_name') or meta.get('prepared_by', '') }}</span>
+      <span class="footer-zone footer-center">Confidential</span>
+      <span class="footer-zone footer-right">{{ page.page_number }} / {{ page_total }}</span>
+    </footer>
+  {% endblock %}
+</section>

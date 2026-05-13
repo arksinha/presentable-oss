@@ -1,0 +1,214 @@
+{
+  "_comment": "Marks pg-headline (fields.headline), pg-intro (fields.intro), and pg-closing-body (fields.closing_strip) as content placeholders. Sets the object-list pg-grid binding to fields.tiles with cols=3 / gap=40 / max_items=6 and supplies three per-cell sub-shapes (label / heading / body) — each carries a relative `binding` so the populator's per-child substitution path runs and each tile's fields land in their own placeholder. Drops the three layout-static footer-zone shapes; pg-closing band rect and pg-closing-label stay layout-static.",
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 96.0,
+        "w": 165.83,
+        "h": 19.5
+      },
+      "text": {
+        "value": "05 / SIX STREAMS",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.24,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pg-headline",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.headline",
+      "ph_type": "title",
+      "rect_px": {
+        "x": 120.0,
+        "y": 120.0,
+        "w": 1500.0,
+        "h": 39.03
+      },
+      "text": {
+        "value": "Six streams, two priorities — what the reset actually touches.",
+        "color_token": "accent",
+        "font_family_token": "heading",
+        "size_token": "h2",
+        "size_pt": 24.0,
+        "weight": 600,
+        "letter_spacing_em": -0.006,
+        "leading_pct": 122.0
+      }
+    },
+    {
+      "id": "pg-intro",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.intro",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 177.03,
+        "w": 1200.0,
+        "h": 55.78
+      },
+      "text": {
+        "value": "Every stream has a named owner on our side and a counterpart at Halcyon. The first two streams move in Q2; the other four run in parallel from Q3 on a shared cadence.",
+        "color_token": "ink-muted",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "pg-grid",
+      "kind": "object-list",
+      "binding": "fields.tiles",
+      "rect_px": {
+        "x": 120.0,
+        "y": 276.81,
+        "w": 1680.0,
+        "h": 577.19
+      },
+      "layout": {
+        "cols": 3,
+        "gap_px": 40.0,
+        "max_items": 6
+      },
+      "item_template": [
+        {
+          "id": "pg-tile-label",
+          "kind": "text-frame",
+          "binding": "label",
+          "rect_px": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 533.33,
+            "h": 19.5
+          },
+          "text": {
+            "value": "{{label}}",
+            "color_token": "accent",
+            "font_family_token": "metadata",
+            "size_token": "label",
+            "size_pt": 9.0,
+            "weight": 600,
+            "transform": "uppercase",
+            "letter_spacing_em": 0.14,
+            "leading_pct": 150.0
+          }
+        },
+        {
+          "id": "pg-tile-heading",
+          "kind": "text-frame",
+          "binding": "heading",
+          "rect_px": {
+            "x": 0.0,
+            "y": 26.0,
+            "w": 533.33,
+            "h": 36.0
+          },
+          "text": {
+            "value": "{{heading}}",
+            "color_token": "ink",
+            "font_family_token": "heading",
+            "size_token": "h3",
+            "size_pt": 18.0,
+            "weight": 500,
+            "leading_pct": 122.0
+          }
+        },
+        {
+          "id": "pg-tile-body",
+          "kind": "text-frame",
+          "binding": "body",
+          "rect_px": {
+            "x": 0.0,
+            "y": 70.0,
+            "w": 533.33,
+            "h": 190.0
+          },
+          "text": {
+            "value": "{{body}}",
+            "color_token": "ink-muted",
+            "font_family_token": "body",
+            "size_token": "body-medium",
+            "size_pt": 12.0,
+            "leading_pct": 155.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "pg-closing",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 886.0,
+        "w": 1680.0,
+        "h": 98.0
+      },
+      "fill_token": "accent-tint"
+    },
+    {
+      "id": "pg-closing-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 146.0,
+        "y": 914.0,
+        "w": 180.0,
+        "h": 19.5
+      },
+      "text": {
+        "value": "Our point of view",
+        "color_token": "accent",
+        "font_family_token": "metadata",
+        "size_token": "section-marker",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.14,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pg-closing-body",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.closing_strip",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 366.0,
+        "y": 908.0,
+        "w": 1200.0,
+        "h": 54.0
+      },
+      "text": {
+        "value": "Streams are sequenced around one decision: which motion gets compounding investment in FY27. The first two change the answer; the other four make the answer sustainable.",
+        "color_token": "ink",
+        "font_family_token": "heading",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "style": "italic",
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

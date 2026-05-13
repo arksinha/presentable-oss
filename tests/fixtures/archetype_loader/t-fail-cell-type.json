@@ -1,0 +1,171 @@
+{
+  "library": "consulting-serious",
+  "archetype": "client-proposal",
+  "meta": {
+    "client_name": "Acme Co",
+    "deck_date": "2026-05-03",
+    "confidentiality": "Strictly Private & Confidential",
+    "prepared_by": "Test Firm",
+    "firm_name": "Test Firm"
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "slide_type": "cover",
+      "slug": "cover",
+      "fields": {
+        "title": "Acme proposal",
+        "subtitle": "May 2026",
+        "demo_table": {
+          "type": "table",
+          "headers": [
+            "A",
+            "B"
+          ],
+          "rows": [
+            [
+              "x",
+              {
+                "oops": "nested"
+              }
+            ]
+          ]
+        }
+      },
+      "evidence": []
+    },
+    {
+      "page_number": 2,
+      "slide_type": "mandate-restatement",
+      "slug": "mandate",
+      "fields": {
+        "headline": "What you've asked us to do",
+        "ask_one_liner": "Help Acme rethink its go-to-market motion in 2026.",
+        "anchors": [
+          "Q1 traction stalled",
+          "New competitor in mid-market"
+        ]
+      },
+      "evidence": [
+        {
+          "label": "kickoff call",
+          "tag": "[user-stated]"
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "slide_type": "cross-cutting-insight",
+      "slug": "insight-1",
+      "fields": {
+        "headline": "The real bottleneck is qualified pipeline, not conversion",
+        "body": "Funnel data shows the drop happens above the demo stage; conversion below it is healthy.",
+        "supporting_points": [
+          "Top-of-funnel down 28% YoY",
+          "Demo\u2192close steady at 22%"
+        ]
+      },
+      "evidence": [
+        {
+          "label": "Salesforce export",
+          "tag": "[from-file: pipeline-q1.csv]"
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "slide_type": "workstream",
+      "slug": "ws-overview",
+      "fields": {
+        "headline": "Three workstreams to rebuild qualified pipeline",
+        "streams": [
+          {
+            "name": "ICP refresh",
+            "thesis": "Today's ICP includes accounts that no longer convert.",
+            "sample_actions": [
+              "Re-segment named accounts"
+            ]
+          },
+          {
+            "name": "Outbound motion",
+            "thesis": "Outbound is below industry-typical density.",
+            "sample_actions": [
+              "Add SDR pod for mid-market"
+            ]
+          },
+          {
+            "name": "Partner channel",
+            "thesis": "Partner-sourced pipeline is under-invested.",
+            "sample_actions": [
+              "Launch certified-partner program"
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "label": "go-to-market diagnostic",
+          "tag": "[from-file: gtm-diag.pdf]"
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "slide_type": "stream-detail",
+      "slug": "ws-icp-detail",
+      "fields": {
+        "headline": "ICP refresh \u2014 re-segment named accounts and retire low-fit verticals",
+        "context": "Current ICP was set in 2023 and has not been revisited.",
+        "actions": [
+          "Pull 24-month closed-won/lost",
+          "Cluster accounts by win-rate"
+        ],
+        "outputs": [
+          "Updated ICP doc",
+          "Retired-account list"
+        ],
+        "owner_role": "Head of GTM strategy",
+        "duration_weeks": "4-6"
+      },
+      "evidence": [
+        {
+          "label": "user gut",
+          "tag": "[user-gut]"
+        }
+      ]
+    },
+    {
+      "page_number": 6,
+      "slide_type": "engagement-model",
+      "slug": "engagement",
+      "fields": {
+        "headline": "How we'd run this with you over 10 weeks",
+        "team_shape": "1 partner, 1 manager, 2 associates; embedded with your RevOps team.",
+        "cadence": "Weekly working sessions, biweekly steering committee.",
+        "deliverables": [
+          "Updated ICP",
+          "Outbound playbook v1",
+          "Partner-program design"
+        ],
+        "fees_note": "Fixed-fee with milestone gates"
+      },
+      "evidence": [
+        {
+          "label": "kickoff call",
+          "tag": "[user-stated]"
+        }
+      ]
+    },
+    {
+      "page_number": 7,
+      "slide_type": "close",
+      "slug": "close",
+      "fields": {
+        "headline": "Next step: a 60-minute working session to ratify the ICP scope",
+        "next_step": "Working session week of May 13.",
+        "contact": "partner@testfirm.example"
+      },
+      "evidence": []
+    }
+  ]
+}

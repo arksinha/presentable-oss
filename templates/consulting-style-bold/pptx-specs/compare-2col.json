@@ -1,0 +1,267 @@
+{
+  "slide_type": "compare-2col",
+  "library": "consulting-style-bold",
+  "page_size_px": {
+    "w": 1920,
+    "h": 1080
+  },
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "page-logo",
+      "kind": "image",
+      "rect_px": {
+        "x": 1570.0,
+        "y": 64.0,
+        "w": 230.0,
+        "h": 43.19
+      }
+    },
+    {
+      "id": "page-kicker",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 60.0,
+        "w": 1680.0,
+        "h": 43.0
+      },
+      "text": {
+        "value": "Where to play",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h3",
+        "size_pt": 19.5,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 120.0
+      }
+    },
+    {
+      "id": "page-header-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 123.0,
+        "w": 1680.0,
+        "h": 1.5
+      },
+      "fill_token": "rule-strong"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 144.5,
+        "w": 1680.0,
+        "h": 21.0
+      },
+      "text": {
+        "value": "02 / WHERE TO PLAY",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 10.5,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.28,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "compare-headline",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 210.0,
+        "w": 1500.0,
+        "h": 132.16
+      },
+      "text": {
+        "value": "Two playbooks \u2014 the one you're running, and the one the retention numbers say to run.",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h2",
+        "size_pt": 42.0,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 118.0
+      }
+    },
+    {
+      "id": "compare-framing",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 358.16,
+        "w": 1300.0,
+        "h": 24.8
+      },
+      "text": {
+        "value": "The FY27 plan's assumptions about sales motion, territory, and quota haven't been revisited since the Series C.",
+        "color_token": "ink-muted",
+        "font_family_token": "body",
+        "size_token": "body-medium",
+        "size_pt": 12.0,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "compare-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 426.95,
+        "w": 783.5,
+        "h": 29.0
+      },
+      "text": {
+        "value": "Incumbent playbook",
+        "color_token": "accent",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.16,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "p",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 473.95,
+        "w": 783.5,
+        "h": 86.39
+      },
+      "text": {
+        "value": "Enterprise-led. Named-account coverage, eighteen-month sales cycles, RFP-driven motion, product customization on the margins. Works when deal size exceeds $300K and expansion is a two-year story told to a champion who rotates.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 160.0
+      }
+    },
+    {
+      "id": "compare-divider",
+      "kind": "rect",
+      "rect_px": {
+        "x": 959.5,
+        "y": 426.95,
+        "w": 1.0,
+        "h": 557.05
+      },
+      "fill_token": "rule"
+    },
+    {
+      "id": "compare-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1016.5,
+        "y": 426.95,
+        "w": 783.5,
+        "h": 29.0
+      },
+      "text": {
+        "value": "What retention says",
+        "color_token": "accent",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.16,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "p",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1016.5,
+        "y": 473.95,
+        "w": 783.5,
+        "h": 86.39
+      },
+      "text": {
+        "value": "Mid-market-led. Segmented territories, product-led trials, four-week cycles, seat-based expansion. Works when onboarding is a one-week loop and the second purchase decision is made by the same buyer who bought first.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 160.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Decks built for decisions",
+        "color_token": "ink",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "style": "italic",
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 680.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Strictly Private & Confidential",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1240.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "04 / 12",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "weight": 500,
+        "letter_spacing_em": 0.04,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

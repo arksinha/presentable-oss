@@ -1,0 +1,27 @@
+{% extends "_base.html" %}
+{% block page_class %}page-compare{% endblock %}
+{% block content %}
+<h2 class="compare-headline">{{ page.fields.headline }}</h2>
+{% if page.fields.framing %}
+<p class="compare-framing">{{ page.fields.framing }}</p>
+{% endif %}
+<div class="compare-grid">
+  <div class="compare-column compare-left">
+    <div class="compare-label">{{ page.fields.left_label }}</div>
+    <div class="compare-body">
+      {% for para in page.fields.left_body.split('\n\n') if para.strip() %}
+      <p>{{ para }}</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="compare-divider"></div>
+  <div class="compare-column compare-right">
+    <div class="compare-label">{{ page.fields.right_label }}</div>
+    <div class="compare-body">
+      {% for para in page.fields.right_body.split('\n\n') if para.strip() %}
+      <p>{{ para }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,135 @@
+{
+  "_comment": "Marks sb-number / sb-title / sb-framing as content placeholders. Collapses the 3 extracted `li` shapes into one sb-preview object-list bound to fields.preview_items, max_items=4. Page fill is accent (deep navy); display headline uses the new `display` token.",
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "accent"
+    },
+    {
+      "id": "page-logo",
+      "kind": "image",
+      "rect_px": {
+        "x": 1570.0,
+        "y": 64.0,
+        "w": 230.0,
+        "h": 43.19
+      }
+    },
+    {
+      "id": "sb-number",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.section_number",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 186.0,
+        "w": 1680.0,
+        "h": 23.5
+      },
+      "text": {
+        "value": "PART TWO",
+        "color_token": "warm",
+        "font_family_token": "body",
+        "size_token": "body-tiny",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.32,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "sb-title",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.section_title",
+      "ph_type": "title",
+      "rect_px": {
+        "x": 120.0,
+        "y": 685.33,
+        "w": 1500.0,
+        "h": 74.88
+      },
+      "text": {
+        "value": "The Approach",
+        "color_token": "accent-tint",
+        "font_family_token": "body",
+        "size_token": "display",
+        "size_pt": 54.0,
+        "weight": 350,
+        "letter_spacing_em": -0.018,
+        "leading_pct": 104.0
+      }
+    },
+    {
+      "id": "sb-framing",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.framing",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 788.2,
+        "w": 1200.0,
+        "h": 34.8
+      },
+      "text": {
+        "value": "How we'd run it, what you'd see by week two, and how we know when it's working.",
+        "color_token": "warm",
+        "font_family_token": "body",
+        "size_token": "subtitle-large",
+        "size_pt": 18.0,
+        "weight": 300,
+        "style": "italic",
+        "leading_pct": 145.0
+      }
+    },
+    {
+      "id": "sb-preview",
+      "kind": "object-list",
+      "binding": "fields.preview_items",
+      "rect_px": {
+        "x": 120.0,
+        "y": 910.0,
+        "w": 900.0,
+        "h": 74.0
+      },
+      "layout": {
+        "cols": 1,
+        "gap_px": 10.0,
+        "max_items": 4
+      },
+      "item_template": [
+        {
+          "id": "sb-preview-item",
+          "kind": "text-frame",
+          "rect_px": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 900.0,
+            "h": 18.0
+          },
+          "text": {
+            "value": "Phase structure and cadence",
+            "color_token": "warm",
+            "font_family_token": "body",
+            "size_token": "section-label",
+            "size_pt": 9.0,
+            "weight": 500,
+            "transform": "uppercase",
+            "letter_spacing_em": 0.2,
+            "leading_pct": 150.0
+          }
+        }
+      ]
+    }
+  ]
+}

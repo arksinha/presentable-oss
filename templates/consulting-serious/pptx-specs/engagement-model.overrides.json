@@ -1,0 +1,180 @@
+{
+  "_comment": "Marks engagement-headline (fields.headline) and team-summary (fields.team_summary) as content placeholders. Sets the object-list phase-grid binding to fields.phases with cols=4 / gap=28 / max_items=4 and supplies four per-cell sub-shapes (name / duration / activities / deliverables) — each carries a relative `binding` so the populator's per-child substitution path runs and each phase's fields land in their own placeholder. Drops the three layout-static footer-zone shapes (footer text comes from the master).",
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 96.0,
+        "w": 250.7,
+        "h": 19.5
+      },
+      "text": {
+        "value": "06 / HOW WE WOULD WORK",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.24,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "engagement-headline",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.headline",
+      "ph_type": "title",
+      "rect_px": {
+        "x": 120.0,
+        "y": 120.0,
+        "w": 1500.0,
+        "h": 39.03
+      },
+      "text": {
+        "value": "Ten weeks, four phases, one co-led team — a defensible FY27 pick by end of Q2.",
+        "color_token": "accent",
+        "font_family_token": "heading",
+        "size_token": "h2",
+        "size_pt": 24.0,
+        "weight": 600,
+        "letter_spacing_em": -0.006,
+        "leading_pct": 122.0
+      }
+    },
+    {
+      "id": "phase-grid",
+      "kind": "object-list",
+      "binding": "fields.phases",
+      "rect_px": {
+        "x": 120.0,
+        "y": 203.03,
+        "w": 1680.0,
+        "h": 702.08
+      },
+      "layout": {
+        "cols": 4,
+        "gap_px": 28.0,
+        "max_items": 4
+      },
+      "item_template": [
+        {
+          "id": "phase-name",
+          "kind": "text-frame",
+          "binding": "name",
+          "rect_px": {
+            "x": 18.0,
+            "y": 0.0,
+            "w": 381.0,
+            "h": 36.6
+          },
+          "text": {
+            "value": "{{name}}",
+            "color_token": "accent",
+            "font_family_token": "heading",
+            "size_token": "body-large",
+            "size_pt": 15.0,
+            "weight": 450,
+            "leading_pct": 122.0
+          }
+        },
+        {
+          "id": "phase-duration",
+          "kind": "text-frame",
+          "binding": "duration",
+          "rect_px": {
+            "x": 18.0,
+            "y": 44.0,
+            "w": 381.0,
+            "h": 22.0
+          },
+          "text": {
+            "value": "{{duration}}",
+            "color_token": "ink-muted",
+            "font_family_token": "metadata",
+            "size_token": "label",
+            "size_pt": 9.0,
+            "weight": 600,
+            "transform": "uppercase",
+            "letter_spacing_em": 0.14,
+            "leading_pct": 150.0
+          }
+        },
+        {
+          "id": "phase-activities",
+          "kind": "text-frame",
+          "binding": "activities",
+          "rect_px": {
+            "x": 18.0,
+            "y": 78.0,
+            "w": 381.0,
+            "h": 320.0
+          },
+          "text": {
+            "value": "{{activities}}",
+            "color_token": "ink",
+            "font_family_token": "body",
+            "size_token": "body-medium",
+            "size_pt": 12.0,
+            "leading_pct": 150.0
+          }
+        },
+        {
+          "id": "phase-deliverables",
+          "kind": "text-frame",
+          "binding": "deliverables",
+          "rect_px": {
+            "x": 18.0,
+            "y": 410.0,
+            "w": 381.0,
+            "h": 250.0
+          },
+          "text": {
+            "value": "{{deliverables}}",
+            "color_token": "ink-muted",
+            "font_family_token": "body",
+            "size_token": "body-medium",
+            "size_pt": 12.0,
+            "style": "italic",
+            "leading_pct": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "team-summary",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.team_summary",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 941.11,
+        "w": 1500.0,
+        "h": 42.89
+      },
+      "text": {
+        "value": "1 partner at 0.3 FTE · 2 EMs and 3 associates at 1.0 FTE each · 6.3 FTE total, co-led with the Halcyon strategy lead.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 155.0
+      }
+    }
+  ]
+}

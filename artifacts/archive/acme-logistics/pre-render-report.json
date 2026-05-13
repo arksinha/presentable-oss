@@ -1,0 +1,20 @@
+{
+  "passed": false,
+  "checks_run": 9,
+  "library": "consulting-serious",
+  "pages": 12,
+  "summary": {
+    "errors": 1,
+    "warnings": 0
+  },
+  "findings": [
+    {
+      "check": "C5",
+      "severity": "error",
+      "page": 3,
+      "field": "evidence",
+      "message": "page 3 (workstream): requires_evidence is true but evidence array is empty",
+      "routes_to": "Writer"
+    }
+  ]
+}

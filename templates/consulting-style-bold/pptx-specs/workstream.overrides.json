@@ -1,0 +1,143 @@
+{
+  "_comment": "Marks ws-headline (fields.headline) and ws-body (fields.body, coalesced from the three rendered <p>) as content placeholders. Page-kicker / page-header-rule are layout-static. Evidence block stays layout-static.",
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "page-logo",
+      "kind": "image",
+      "rect_px": {
+        "x": 1570.0,
+        "y": 64.0,
+        "w": 230.0,
+        "h": 43.19
+      }
+    },
+    {
+      "id": "page-kicker",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 60.0,
+        "w": 1680.0,
+        "h": 43.0
+      },
+      "text": {
+        "value": "Where to play",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h3",
+        "size_pt": 19.5,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 120.0
+      }
+    },
+    {
+      "id": "page-header-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 123.0,
+        "w": 1680.0,
+        "h": 1.5
+      },
+      "fill_token": "rule-strong"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 144.5,
+        "w": 1680.0,
+        "h": 21.0
+      },
+      "text": {
+        "value": "02 / WHERE TO PLAY",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 10.5,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.28,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "ws-headline",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.headline",
+      "ph_type": "title",
+      "rect_px": {
+        "x": 120.0,
+        "y": 210.0,
+        "w": 1500.0,
+        "h": 132.16
+      },
+      "text": {
+        "value": "Mid-market is the growth engine, not enterprise — the gap widens when you weight for retention.",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h2",
+        "size_pt": 42.0,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 118.0
+      }
+    },
+    {
+      "id": "ws-body",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.body",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 378.16,
+        "w": 1280.0,
+        "h": 600.0
+      },
+      "text": {
+        "value": "{{fields.body}}",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 160.0
+      }
+    },
+    {
+      "id": "evidence-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 144.0,
+        "y": 879.58,
+        "w": 1476.0,
+        "h": 21.0
+      },
+      "text": {
+        "value": "Evidence",
+        "color_token": "accent",
+        "font_family_token": "metadata",
+        "size_token": "section-marker",
+        "size_pt": 10.5,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.28,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "recruiting",
+  "name": "Recruiting / employer brand",
+  "description": "Sells the company to candidates. Differs from company-intro in audience: candidates evaluate culture, growth path, and team — not capabilities for purchase.",
+  "when_to_use": [
+    "On-site recruiting, university talk, or candidate-facing pitch.",
+    "Audience is candidates considering joining; the deck competes against other job offers.",
+    "Goal is to win interest and follow-up applications, not to close a sale."
+  ],
+  "audience": "external",
+  "default_length_pages": [8, 14],
+  "pipeline": {
+    "agents": ["researcher", "architect", "writer", "critic", "producer"],
+    "overrides": {
+      "researcher": { "web_research": "encouraged", "focus": "company-self" },
+      "architect":  { "enforce_required_sequence": true },
+      "critic":     { "evidence_routing": "relaxed" }
+    }
+  },
+  "voice": {
+    "register": "confident-positioning",
+    "tense": "present",
+    "person": "first-plural",
+    "hedging": "none",
+    "cta": "explicit",
+    "voice_guide_overrides": {
+      "additional_banned_words": [],
+      "lifted_bans": ["world-class"]
+    }
+  },
+  "structure": {
+    "required_sequence": [
+      { "slide_type": "cover",                 "count": 1, "position": "first" },
+      { "slide_type": "cross-cutting-insight", "count": [1, 2] },
+      { "slide_type": "workstream",            "count": [1, 2] },
+      { "slide_type": "proof-grid",            "count": [1, 2] },
+      { "slide_type": "compare-2col",          "count": [0, 1] },
+      { "slide_type": "close",                 "count": 1, "position": "last" }
+    ],
+    "allowed_slide_types": [
+      "cover", "cross-cutting-insight", "workstream", "proof-grid",
+      "compare-2col", "section-break", "close"
+    ],
+    "banned_slide_types": [
+      "mandate-restatement", "engagement-model", "phase-detail",
+      "stream-detail", "timeline"
+    ]
+  },
+  "data_artifacts": {
+    "tables_supported": false,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "relaxed",
+    "specificity_required_pages": "default",
+    "caveat_density": "relaxed"
+  },
+  "intake": {
+    "required": [
+      { "key": "company_name",   "prompt": "Company name (for cover)?" },
+      { "key": "candidate_segment","prompt": "Candidate segment (engineering, sales, university grads, etc.)?" }
+    ],
+    "optional": [
+      { "key": "occasion",       "prompt": "Occasion (campus visit, on-site week, conference recruiting booth)?" },
+      { "key": "key_differentiators","prompt": "1-3 differentiators most relevant to this segment?" }
+    ]
+  }
+}

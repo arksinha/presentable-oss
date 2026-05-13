@@ -1,0 +1,40 @@
+{#
+  _base.html (consulting-style-bold)
+  Per-page section. Adds:
+   - bold page kicker at top-left (page.kicker, falls back to page.section_name)
+   - hairline rule below kicker
+   - eyebrow (NN / SECTION-NAME) below the rule
+   - footer with italic firm tagline, no top rule
+  Cover and section-break override the page_header and footer blocks.
+#}
+<section class="page {% block page_class %}page-default{% endblock %}" data-slide-type="{{ page.slide_type }}">
+  {% if manifest.get('logo') and manifest.logo.get('variants') %}
+    {% set logo_primary = manifest.logo.variants.get('primary') %}
+    {% set logo_light = manifest.logo.variants.get('light') %}
+    <div class="page-logo-zone">
+      {% if logo_primary %}<img class="page-logo page-logo-dark" src="{{ assets_url }}/logos/{{ logo_primary.path | replace('assets/logos/', '') }}" alt="">{% endif %}
+      {% if logo_light %}<img class="page-logo page-logo-light" src="{{ assets_url }}/logos/{{ logo_light.path | replace('assets/logos/', '') }}" alt="">{% endif %}
+    </div>
+  {% endif %}
+  {% block section_number %}
+    {% set sn_num = page.get('section_number', 1) %}
+    {% set sn_name = page.get('section_name') or page.slide_type | replace('-', ' ') %}
+    {% set kicker_text = page.get('kicker') or sn_name %}
+    <div class="page-header">
+      <div class="page-kicker">{{ kicker_text }}</div>
+      <div class="page-header-rule"></div>
+      <div class="section-number">{{ "%02d" | format(sn_num) }} / {{ sn_name | upper }}</div>
+    </div>
+  {% endblock %}
+  <main class="page-body">
+    {% block content %}{% endblock %}
+  </main>
+  {% block footer %}
+    {% set firm_tagline = manifest.get('footer', {}).get('left', 'Decks built for decisions') %}
+    <footer class="page-footer">
+      <span class="footer-zone footer-left">{{ firm_tagline }}</span>
+      <span class="footer-zone footer-center">{{ meta.get('confidentiality', 'Confidential') }}</span>
+      <span class="footer-zone footer-right">{{ "%02d" | format(page.page_number) }} / {{ "%02d" | format(page_total) }}</span>
+    </footer>
+  {% endblock %}
+</section>

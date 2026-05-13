@@ -1,0 +1,23 @@
+{% extends "_base.html" %}
+{% block page_class %}page-section-break{% endblock %}
+{# This page IS the section marker — suppress the top-left marker and the footer. #}
+{% block section_number %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="sb-number">{{ page.fields.section_number }}</div>
+<div class="sb-title-block">
+  <h2 class="sb-title">{{ page.fields.section_title }}</h2>
+  {% if page.fields.framing %}
+  <p class="sb-framing">{{ page.fields.framing }}</p>
+  {% endif %}
+</div>
+{% if page.fields.preview_items %}
+<ul class="sb-preview">
+  {% for item in page.fields.preview_items %}
+  <li>{{ item }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<div></div>
+{% endif %}
+{% endblock %}

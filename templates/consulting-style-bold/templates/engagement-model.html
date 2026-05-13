@@ -1,0 +1,30 @@
+{% extends "_base.html" %}
+{% block page_class %}page-engagement{% endblock %}
+{% block content %}
+<h2 class="engagement-headline">{{ page.fields.headline }}</h2>
+<div class="phase-grid phase-grid-{{ page.fields.phases | length }}">
+  {% for phase in page.fields.phases %}
+  <div class="phase">
+    <div class="phase-name">{{ phase.name }}</div>
+    <div class="phase-duration">{{ phase.duration }}</div>
+    <div class="phase-block">
+      <div class="phase-block-label">Activities</div>
+      <ul class="phase-list">
+        {% for a in phase.activities %}
+        <li>{{ a }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="phase-block">
+      <div class="phase-block-label">Deliverables</div>
+      <ul class="phase-list">
+        {% for d in phase.deliverables %}
+        <li>{{ d }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<div class="team-summary">{{ page.fields.team_summary }}</div>
+{% endblock %}

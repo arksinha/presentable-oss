@@ -1,0 +1,64 @@
+{
+  "id": "all-hands",
+  "name": "All-hands / town hall",
+  "description": "Company-wide all-hands or town-hall deck. Conversational, narrative-driven, builds shared context and energy. Skips researcher, strategist, and critic — the speaker already knows the material.",
+  "when_to_use": [
+    "Company-wide all-hands, town-hall, or quarterly review for employees.",
+    "Audience is the whole company; the goal is alignment and morale, not approval.",
+    "Speaker is a leader who already has the material — the deck supports the talk, not the other way around."
+  ],
+  "audience": "internal",
+  "default_length_pages": [8, 16],
+  "pipeline": {
+    "agents": ["architect", "writer", "producer"],
+    "overrides": {
+      "architect":  { "enforce_required_sequence": true }
+    }
+  },
+  "voice": {
+    "register": "conversational-warm",
+    "tense": "mixed",
+    "person": "first-plural",
+    "hedging": "none",
+    "cta": "soft",
+    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+  },
+  "structure": {
+    "required_sequence": [
+      { "slide_type": "cover",                 "count": 1, "position": "first" },
+      { "slide_type": "cross-cutting-insight", "count": [1, 3] },
+      { "slide_type": "section-break",         "count": [1, 4] },
+      { "slide_type": "workstream",            "count": [0, 2] },
+      { "slide_type": "proof-grid",            "count": [0, 2] },
+      { "slide_type": "close",                 "count": 1, "position": "last" }
+    ],
+    "allowed_slide_types": [
+      "cover", "cross-cutting-insight", "section-break",
+      "workstream", "proof-grid", "compare-2col", "timeline", "close"
+    ],
+    "banned_slide_types": [
+      "mandate-restatement", "engagement-model", "stream-detail",
+      "phase-detail"
+    ]
+  },
+  "data_artifacts": {
+    "tables_supported": false,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "off",
+    "specificity_required_pages": "relaxed",
+    "caveat_density": "off"
+  },
+  "intake": {
+    "required": [
+      { "key": "company_name",  "prompt": "Company name (for cover)?" },
+      { "key": "occasion",      "prompt": "Occasion (Q1 all-hands, anniversary, special)?" }
+    ],
+    "optional": [
+      { "key": "headline_themes","prompt": "1-3 headline themes the deck should land?" },
+      { "key": "speaker_role",   "prompt": "Primary speaker (CEO, founder, exec)?" }
+    ]
+  }
+}

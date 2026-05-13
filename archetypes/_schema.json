@@ -1,0 +1,249 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://presentable/archetypes/_schema.json",
+  "title": "Deck Archetype",
+  "description": "A declarative recipe that specializes the pipeline for one corporate deck use case. See specs/archetypes.md for narrative.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "description",
+    "audience",
+    "default_length_pages",
+    "pipeline",
+    "voice",
+    "structure",
+    "data_artifacts",
+    "validators",
+    "intake"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,40}$",
+      "description": "Stable identifier; matches the filename stem."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 240
+    },
+    "when_to_use": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 8, "maxLength": 240 },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "audience": {
+      "type": "string",
+      "enum": ["external", "internal", "mixed"]
+    },
+    "default_length_pages": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1, "maximum": 200 },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[soft_min, soft_max]; Architect uses as a guide, validator does not enforce."
+    },
+
+    "pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agents"],
+      "properties": {
+        "agents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["researcher", "strategist", "architect", "writer", "critic", "producer"]
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Agents that run, in order. Agents not listed are skipped."
+        },
+        "overrides": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "researcher": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "web_research": { "type": "string", "enum": ["encouraged", "gated", "off"] },
+                "focus":        { "type": "string", "enum": ["client", "company-self", "mixed"] }
+              }
+            },
+            "strategist": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "thesis_required":     { "type": "boolean" },
+                "stress_test_rounds":  { "type": "integer", "minimum": 0, "maximum": 5 }
+              }
+            },
+            "architect": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enforce_required_sequence": { "type": "boolean" }
+              }
+            },
+            "writer": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "critic": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "evidence_routing": { "type": "string", "enum": ["strict", "default", "relaxed", "blame-free"] }
+              }
+            },
+            "producer": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            }
+          }
+        }
+      }
+    },
+
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["register", "tense", "person", "hedging", "cta"],
+      "properties": {
+        "register": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40,
+          "description": "Free-form for v1; will become an enum once specs/voice-registers.md exists."
+        },
+        "tense":   { "type": "string", "enum": ["future", "present", "past", "mixed"] },
+        "person":  { "type": "string", "enum": ["first-singular", "first-plural", "third"] },
+        "hedging": { "type": "string", "enum": ["none", "moderate", "high"] },
+        "cta":     { "type": "string", "enum": ["none", "soft", "explicit"] },
+        "voice_guide_overrides": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "additional_banned_words": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            },
+            "lifted_bans": {
+              "type": "array",
+              "items": { "type": "string" },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_sequence", "allowed_slide_types", "banned_slide_types"],
+      "properties": {
+        "required_sequence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slide_type", "count"],
+            "properties": {
+              "slide_type": { "type": "string", "minLength": 1 },
+              "count": {
+                "oneOf": [
+                  { "type": "integer", "minimum": 0, "maximum": 50 },
+                  {
+                    "type": "array",
+                    "items": { "type": "integer", "minimum": 0, "maximum": 50 },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                ]
+              },
+              "position": { "type": "string", "enum": ["first", "last"] }
+            }
+          }
+        },
+        "allowed_slide_types": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "banned_slide_types": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    },
+
+    "data_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tables_supported", "image_fields_supported", "native_charts_supported"],
+      "properties": {
+        "tables_supported":        { "type": "boolean" },
+        "image_fields_supported":  { "type": "boolean" },
+        "native_charts_supported": { "type": "boolean" }
+      }
+    },
+
+    "validators": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_required_pages", "specificity_required_pages", "caveat_density"],
+      "properties": {
+        "evidence_required_pages":    { "type": "string", "enum": ["default", "strict", "relaxed", "off"] },
+        "specificity_required_pages": { "type": "string", "enum": ["default", "strict", "relaxed", "off"] },
+        "caveat_density":             { "type": "string", "enum": ["default", "strict", "relaxed", "off"] }
+      }
+    },
+
+    "intake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required"],
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "prompt"],
+            "properties": {
+              "key":    { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,40}$" },
+              "prompt": { "type": "string", "minLength": 5, "maxLength": 240 }
+            }
+          },
+          "minItems": 1
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "prompt"],
+            "properties": {
+              "key":    { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,40}$" },
+              "prompt": { "type": "string", "minLength": 5, "maxLength": 240 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

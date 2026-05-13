@@ -1,0 +1,160 @@
+{
+  "_comment": "Maps every required manifest field. timeline-headline (fields.headline) and timeline-intro (fields.intro, optional) are content placeholders. The timeline object-list binds to fields.milestones with cols=5 / gap=28 / max_items=5 and supplies three per-cell sub-shapes (period / label / description) — each carries a relative `binding` so each milestone's fields land in their own placeholder. Drops three layout-static footer-zone shapes.",
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 96.0,
+        "w": 132.25,
+        "h": 19.5
+      },
+      "text": {
+        "value": "03 / THE PATH",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.24,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "timeline-headline",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.headline",
+      "ph_type": "title",
+      "rect_px": {
+        "x": 120.0,
+        "y": 120.0,
+        "w": 1500.0,
+        "h": 39.03
+      },
+      "text": {
+        "value": "{{fields.headline}}",
+        "color_token": "accent",
+        "font_family_token": "heading",
+        "size_token": "h2",
+        "size_pt": 24.0,
+        "weight": 600,
+        "letter_spacing_em": -0.006,
+        "leading_pct": 122.0
+      }
+    },
+    {
+      "id": "timeline-intro",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.intro",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 175.03,
+        "w": 1300.0,
+        "h": 50.0
+      },
+      "text": {
+        "value": "{{fields.intro}}",
+        "color_token": "ink-muted",
+        "font_family_token": "body",
+        "size_token": "body-medium",
+        "size_pt": 12.0,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "timeline",
+      "kind": "object-list",
+      "binding": "fields.milestones",
+      "rect_px": {
+        "x": 120.0,
+        "y": 255.83,
+        "w": 1680.0,
+        "h": 205.17
+      },
+      "layout": {
+        "cols": 5,
+        "gap_px": 28.0,
+        "max_items": 5
+      },
+      "item_template": [
+        {
+          "id": "milestone-period",
+          "kind": "text-frame",
+          "binding": "period",
+          "rect_px": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 308.0,
+            "h": 22.0
+          },
+          "text": {
+            "value": "{{period}}",
+            "color_token": "accent",
+            "font_family_token": "metadata",
+            "size_token": "label",
+            "size_pt": 9.0,
+            "weight": 600,
+            "transform": "uppercase",
+            "letter_spacing_em": 0.14,
+            "leading_pct": 150.0
+          }
+        },
+        {
+          "id": "milestone-label",
+          "kind": "text-frame",
+          "binding": "label",
+          "rect_px": {
+            "x": 0.0,
+            "y": 30.0,
+            "w": 308.0,
+            "h": 50.0
+          },
+          "text": {
+            "value": "{{label}}",
+            "color_token": "ink",
+            "font_family_token": "heading",
+            "size_token": "body-large",
+            "size_pt": 15.0,
+            "weight": 500,
+            "leading_pct": 122.0
+          }
+        },
+        {
+          "id": "milestone-description",
+          "kind": "text-frame",
+          "binding": "description",
+          "rect_px": {
+            "x": 0.0,
+            "y": 88.0,
+            "w": 308.0,
+            "h": 110.0
+          },
+          "text": {
+            "value": "{{description}}",
+            "color_token": "ink-muted",
+            "font_family_token": "body",
+            "size_token": "body-medium",
+            "size_pt": 12.0,
+            "leading_pct": 150.0
+          }
+        }
+      ]
+    }
+  ]
+}

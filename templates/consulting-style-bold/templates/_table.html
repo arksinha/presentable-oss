@@ -1,0 +1,24 @@
+{# Typed-field partial: renders a value of shape {"type": "table", ...}.
+   See specs/archetypes.md "Tables and images". Referenced from slide
+   templates via:  {{ page.fields.foo | render_field | safe }}        #}
+<figure class="table-figure{% if field.get('emphasis_col') %} has-emphasis{% endif %}">
+  <table class="data-table">
+    {% if field.get('headers') %}
+    <thead>
+      <tr>
+        {% for h in field.headers %}<th>{{ h }}</th>{% endfor %}
+      </tr>
+    </thead>
+    {% endif %}
+    <tbody>
+      {% for row in field.rows %}
+      <tr>
+        {% for cell in row %}
+        <td{% if loop.index == field.get('emphasis_col') %} class="emphasis"{% endif %}>{{ cell }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if field.get('caption') %}<figcaption class="table-caption">{{ field.caption }}</figcaption>{% endif %}
+</figure>

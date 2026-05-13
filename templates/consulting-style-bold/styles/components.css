@@ -1,0 +1,1251 @@
+/* ==================================================
+   Shared components: page header, footer
+   ================================================== */
+
+.page-header {
+  position: absolute;
+  top: 60px;
+  left: var(--margin-left);
+  right: var(--margin-right);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Kicker shares its row with the absolute-positioned logo zone. Reserve
+   right-side clearance so a long kicker can never run under the logo, and
+   force a min-height that vertically centers the kicker on the logo (logo
+   width 230px / aspect 5.325 ≈ 43px tall). */
+.page-kicker {
+  font-family: var(--font-heading);
+  font-size: var(--text-page-kicker);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  color: var(--color-accent);
+  line-height: 1.2;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  padding-right: 280px;
+}
+
+.page-header-rule {
+  height: 1.5px;
+  background: var(--color-rule-strong);
+  width: 100%;
+}
+
+.section-number {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-marker);
+  font-weight: 600;
+  letter-spacing: var(--section-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Body content sits below the absolute-positioned header. Padding clears
+   logo/kicker row (~52) + gap (20) + rule (~2) + gap (20) + eyebrow (~16). */
+.page-body {
+  padding-top: 90px;
+}
+
+.page-footer {
+  position: absolute;
+  left: var(--margin-left);
+  right: var(--margin-right);
+  bottom: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.footer-zone { flex: 1 1 0; }
+.footer-left {
+  text-align: left;
+  font-style: italic;
+  color: var(--color-ink);
+}
+.footer-center { text-align: center; }
+.footer-right {
+  text-align: right;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-muted);
+}
+
+/* ==================================================
+   1. Cover
+   ================================================== */
+
+.page-cover {
+  background: var(--color-bg);
+}
+
+.page-cover .page-body {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  row-gap: 28px;
+}
+
+.cover-title {
+  align-self: end;
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  font-weight: 350;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  color: var(--color-ink);
+  max-width: 1500px;
+}
+
+.cover-subtitle {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-subtitle-large);
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+  max-width: 1200px;
+}
+
+.cover-metadata-strip {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  column-gap: 72px;
+  padding-top: 28px;
+  margin-top: 8px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  align-items: start;
+}
+
+.cover-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cover-meta-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-body-tiny);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.cover-meta-value {
+  font-family: var(--font-body);
+  font-size: var(--text-meta-value);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+/* First warm-accent appearance: firm name on cover. */
+.cover-meta-firm .cover-meta-value {
+  color: var(--color-warm);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.002em;
+}
+
+/* ==================================================
+   2. Mandate restatement
+   ================================================== */
+
+.mandate-headline {
+  max-width: 1500px;
+  margin-top: 32px;
+  margin-bottom: 56px;
+}
+
+.mandate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  column-gap: 64px;
+  flex: 1 1 auto;
+  align-items: start;
+}
+
+.mandate-body {
+  max-width: 1040px;
+}
+
+.mandate-body p {
+  font-size: var(--text-body-large);
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.mandate-citation {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  font-family: var(--font-metadata);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-muted);
+}
+
+.mandate-pullquote {
+  border-left: 2px solid var(--color-accent);
+  padding: 8px 0 8px 24px;
+}
+
+.mandate-pullquote blockquote {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-subtitle);
+  line-height: 1.42;
+  color: var(--color-ink);
+}
+
+.mandate-pullquote cite {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  font-style: normal;
+}
+
+/* ==================================================
+   3. Workstream
+   ================================================== */
+
+.ws-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 36px;
+}
+
+.ws-body {
+  max-width: 1280px;
+  flex: 1 1 auto;
+}
+
+.ws-body p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.ws-evidence {
+  margin-top: auto;
+  padding: 4px 0 4px 22px;
+  border-left: 2px solid var(--color-accent);
+  max-width: 1500px;
+}
+
+.evidence-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.evidence-list li {
+  font-size: var(--text-body-tiny);
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.evidence-list li::before {
+  content: "—";
+  color: var(--color-ink-muted);
+  flex-shrink: 0;
+}
+
+.evidence-claim { color: var(--color-ink); font-size: var(--text-body-tiny); }
+.evidence-citation {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--color-ink-muted);
+  margin-left: 8px;
+  letter-spacing: 0.01em;
+}
+
+/* ==================================================
+   4. Compare 2-col
+   ================================================== */
+
+.compare-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.compare-framing {
+  max-width: 1300px;
+  color: var(--color-ink-muted);
+  font-size: var(--text-body-medium);
+  line-height: 1.55;
+  margin-bottom: 44px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  column-gap: 56px;
+  flex: 1 1 auto;
+}
+
+.compare-divider {
+  width: 1px;
+  background: var(--color-rule);
+}
+
+.compare-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.compare-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+}
+
+.compare-body p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+/* ==================================================
+   5. Timeline
+   ================================================== */
+
+.timeline-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.timeline-intro {
+  max-width: 1300px;
+  color: var(--color-ink-muted);
+  font-size: var(--text-body-medium);
+  line-height: 1.55;
+  margin-bottom: 56px;
+}
+
+.timeline-horizontal {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 28px;
+  position: relative;
+  padding-top: 40px;
+  flex: 0 0 auto;
+}
+
+.timeline-horizontal::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(26, 40, 71, 0.25);  /* accent at low opacity */
+}
+
+.timeline-horizontal .milestone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding-top: 26px;
+  padding-right: 16px;
+}
+
+.timeline-horizontal .milestone::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+.milestone-period {
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.milestone-label {
+  font-family: var(--font-heading);
+  font-size: var(--text-body-large);
+  font-weight: 450;
+  color: var(--color-ink);
+  line-height: 1.22;
+  margin-bottom: 10px;
+}
+
+.milestone-description {
+  font-size: var(--text-body);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.timeline-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 24px;
+  border-left: var(--rule-weight) solid var(--color-rule);
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.timeline-vertical .milestone {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  column-gap: 40px;
+  align-items: start;
+  position: relative;
+  padding-left: 8px;
+}
+
+.timeline-vertical .milestone::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+.timeline-vertical .milestone-period {
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.timeline-vertical .milestone-body > .milestone-label {
+  margin-bottom: 6px;
+}
+
+/* ==================================================
+   6. Cross-cutting insight
+   ================================================== */
+
+.insight-frame {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  row-gap: 96px;
+  align-content: center;
+  justify-items: start;
+  height: 100%;
+  padding: 72px 0;
+}
+
+.insight-headline {
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+  max-width: 1500px;
+}
+
+.insight-body {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 30px;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+  max-width: 1320px;
+}
+
+.insight-support {
+  width: 100%;
+  align-self: end;
+  padding-top: 44px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+}
+
+.insight-support-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 80px;
+}
+
+.insight-support-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 80px;
+  row-gap: 36px;
+}
+
+.insight-support-item {
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-ink);
+  padding-right: 8px;
+}
+
+.insight-support-item::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--color-accent);
+  margin-bottom: 14px;
+}
+
+/* ==================================================
+   7. Engagement model
+   ================================================== */
+
+.engagement-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 44px;
+}
+
+.phase-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 28px;
+  flex: 1 1 auto;
+  align-items: stretch;
+}
+
+.phase {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 18px;
+  border-left: 2px solid var(--color-accent);
+}
+
+.phase-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-body-large);
+  font-weight: 450;
+  color: var(--color-accent);
+  line-height: 1.22;
+}
+
+.phase-duration {
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-bottom: 10px;
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+}
+
+.phase-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phase-block-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.phase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phase-list li {
+  font-size: var(--text-body-small);
+  line-height: 1.45;
+  color: var(--color-ink);
+  padding-left: 22px;
+  position: relative;
+}
+
+.phase-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+}
+
+.team-summary {
+  margin-top: 36px;
+  padding-top: 14px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-ink);
+  max-width: 1500px;
+}
+
+/* ==================================================
+   8. Close
+   ================================================== */
+
+.page-close .page-body {
+  justify-content: flex-end;
+}
+
+.close-frame {
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  row-gap: 28px;
+  padding-bottom: 72px;
+}
+
+.close-headline {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  max-width: 1500px;
+}
+
+.close-body {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  max-width: 1200px;
+}
+
+.close-next-step {
+  padding: 22px 28px;
+  border-left: 2px solid var(--color-accent);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-ink);
+  max-width: 1300px;
+  background: var(--color-accent-tint);
+}
+
+.close-signoff {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+/* Second warm-accent appearance: firm name at close. */
+.close-firmmark {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--text-subtitle);
+  color: var(--color-warm);
+  letter-spacing: -0.002em;
+}
+
+.close-contact {
+  font-family: var(--font-metadata);
+  font-size: var(--text-metadata);
+  font-weight: 500;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* ==================================================
+   9. Proof grid
+   ================================================== */
+
+.pg-headline {
+  max-width: 1500px;
+  margin-top: 4px;
+  margin-bottom: 24px;
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.014em;
+  color: var(--color-accent);
+}
+
+.pg-intro {
+  max-width: 1280px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  margin-bottom: 44px;
+  font-weight: 400;
+}
+
+.pg-grid {
+  display: grid;
+  gap: 28px 28px;
+  align-content: start;
+}
+
+.pg-grid-3,
+.pg-grid-6 { grid-template-columns: repeat(3, 1fr); }
+.pg-grid-4 { grid-template-columns: repeat(2, 1fr); }
+.pg-grid-5 { grid-template-columns: repeat(3, 1fr); }
+
+.pg-tile {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 28px 30px 30px;
+  border: 1px solid var(--color-rule);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 6px;
+  background: var(--color-bg);
+  gap: 14px;
+}
+
+.pg-tile-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.pg-tile-heading {
+  font-family: var(--font-heading);
+  font-size: var(--text-subtitle);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--color-accent);
+  margin-bottom: 4px;
+}
+
+.pg-tile-body {
+  font-size: var(--text-body-medium);
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  font-weight: 400;
+}
+
+/* Dark-navy POV closing strip — sits at the bottom of the body content. */
+.pg-closing {
+  margin-top: auto;
+  padding: 28px 36px;
+  background: var(--color-accent-dark);
+  color: var(--color-bg);
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  column-gap: 40px;
+  align-items: baseline;
+  border-radius: 4px;
+}
+
+.pg-closing-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 700;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-bg);
+  opacity: 0.9;
+}
+
+.pg-closing-body {
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-size: var(--text-meta-value);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-bg);
+  max-width: 1300px;
+}
+
+/* ==================================================
+   10. Stream detail
+   ================================================== */
+
+.sd-headline {
+  max-width: 1500px;
+  margin-top: 24px;
+  margin-bottom: 14px;
+}
+
+.sd-subhead {
+  max-width: 1280px;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  margin-bottom: 48px;
+}
+
+.sd-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 72px;
+  flex: 1 1 auto;
+  align-items: start;
+}
+
+.sd-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.sd-col-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+}
+
+.sd-points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sd-points li {
+  position: relative;
+  padding-left: 24px;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.sd-points li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-ink-muted);
+}
+
+.sd-right-body p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  max-width: 720px;
+}
+
+.sd-questions {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+}
+
+.sd-questions-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 14px;
+}
+
+.sd-questions-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 56px;
+  row-gap: 10px;
+}
+
+.sd-questions-list li {
+  position: relative;
+  padding-left: 28px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-body-medium);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.sd-questions-list li::before {
+  content: "?";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-heading);
+  font-style: normal;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+/* ==================================================
+   11. Phase detail
+   ================================================== */
+
+.pd-header {
+  display: flex;
+  align-items: baseline;
+  gap: 36px;
+  margin-top: 28px;
+  margin-bottom: 36px;
+}
+
+/* Warm accent (--color-warm) is reserved for wayfinding elements only:
+   cover firm mark, section-break section number, close firm mark,
+   and phase-detail phase chips. Do not use warm for body emphasis,
+   headlines, or decoration. */
+.pd-label {
+  font-family: var(--font-metadata);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--color-warm);
+  padding: 10px 18px;
+}
+
+.pd-name {
+  /* inherits h2 defaults: Source Serif 4, 32px, weight 600, navy */
+  max-width: 1400px;
+}
+
+.pd-metadata {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 40px;
+  padding: 20px 28px;
+  border-top: var(--rule-weight) solid var(--color-rule);
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+  background: rgba(26, 40, 71, 0.04);
+  margin-bottom: 44px;
+}
+
+.pd-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pd-meta-key {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.pd-meta-value {
+  font-family: var(--font-body);
+  font-size: var(--text-meta-value);
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.35;
+}
+
+.pd-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 72px;
+  flex: 1 1 auto;
+  align-items: start;
+}
+
+.pd-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.pd-col-label {
+  font-family: var(--font-metadata);
+  font-size: var(--text-section-label);
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+}
+
+.pd-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pd-points li {
+  position: relative;
+  padding-left: 24px;
+  font-size: var(--text-body-small);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.pd-points li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+}
+
+/* ==================================================
+   12. Section break — full-bleed dark navy page.
+   This page IS the section marker. Its template
+   suppresses the top-left .section-number marker
+   and the standard footer.
+   ================================================== */
+
+.page-section-break {
+  background: var(--color-accent-dark);
+  color: var(--color-accent-tint);
+}
+
+.page-section-break .page-body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  row-gap: 64px;
+  height: 100%;
+}
+
+/* Third warm-accent appearance: section-break "PART TWO" label. */
+.sb-number {
+  font-family: var(--font-metadata);
+  font-size: var(--text-body-tiny);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-warm);
+  padding-top: 4px;
+}
+
+.sb-title-block {
+  align-self: end;
+  max-width: 1500px;
+}
+
+.sb-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  font-weight: 350;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  color: var(--color-accent-tint);
+  margin-bottom: 28px;
+}
+
+.sb-framing {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--text-subtitle-large);
+  line-height: 1.45;
+  color: var(--color-warm);
+  max-width: 1200px;
+}
+
+.sb-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(243, 240, 234, 0.18);
+  max-width: 900px;
+}
+
+.sb-preview li {
+  font-family: var(--font-metadata);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-warm);
+  padding-left: 20px;
+  position: relative;
+}
+
+.sb-preview li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  font-size: 16px;
+  color: var(--color-warm);
+}
+
+/* Page logo zone — top-right corner of every page that declares a manifest.logo
+   block. Two variants supported: dark-on-transparent (`.page-logo-dark`,
+   default) and light-on-transparent (`.page-logo-light`, swapped in on dark
+   page backgrounds). Width is fixed; aspect ratio determines height. */
+.page-logo-zone {
+  position: absolute;
+  top: 64px;
+  right: 120px;
+  width: 230px;
+  z-index: 2;
+  pointer-events: none;
+}
+.page-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.page-logo-light {
+  display: none;
+}
+/* Dark-background pages: hide the dark variant, show the light variant. */
+.page-cover .page-logo-dark,
+.page-section-break .page-logo-dark {
+  display: none;
+}
+.page-cover .page-logo-light,
+.page-section-break .page-logo-light {
+  display: block;
+}
+
+/* === remediation:F4-dark-cover BEGIN === */
+/* Dark cover variant. Reference deck uses a full-bleed dark cover with light
+   text. The cover wrapper is .page-cover (set by cover.html via
+   {% block page_class %}page-cover{% endblock %}); inner elements use
+   .cover-title, .cover-subtitle, .cover-meta-{label,value}. We override
+   them all to a light-on-dark treatment. */
+.page-cover {
+  background: var(--color-accent-dark);
+  color: var(--color-bg);
+}
+.page-cover .cover-title {
+  color: var(--color-bg);
+}
+.page-cover .cover-subtitle {
+  color: var(--color-bg);
+  opacity: 0.85;
+}
+.page-cover .cover-meta-label {
+  color: var(--color-warm);
+}
+.page-cover .cover-meta-value {
+  color: var(--color-bg);
+}
+.page-cover hr,
+.page-cover .cover-rule {
+  border-color: var(--color-warm);
+  opacity: 0.5;
+}
+/* === remediation:F4-dark-cover END === */
+
+/* ---------------------------------------------------------------------------
+   Typed-field partials: tables and images.
+
+   Used by archetypes that opt into structured numeric content (PE pitch,
+   investor pitch, business case, board, status review, M&A, ...). Slide
+   templates render these via the render_field Jinja global, e.g.:
+       {{ page.fields.financials | render_field | safe }}
+   See specs/archetypes.md "Tables and images".
+   --------------------------------------------------------------------------- */
+
+.table-figure {
+  margin: 18px 0;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: var(--text-body-small);
+  font-feature-settings: "tnum" 1, "lnum" 1;     /* tabular & lining figures */
+  color: var(--color-ink);
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 14px;
+  text-align: right;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  text-align: left;
+  color: var(--color-ink-muted);
+}
+
+.data-table th {
+  font-weight: 600;
+  letter-spacing: var(--metadata-tracking);
+  text-transform: uppercase;
+  font-size: var(--text-label);
+  color: var(--color-ink-muted);
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.data-table td.emphasis {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.table-caption {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: var(--text-metadata);
+  color: var(--color-ink-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Image figure — for chart-as-image and diagram embeds. */
+.image-figure {
+  margin: 18px 0;
+}
+
+.image-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.image-caption {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: var(--text-metadata);
+  color: var(--color-ink-muted);
+  letter-spacing: 0.02em;
+}

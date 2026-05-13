@@ -1,0 +1,67 @@
+{
+  "id": "postmortem",
+  "name": "Postmortem / incident review",
+  "description": "Blame-free retrospective for a significant incident, missed launch, or strategic failure. Names what happened, why, and what changes make recurrence less likely. Critic uses blame-free routing.",
+  "when_to_use": [
+    "Post-incident review for a production outage, security incident, or major customer failure.",
+    "Retrospective on a missed launch or significant project failure.",
+    "Audience is internal — engineering, exec leadership, or a customer trust meeting."
+  ],
+  "audience": "internal",
+  "default_length_pages": [8, 14],
+  "pipeline": {
+    "agents": ["researcher", "architect", "writer", "critic", "producer"],
+    "overrides": {
+      "researcher": { "web_research": "off", "focus": "company-self" },
+      "architect":  { "enforce_required_sequence": true },
+      "critic":     { "evidence_routing": "blame-free" }
+    }
+  },
+  "voice": {
+    "register": "blame-free-analytical",
+    "tense": "past",
+    "person": "first-plural",
+    "hedging": "moderate",
+    "cta": "explicit",
+    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+  },
+  "structure": {
+    "required_sequence": [
+      { "slide_type": "cover",                 "count": 1, "position": "first" },
+      { "slide_type": "cross-cutting-insight", "count": [1, 2] },
+      { "slide_type": "timeline",              "count": 1 },
+      { "slide_type": "stream-detail",         "count": [2, 5] },
+      { "slide_type": "compare-2col",          "count": [0, 2] },
+      { "slide_type": "close",                 "count": 1, "position": "last" }
+    ],
+    "allowed_slide_types": [
+      "cover", "cross-cutting-insight", "timeline", "stream-detail",
+      "compare-2col", "section-break", "close"
+    ],
+    "banned_slide_types": [
+      "mandate-restatement", "engagement-model", "workstream",
+      "phase-detail", "proof-grid"
+    ]
+  },
+  "data_artifacts": {
+    "tables_supported": true,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "strict",
+    "specificity_required_pages": "strict",
+    "caveat_density": "default"
+  },
+  "intake": {
+    "required": [
+      { "key": "incident_name",  "prompt": "Incident name or short identifier?" },
+      { "key": "incident_date",  "prompt": "Incident date (or date range)?" },
+      { "key": "severity",       "prompt": "Severity / customer impact summary?" }
+    ],
+    "optional": [
+      { "key": "audience_type",   "prompt": "Audience (engineering retro, exec review, customer trust)?" },
+      { "key": "remediation_owner","prompt": "Who owns the remediation actions?" }
+    ]
+  }
+}

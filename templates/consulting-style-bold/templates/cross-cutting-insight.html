@@ -1,0 +1,14 @@
+{% extends "_base.html" %}
+{% block page_class %}page-insight{% endblock %}
+{% block content %}
+<div class="insight-frame">
+  <h2 class="insight-headline">{{ page.fields.headline }}</h2>
+  <p class="insight-body">{{ page.fields.insight_body }}</p>
+  {% set sp_count = page.fields.support_points | length %}
+  <div class="insight-support {% if sp_count == 4 %}insight-support-grid{% else %}insight-support-row{% endif %}">
+    {% for sp in page.fields.support_points %}
+    <div class="insight-support-item">{{ sp }}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "_base.html" %}
+{% block page_class %}page-phase-detail{% endblock %}
+{% block section_number %}
+  {% if page.fields.section_header %}
+    <div class="section-number">{{ page.fields.section_header }}</div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+{% block content %}
+<div class="pd-header">
+  <span class="pd-label">{{ page.fields.phase_label }}</span>
+  <h2 class="pd-name">{{ page.fields.phase_name }}</h2>
+</div>
+<div class="pd-metadata">
+  {% for row in page.fields.metadata %}
+  <div class="pd-meta-row">
+    <div class="pd-meta-key">{{ row.key }}</div>
+    <div class="pd-meta-value">{{ row.value }}</div>
+  </div>
+  {% endfor %}
+</div>
+<div class="pd-columns">
+  <section class="pd-col">
+    <div class="pd-col-label">{{ page.fields.left_column_label }}</div>
+    <ul class="pd-points">
+      {% for p in page.fields.left_column_points %}
+      <li>{{ p }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="pd-col">
+    <div class="pd-col-label">{{ page.fields.right_column_label }}</div>
+    <ul class="pd-points">
+      {% for p in page.fields.right_column_points %}
+      <li>{{ p }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

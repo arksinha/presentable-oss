@@ -1,0 +1,36 @@
+{% extends "_base.html" %}
+{% block page_class %}page-stream-detail{% endblock %}
+{% block content %}
+<h2 class="sd-headline">{{ page.fields.headline }}</h2>
+{% if page.fields.subhead %}
+<p class="sd-subhead">{{ page.fields.subhead }}</p>
+{% endif %}
+<div class="sd-columns">
+  <section class="sd-col sd-left">
+    <div class="sd-col-label">{{ page.fields.left_column_label }}</div>
+    <ul class="sd-points">
+      {% for point in page.fields.left_column_points %}
+      <li>{{ point }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="sd-col sd-right">
+    <div class="sd-col-label">{{ page.fields.right_column_label }}</div>
+    <div class="sd-right-body">
+      {% for para in page.fields.right_column_body.split('\n\n') if para.strip() %}
+      <p>{{ para }}</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% if page.fields.questions %}
+<div class="sd-questions">
+  <div class="sd-questions-label">Open questions</div>
+  <ul class="sd-questions-list">
+    {% for q in page.fields.questions %}
+    <li>{{ q }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% endblock %}

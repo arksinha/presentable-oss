@@ -1,0 +1,122 @@
+{
+  "library": "consulting-serious",
+  "archetype": "company-intro",
+  "meta": {
+    "client_name": "Inquinox Capital",
+    "deck_date": "2026-05-03",
+    "confidentiality": "Strictly Private & Confidential",
+    "prepared_by": "Meridian Partners",
+    "firm_name": "Meridian Partners"
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "slide_type": "cover",
+      "slug": "cover",
+      "fields": {
+        "title": "Operating muscle for institutional investors",
+        "subtitle": "An introduction \u2014 prepared for Inquinox, May 2026"
+      },
+      "evidence": []
+    },
+    {
+      "page_number": 2,
+      "slide_type": "cross-cutting-insight",
+      "slug": "positioning",
+      "fields": {
+        "headline": "Most operating teams optimize at the company level. We optimize across the portfolio.",
+        "insight_body": "Portfolio-level operating support sits between the deal team that bought the company and the management team running it. Our position: the patterns that move the needle \u2014 pricing discipline, sales productivity, mid-market GTM \u2014 repeat across companies and across vintages, and they are best learned across the portfolio rather than rediscovered inside each one.",
+        "support_points": [
+          "Six engagements across three PE platforms in the last 18 months.",
+          "Practice anchors: pricing, GTM, mid-market sales, post-merger integration.",
+          "Working model: senior team in the room, no junior pyramid behind a partner."
+        ]
+      },
+      "evidence": [
+        {
+          "citation": "[user-stated]",
+          "claim": "internal portfolio review"
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "slide_type": "workstream",
+      "slug": "what-we-do",
+      "fields": {
+        "headline": "Four areas where we move portfolio-level KPIs in the first 100 days",
+        "body": "Pricing \u2014 re-segmenting price across the customer base when the original list was set in a different rate environment, and re-anchoring renewal economics.\n\nGTM redesign \u2014 rebuilding the outbound motion when the seed-stage playbook outlasts product-market fit, with named-account targeting in the seat next to existing reps.\n\nMid-market sales \u2014 standing up a dedicated mid-market practice for portfolio companies stuck between SMB self-serve and enterprise sales motions; staffing it with operators not advisors.\n\nPost-merger integration \u2014 sequenced integration work for tuck-in acquisitions inside platform companies, avoiding the customary 12-month freeze and the people exodus that comes with it."
+      },
+      "evidence": [
+        {
+          "citation": "[user-stated]",
+          "claim": "case studies on file"
+        }
+      ]
+    },
+    {
+      "page_number": 4,
+      "slide_type": "proof-grid",
+      "slug": "proof",
+      "fields": {
+        "headline": "Six engagements where the operating thesis showed up in the data within two quarters.",
+        "intro": "We do not publish client names. Engagement details below are anonymized; references available under NDA on request.",
+        "tiles": [
+          {
+            "label": "PRICING",
+            "heading": "$8M ARR uplift, vertical SaaS",
+            "body": "Re-segmented price for the bottom two tiers of a 4,200-account base; targeted lift held in renewal."
+          },
+          {
+            "label": "GTM",
+            "heading": "Outbound rebuild, fintech",
+            "body": "Replaced channel-led pipeline with named-account outbound; pipeline coverage 1.6x \u2192 3.1x in 90 days."
+          },
+          {
+            "label": "MID-MARKET",
+            "heading": "Dedicated practice stood up, healthtech",
+            "body": "Built a 6-person mid-market sales pod; first three deals closed in quarter four; payback under nine months."
+          },
+          {
+            "label": "PMI",
+            "heading": "Tuck-in integration, industrial software",
+            "body": "Sequenced integration of a $40M ARR tuck-in across product, sales, and customer success in 14 weeks."
+          }
+        ],
+        "closing_strip": "Across these six engagements, the median time-to-first-measured-impact was 11 weeks."
+      },
+      "evidence": [
+        {
+          "citation": "[user-stated]",
+          "claim": "engagement records"
+        }
+      ]
+    },
+    {
+      "page_number": 5,
+      "slide_type": "compare-2col",
+      "slug": "differentiation",
+      "fields": {
+        "headline": "We are deliberately not a generalist firm \u2014 here is what that trades off.",
+        "framing": "Two ways portfolio support is sold; we sit firmly in the second.",
+        "left_label": "TRADITIONAL OPERATING-PARTNER MODEL",
+        "left_body": "Industry-generalist teams parachute in for short, broad assessments. Heavy on slides, light on operating depth. Often optimized to be re-sold across the portfolio, not to land in any one company.",
+        "right_label": "OUR APPROACH",
+        "right_body": "Functional specialists in pricing / GTM / sales / PMI. Six-to-fourteen-week sleeves with named operators in the room weekly. We do not sell the next phase from inside this one."
+      },
+      "evidence": []
+    },
+    {
+      "page_number": 6,
+      "slide_type": "close",
+      "slug": "close",
+      "fields": {
+        "headline": "If this lands, next step is a 45-minute working call to walk one portfolio company together.",
+        "body": "We open with a single workstream on a single company. The working model lands faster from real work than from any pitch document, this one included.",
+        "next_step": "Holding time week of 13/05 or 20/05 \u2014 your team picks the company.",
+        "contact": "partners@meridian.example  \u00b7  +44 20 0000 0000"
+      },
+      "evidence": []
+    }
+  ]
+}

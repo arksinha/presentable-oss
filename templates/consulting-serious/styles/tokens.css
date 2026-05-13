@@ -1,0 +1,48 @@
+:root {
+  /* Palette */
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #6b6b6b;
+  --color-rule: #d4d4d4;
+  --color-bg: #fdfdfc;
+  --color-accent: #1a2847;       /* deeper navy */
+  --color-warm: #c97b4a;         /* used sparingly — exactly 3 places */
+  --color-accent-tint: #eef0f4;  /* light navy tint — commentary bands */
+  --color-accent-dark: #0f1a2e;  /* section-break backgrounds */
+  --color-paper: #f3f0ea;        /* warm off-white — text on dark navy */
+  --color-ink-on-dark-muted: #a8b0be; /* desaturated cool grey — muted text on dark navy */
+
+  /* Typography families */
+  --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-metadata: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Type scale */
+  --text-h1: 48px;
+  --text-h2: 32px;
+  --text-h3: 22px;
+  --text-body: 18px;             /* prose body — sized for slide viewing */
+  --text-body-small: 15px;       /* dense list contexts where 18 would wrap */
+  --text-section-marker: 13px;   /* top-left section marker */
+  --text-section-label: 13px;    /* column / zone labels (EVIDENCE, WHO WE ENGAGE, etc.) */
+  --text-label: 12px;            /* in-page tile-level category tags (STREAM 01, PHASE 0) */
+  --text-metadata: 11px;         /* footer + contact line */
+
+  /* Page geometry */
+  --page-width: 1920px;
+  --page-height: 1080px;
+  --margin-top: 96px;
+  --margin-bottom: 96px;
+  --margin-left: 120px;
+  --margin-right: 120px;
+  --content-width: 1680px;   /* page-width − margin-left − margin-right */
+  --content-height: 888px;   /* page-height − margin-top − margin-bottom */
+
+  /* Grid */
+  --grid-columns: 12;
+  --grid-gutter: 24px;
+
+  /* Detail */
+  --metadata-tracking: 0.14em;
+  --section-tracking: 0.24em;  /* wider tracking for top-left section marker */
+  --rule-weight: 1px;
+}

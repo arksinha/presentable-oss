@@ -1,0 +1,7 @@
+{# Typed-field partial: renders a value of shape {"type": "image", ...}.
+   See specs/archetypes.md "Tables and images". Referenced from slide
+   templates via:  {{ page.fields.foo | render_field | safe }}        #}
+<figure class="image-figure">
+  <img src="{{ field.src }}" alt="{{ field.alt }}"{% if field.get('width') %} style="width: {{ field.width }}"{% endif %} />
+  {% if field.get('caption') %}<figcaption class="image-caption">{{ field.caption }}</figcaption>{% endif %}
+</figure>

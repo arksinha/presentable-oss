@@ -1,0 +1,47 @@
+{
+  "library": "consulting-style-bold",
+  "meta": {
+    "client_name": "Sample Client",
+    "deck_date": "2026-04-26",
+    "confidentiality": "Confidential",
+    "firm_name": "Presentable",
+    "prepared_by": "Presentable"
+  },
+  "pages": [
+    {
+      "page_number": 3,
+      "slide_type": "proof-grid",
+      "slug": "three-capabilities",
+      "section_number": 2,
+      "section_name": "AI CoE",
+      "kicker": "Three Capabilities",
+      "fields": {
+        "headline": "Three productized capabilities we run today — document extraction, agentic platforms, AI-led code acceleration.",
+        "intro": "Our team has heavily adopted AI internally. What we deploy to clients is what we run on ourselves.",
+        "tiles": [
+          {
+            "label": "Document extraction",
+            "heading": "Packaged extraction accelerator",
+            "body": "Open-source stack with image correction, structured chunking, and semantic extraction, assembled into custom client-aligned extraction pipelines."
+          },
+          {
+            "label": "Agentic platforms",
+            "heading": "Agentic platform build expertise",
+            "body": "We build agentic platforms for clients in production: multi-agent orchestration, tool use, and human-in-the-loop patterns, not lab demos."
+          },
+          {
+            "label": "Code acceleration",
+            "heading": "Agent of change for AI-led code acceleration",
+            "body": "Our team has heavily adopted AI internally for code acceleration. We deploy the same practice into client orgs as an agent of change."
+          }
+        ],
+        "closing_strip": "We deploy what we run. The live algo platform build at a tier-1 sell-side bank is the proof — same engagement, same AI-inside-delivery practice."
+      },
+      "evidence": [
+        {"claim": "Document extractor — packaged accelerator on open-source stack with image correction, structured chunking, and semantic extraction.", "citation": "[user-stated]"},
+        {"claim": "We build agentic platforms for clients.", "citation": "[user-stated]"},
+        {"claim": "Our team has heavily adopted AI internally for code acceleration.", "citation": "[user-stated]"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{% extends "_base.html" %}
+{% block page_class %}page-proof-grid{% endblock %}
+{% block content %}
+{% set tile_count = page.fields.tiles | length %}
+{% set grid_class = 'pg-grid pg-grid-' ~ tile_count %}
+<h2 class="pg-headline">{{ page.fields.headline }}</h2>
+{% if page.fields.intro %}
+<p class="pg-intro">{{ page.fields.intro }}</p>
+{% endif %}
+<div class="{{ grid_class }}">
+  {% for tile in page.fields.tiles %}
+  <article class="pg-tile">
+    <div class="pg-tile-label">{{ tile.label }}</div>
+    <h3 class="pg-tile-heading">{{ tile.heading }}</h3>
+    <p class="pg-tile-body">{{ tile.body }}</p>
+  </article>
+  {% endfor %}
+</div>
+{% if page.fields.closing_strip %}
+<div class="pg-closing">
+  <div class="pg-closing-label">Our point of view</div>
+  <p class="pg-closing-body">{{ page.fields.closing_strip }}</p>
+</div>
+{% endif %}
+{% endblock %}

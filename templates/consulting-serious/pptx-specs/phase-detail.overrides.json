@@ -1,0 +1,236 @@
+{
+  "_comment": "Maps every required manifest field. pd-label (fields.phase_label, transform=uppercase) and pd-name (fields.phase_name) are content placeholders. pd-metadata is an object-list bound to fields.metadata with two per-cell sub-shapes (key + value, each carrying a relative `binding`) so each metadata row's key/value land in their own placeholder. The two body columns (pd-columns in the rendered grid) are flattened into four placeholder text-frames — left/right labels + left/right point lists — since their geometry is fixed in the layout and the manifest treats them as separate fields. Drops three layout-static footer-zone shapes; section-number binds to optional fields.section_header.",
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.section_header",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 96.0,
+        "w": 600.0,
+        "h": 19.5
+      },
+      "text": {
+        "value": "{{fields.section_header}}",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.24,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pd-label",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.phase_label",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 128.0,
+        "w": 140.0,
+        "h": 42.5
+      },
+      "text": {
+        "value": "{{fields.phase_label}}",
+        "color_token": "bg",
+        "font_family_token": "metadata",
+        "size_token": "body-small",
+        "size_pt": 11.25,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.22,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pd-name",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.phase_name",
+      "ph_type": "title",
+      "rect_px": {
+        "x": 279.11,
+        "y": 124.0,
+        "w": 1340.0,
+        "h": 39.03
+      },
+      "text": {
+        "value": "{{fields.phase_name}}",
+        "color_token": "accent",
+        "font_family_token": "heading",
+        "size_token": "h2",
+        "size_pt": 24.0,
+        "weight": 600,
+        "letter_spacing_em": -0.006,
+        "leading_pct": 122.0
+      }
+    },
+    {
+      "id": "pd-metadata",
+      "kind": "object-list",
+      "binding": "fields.metadata",
+      "rect_px": {
+        "x": 120.0,
+        "y": 206.5,
+        "w": 1680.0,
+        "h": 116.09
+      },
+      "layout": {
+        "cols": 4,
+        "gap_px": 40.0,
+        "max_items": 4
+      },
+      "item_template": [
+        {
+          "id": "pd-meta-key",
+          "kind": "text-frame",
+          "binding": "key",
+          "rect_px": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 390.0,
+            "h": 22.0
+          },
+          "text": {
+            "value": "{{key}}",
+            "color_token": "accent",
+            "font_family_token": "metadata",
+            "size_token": "label",
+            "size_pt": 9.0,
+            "weight": 600,
+            "transform": "uppercase",
+            "letter_spacing_em": 0.14,
+            "leading_pct": 150.0
+          }
+        },
+        {
+          "id": "pd-meta-value",
+          "kind": "text-frame",
+          "binding": "value",
+          "rect_px": {
+            "x": 0.0,
+            "y": 28.0,
+            "w": 390.0,
+            "h": 80.0
+          },
+          "text": {
+            "value": "{{value}}",
+            "color_token": "ink",
+            "font_family_token": "body",
+            "size_token": "body-medium",
+            "size_pt": 12.0,
+            "leading_pct": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "pd-left-label",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.left_column_label",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 366.59,
+        "w": 804.0,
+        "h": 30.5
+      },
+      "text": {
+        "value": "{{fields.left_column_label}}",
+        "color_token": "accent",
+        "font_family_token": "metadata",
+        "size_token": "section-marker",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.14,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pd-left-points",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.left_column_points",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 120.0,
+        "y": 410.0,
+        "w": 804.0,
+        "h": 540.0
+      },
+      "text": {
+        "value": "{{fields.left_column_points}}",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pd-right-label",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.right_column_label",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 996.0,
+        "y": 366.59,
+        "w": 804.0,
+        "h": 30.5
+      },
+      "text": {
+        "value": "{{fields.right_column_label}}",
+        "color_token": "accent",
+        "font_family_token": "metadata",
+        "size_token": "section-marker",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.14,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pd-right-points",
+      "kind": "text-frame",
+      "is_placeholder": true,
+      "binding": "fields.right_column_points",
+      "ph_type": "body",
+      "rect_px": {
+        "x": 996.0,
+        "y": 410.0,
+        "w": 804.0,
+        "h": 540.0
+      },
+      "text": {
+        "value": "{{fields.right_column_points}}",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

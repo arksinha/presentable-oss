@@ -1,0 +1,67 @@
+{
+  "id": "conference-talk",
+  "name": "Conference talk / keynote",
+  "description": "Single-thread narrative deck for a conference talk, keynote, or external POV presentation. One argument, one arc, no CTA.",
+  "when_to_use": [
+    "Speaking slot at an industry conference, internal summit, or partner event.",
+    "Goal is thought leadership and audience persuasion of a single POV — not a sale and not a status update.",
+    "There is one main argument and a clear arc; the deck is not a reference document."
+  ],
+  "audience": "external",
+  "default_length_pages": [10, 25],
+  "pipeline": {
+    "agents": ["researcher", "architect", "writer", "critic", "producer"],
+    "overrides": {
+      "researcher": { "web_research": "encouraged", "focus": "mixed" },
+      "architect":  { "enforce_required_sequence": true },
+      "critic":     { "evidence_routing": "default" }
+    }
+  },
+  "voice": {
+    "register": "narrative-pov",
+    "tense": "mixed",
+    "person": "first-singular",
+    "hedging": "moderate",
+    "cta": "none",
+    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+  },
+  "structure": {
+    "required_sequence": [
+      { "slide_type": "cover",                 "count": 1, "position": "first" },
+      { "slide_type": "cross-cutting-insight", "count": [2, 6] },
+      { "slide_type": "compare-2col",          "count": [0, 3] },
+      { "slide_type": "proof-grid",            "count": [0, 2] },
+      { "slide_type": "section-break",         "count": [0, 4] },
+      { "slide_type": "close",                 "count": 1, "position": "last" }
+    ],
+    "allowed_slide_types": [
+      "cover", "cross-cutting-insight", "compare-2col", "proof-grid",
+      "timeline", "section-break", "close"
+    ],
+    "banned_slide_types": [
+      "mandate-restatement", "engagement-model", "stream-detail",
+      "phase-detail", "workstream"
+    ]
+  },
+  "data_artifacts": {
+    "tables_supported": false,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "default",
+    "specificity_required_pages": "default",
+    "caveat_density": "default"
+  },
+  "intake": {
+    "required": [
+      { "key": "talk_title",  "prompt": "Working title of the talk?" },
+      { "key": "venue",       "prompt": "What conference / event / audience?" },
+      { "key": "duration_min","prompt": "Length in minutes (so the deck length matches)?" }
+    ],
+    "optional": [
+      { "key": "speaker_role","prompt": "Speaker's role (CEO, researcher, practitioner)?" },
+      { "key": "session_type","prompt": "Session type (keynote / panel / breakout)?" }
+    ]
+  }
+}

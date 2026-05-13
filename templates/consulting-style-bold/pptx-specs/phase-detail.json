@@ -1,0 +1,182 @@
+{
+  "slide_type": "phase-detail",
+  "library": "consulting-style-bold",
+  "page_size_px": {
+    "w": 1920,
+    "h": 1080
+  },
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "page-logo",
+      "kind": "image",
+      "rect_px": {
+        "x": 1570.0,
+        "y": 64.0,
+        "w": 230.0,
+        "h": 43.19
+      }
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 96.0,
+        "w": 1680.0,
+        "h": 21.0
+      },
+      "text": {
+        "value": "06 / HOW WE WORK",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 10.5,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.28,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pd-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 262.0,
+        "w": 123.11,
+        "h": 42.5
+      },
+      "text": {
+        "value": "PHASE 0",
+        "color_token": "bg",
+        "font_family_token": "metadata",
+        "size_token": "body-small",
+        "size_pt": 11.25,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.22,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "pd-name",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 279.11,
+        "y": 235.0,
+        "w": 1329.22,
+        "h": 66.08
+      },
+      "text": {
+        "value": "Acceleration plan \u2014 the two weeks before week one.",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h2",
+        "size_pt": 42.0,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 118.0
+      }
+    },
+    {
+      "id": "pd-metadata",
+      "kind": "object-list",
+      "rect_px": {
+        "x": 120.0,
+        "y": 340.5,
+        "w": 1680.0,
+        "h": 111.88
+      },
+      "layout": {
+        "cols": 4,
+        "gap_px": 40,
+        "max_items": 4
+      },
+      "item_template": []
+    },
+    {
+      "id": "pd-columns",
+      "kind": "object-list",
+      "rect_px": {
+        "x": 120.0,
+        "y": 496.38,
+        "w": 1680.0,
+        "h": 508.62
+      },
+      "layout": {
+        "cols": 2,
+        "gap_px": 72,
+        "max_items": 2
+      },
+      "item_template": []
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Decks built for decisions",
+        "color_token": "ink",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "style": "italic",
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 680.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Strictly Private & Confidential",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1240.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "11 / 12",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "weight": 500,
+        "letter_spacing_em": 0.04,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

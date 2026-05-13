@@ -1,0 +1,20 @@
+# Thesis
+
+**Claim:** Acme should divest Industrial Services within 18 months via a credible carve-out plan, because the Services drag is the single biggest threat to Thornbury's 2028 exit multiple and a staged carve-out is the only path that delivers that exit logic without the Services GM blowing up the room.
+
+**Why it wins:** The decisive vote is Liam Boyd, and Thornbury "need a credible exit narrative for the next sale process. With Services flat for six quarters, the Services drag tanks the next sale multiple" [user-inferred] — this thesis is built directly on that lever. The named CFO is the modeler — "she will model whatever the firm recommends" [user-stated] — and divestiture is the cleanest model in the set, so Hannah Okonkwo is the easiest yes. Marcus Reyes is a 20-year operator who "came up through the Equipment side" and "wants a real recommendation; he will respect a strong call" [user-stated] / [user-inferred] — divestiture removes a flat division from his portfolio, converting him from swing risk to indirect beneficiary. The Bain counter — turnaround, to defend their 2023 integration work — collapses against an explicit recommendation against the prior direction, which Bain structurally cannot make.
+
+**What has to be true:**
+- Liam Boyd is the swing vote on June 15 and reads the carve-out timeline as "fastest credible path to Equipment-concentrated EBITDA" rather than as hedging.
+- Marcus Reyes is willing to sponsor a recommendation that divests a $640M division he has indirect history with, given Tom Whitaker's likely opposition; the 18-month staging gives him political cover but not a substitute for his own commitment.
+- The carve-out timeline (18 months) is operationally credible to Hannah Okonkwo's model — i.e., the deck can show that the financial outcome of "carve-out completed Q4 2027" is not materially worse than "divest now" against the early-2028 exit window.
+
+**How the deck will argue it:** The arc moves from a documented diagnosis (Services flat six quarters while Equipment compounds 9% YoY) to an explicit reframe of the three RFP options as one answer with two timing variants, then lands divestiture-via-carve-out as the only path that protects the 2028 exit multiple without forcing the GM transition into a single quarter. The deck's edge over Bain is being the firm willing to recommend against the prior direction; the edge over Talbot is bringing a closed PE-industrial divestiture comparable rather than a Services-only carve-out reference. The deck does not present a menu — per the RFP's own language and the user's read on the room.
+
+**Known risks:**
+- Tom Whitaker's actual influence on Marcus Reyes is an Open gap in the brief; if Tom has more pull on Marcus outside the committee than assumed, the 18-month carve-out becomes a slow-motion version of the same fight. Mitigation: deck includes a page that converts "time, not surprise" into a defined GM role through the carve-out window with a named transition end-state.
+- The Thornbury 2028-exit logic is `[user-inferred]`, not documented — the user has not heard it said explicitly by anyone at Acme or Thornbury. Mitigation: the deck argues this from publicly knowable PE hold-period patterns rather than asserting it as a Thornbury statement; if the room pushes back, the framing survives as a reasonable read rather than an attribution we cannot defend.
+- Talbot will pitch a similar carve-out from their prior Services case for an Acme competitor and may reach the same financial answer faster. Mitigation: the deck leans on the closed PE-industrial divestiture as the credentialing case — same outcome class, harder evidence — rather than competing on Services-specific carve-out experience.
+
+**Locked:** 2026-04-24 by user.
+**User restatement (verbatim):** "Lock it. Thesis is: Acme should divest Industrial Services within 18 months on a credible carve-out plan because the Services drag is what's preventing Thornbury from getting their exit multiple and the carve-out path manages the GM transition without blowing up the room. That's what I'm walking in with."

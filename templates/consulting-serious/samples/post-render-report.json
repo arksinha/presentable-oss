@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "checks_run": 7,
+  "library": "consulting-serious",
+  "version": "0.4.0",
+  "pages": 12,
+  "summary": {
+    "errors": 0,
+    "warnings": 2
+  },
+  "findings": [
+    {
+      "check": "L1",
+      "severity": "warning",
+      "page": 1,
+      "element": ".cover-title",
+      "measured": {
+        "scrollH": 166,
+        "clientH": 156,
+        "scrollW": 1500,
+        "clientW": 1500,
+        "overflow_px": 10
+      },
+      "allowed": {
+        "noise_ceiling_px": 8,
+        "error_floor_px": 24
+      },
+      "message": "page 1: .cover-title overflows by 10px (scrollH=166/clientH=156, 'From $180M to $500M \u2014 the second act for Halcyon without bre')",
+      "routes_to": "Writer"
+    },
+    {
+      "check": "L1",
+      "severity": "warning",
+      "page": 9,
+      "element": ".sb-title",
+      "measured": {
+        "scrollH": 86,
+        "clientH": 75,
+        "scrollW": 1500,
+        "clientW": 1500,
+        "overflow_px": 11
+      },
+      "allowed": {
+        "noise_ceiling_px": 8,
+        "error_floor_px": 24
+      },
+      "message": "page 9: .sb-title overflows by 11px (scrollH=86/clientH=75, 'The Approach')",
+      "routes_to": "Writer"
+    }
+  ]
+}
