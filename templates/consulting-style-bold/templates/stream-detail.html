@@ -2,7 +2,7 @@
 {% block page_class %}page-stream-detail{% endblock %}
 {% block content %}
 <h2 class="sd-headline">{{ page.fields.headline }}</h2>
-{% if page.fields.subhead %}
+{% if page.fields.get('subhead') %}
 <p class="sd-subhead">{{ page.fields.subhead }}</p>
 {% endif %}
 <div class="sd-columns">
@@ -23,7 +23,7 @@
     </div>
   </section>
 </div>
-{% if page.fields.questions %}
+{% if page.fields.get('questions') %}
 <div class="sd-questions">
   <div class="sd-questions-label">Open questions</div>
   <ul class="sd-questions-list">

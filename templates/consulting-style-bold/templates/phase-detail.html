@@ -1,7 +1,7 @@
 {% extends "_base.html" %}
 {% block page_class %}page-phase-detail{% endblock %}
 {% block section_number %}
-  {% if page.fields.section_header %}
+  {% if page.fields.get('section_header') %}
     <div class="section-number">{{ page.fields.section_header }}</div>
   {% else %}
     {{ super() }}

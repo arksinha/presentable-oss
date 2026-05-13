@@ -2,7 +2,7 @@
 {% block page_class %}page-compare{% endblock %}
 {% block content %}
 <h2 class="compare-headline">{{ page.fields.headline }}</h2>
-{% if page.fields.framing %}
+{% if page.fields.get('framing') %}
 <p class="compare-framing">{{ page.fields.framing }}</p>
 {% endif %}
 <div class="compare-grid">

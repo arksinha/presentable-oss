@@ -27,8 +27,9 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(REPO_ROOT / ".claude" / "skills"))
 
-import render  # reuse load_json, load_manifest, render_page_sections, build_shell  # noqa: E402
+import pdf_renderer as render  # reuse load_json, load_manifest, render_page_sections, build_shell  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 # Routing per specs/post-render-validator.md.

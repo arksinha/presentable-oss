@@ -9,7 +9,7 @@
     {% if meta.get('firm_name') %}
     <div class="close-firmmark">{{ meta.firm_name }}</div>
     {% endif %}
-    {% if page.fields.contact %}
+    {% if page.fields.get('contact') %}
     <div class="close-contact">{{ page.fields.contact }}</div>
     {% endif %}
   </div>

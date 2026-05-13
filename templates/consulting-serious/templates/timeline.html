@@ -3,7 +3,7 @@
 {% block page_class %}page-timeline{% if is_vertical %} page-timeline-vertical-layout{% endif %}{% endblock %}
 {% block content %}
 <h2 class="timeline-headline">{{ page.fields.headline }}</h2>
-{% if page.fields.intro %}
+{% if page.fields.get('intro') %}
 <p class="timeline-intro">{{ page.fields.intro }}</p>
 {% endif %}
 <div class="timeline {% if is_vertical %}timeline-vertical{% else %}timeline-horizontal{% endif %}">

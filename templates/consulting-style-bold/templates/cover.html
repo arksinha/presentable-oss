@@ -4,7 +4,7 @@
 {% block footer %}{% endblock %}
 {% block content %}
 <h1 class="cover-title">{{ page.fields.title }}</h1>
-{% if page.fields.subtitle %}
+{% if page.fields.get('subtitle') %}
 <p class="cover-subtitle">{{ page.fields.subtitle }}</p>
 {% endif %}
 <div class="cover-metadata-strip">

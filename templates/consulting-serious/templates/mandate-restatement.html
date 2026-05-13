@@ -9,10 +9,10 @@
     {% endfor %}
     <div class="mandate-citation">{{ page.fields.citation }}</div>
   </div>
-  {% if page.fields.pullquote %}
+  {% if page.fields.get('pullquote') %}
   <aside class="mandate-pullquote">
     <blockquote>&ldquo;{{ page.fields.pullquote }}&rdquo;</blockquote>
-    {% if page.fields.pullquote_source %}
+    {% if page.fields.get('pullquote_source') %}
     <cite>{{ page.fields.pullquote_source }}</cite>
     {% endif %}
   </aside>

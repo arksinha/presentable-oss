@@ -4,7 +4,7 @@
 {% set tile_count = page.fields.tiles | length %}
 {% set grid_class = 'pg-grid pg-grid-' ~ tile_count %}
 <h2 class="pg-headline">{{ page.fields.headline }}</h2>
-{% if page.fields.intro %}
+{% if page.fields.get('intro') %}
 <p class="pg-intro">{{ page.fields.intro }}</p>
 {% endif %}
 <div class="{{ grid_class }}">
@@ -16,7 +16,7 @@
   </article>
   {% endfor %}
 </div>
-{% if page.fields.closing_strip %}
+{% if page.fields.get('closing_strip') %}
 <div class="pg-closing">
   <div class="pg-closing-label">Our point of view</div>
   <p class="pg-closing-body">{{ page.fields.closing_strip }}</p>
