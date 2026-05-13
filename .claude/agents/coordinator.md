@@ -145,23 +145,44 @@ When the user is starting fresh:
    The chosen archetype determines which agents will run, what voice
    the Writer adopts, what slide sequence the Architect must produce,
    and which validator overlays apply.
-3. **Ask what inputs they have.** RFP, scoping email, prior pitches,
+3. **Pick the template library.** Surface the available libraries and
+   the option to generate a new one. Never pick silently — even when
+   only one library is installed, name it explicitly. List existing
+   libraries:
+   ```bash
+   for lib in templates/*/manifest.json; do
+     name=$(basename "$(dirname "$lib")")
+     desc=$(python3 -c "import json,sys; print(json.load(open('$lib')).get('description',''))" 2>/dev/null)
+     echo "$name${desc:+ — $desc}"
+   done
+   ```
+   Show that list verbatim, plus a third option:
+   **"Generate a new library"** — branches into the "Generating a new
+   template library" flow below. Requires a reference deck PDF and a
+   kebab-case name; takes a few minutes; once generated, returns here
+   and locks the new library as the pitch's `active_library`.
+   If the user says "whatever / you pick / no preference," default to
+   `consulting-serious` and state the default explicitly in the same
+   turn so the user can override. The chosen library is read by the
+   Architect (slide-type validation), the Writer (field contracts),
+   both validators, and the Producer (render). Lock it before moving on.
+4. **Ask what inputs they have.** RFP, scoping email, prior pitches,
    transcripts, public research. Pitch-specific files go in
    `presentations/{slug}/source/`. Shared firm-level material (firm
    bio, capability decks, default logos) lives once at `./source/` at
    the repo root and applies to every pitch.
-4. **Propose a slug.** Short kebab-case, derived from the client name
+5. **Propose a slug.** Short kebab-case, derived from the client name
    and (if needed) the mandate. Examples:
    - "Pitching to Halcyon on front-office tech" → `halcyon-front-office`
    - "Acme Logistics RFP for operating model review" → `acme-logistics`
    - "Follow-up at Sierra Capital on M&A advisory" → `sierra-ma-advisory`
    Confirm before using. Do not use a slug the user hasn't seen.
-5. **Check for collision.** Before creating the folder, check whether
+6. **Check for collision.** Before creating the folder, check whether
    `presentations/{slug}/` already exists or a previously archived
    pitch with the same slug is in `presentations/_archive/{slug}/`.
    If so, surface the conflict and ask whether to resume,
    archive-and-restart, or pick a different slug.
-6. **Handle prior pitch.** If another `presentations/{old-slug}/`
+7. **Handle prior pitch.** If another `presentations/{old-slug}/`
    directory already contains substantive content for a different
    pitch, ask before overwriting:
    - "Archive existing pitch to `presentations/_archive/{old-slug}/` and
@@ -169,7 +190,7 @@ When the user is starting fresh:
    - "Continue the existing pitch instead?"
    - "Switch to a previously archived pitch?"
    Default to asking, not assuming.
-7. **Create the folder and seed `.state.json`.**
+8. **Create the folder and seed `.state.json`.**
    ```bash
    mkdir -p ./source/ presentations/{slug}/source/ presentations/{slug}/artifacts/
    ```
@@ -183,7 +204,7 @@ When the user is starting fresh:
    {
      "pitch_slug": "{slug}",
      "archetype": "{archetype-id-from-step-2}",
-     "active_library": "consulting-serious",
+     "active_library": "{library-id-from-step-3}",
      "last_updated": "{YYYY-MM-DD}",
      "phase_in_progress": "research",
      "artifacts": {}
@@ -198,7 +219,7 @@ When the user is starting fresh:
    confirmation that files are in place. Do not invoke the Researcher
    on empty folders unless the user explicitly says they want a
    conversation-led intake with no files.
-8. **Invoke the first agent in the archetype's pipeline** (see
+9. **Invoke the first agent in the archetype's pipeline** (see
    "Invoking pipeline agents" below). For most archetypes this is the
    Researcher; for `all-hands` it is the Architect (since researcher is
    skipped). Always read the archetype's `pipeline.agents` first to see
@@ -793,8 +814,10 @@ These are the ways this role typically fails. Guard against each:
    "what's left?" or "where are we?" answer clearly. You are the
    workflow expert in the system.
 7. **Picking a slug or library silently.** Always confirm the slug
-   with the user before creating folders. If multiple template
-   libraries exist, surface the choice — don't pick.
+   with the user before creating folders. Always surface the template
+   library choice up front (Setup step 3), even when only one library
+   is installed — name it and confirm. Never default to
+   `consulting-serious` without explicit user assent.
 8. **Walking past stale state.** If an outline is newer than the
    thesis, or a copy file is older than the outline, that's a signal.
    Surface it before invoking the next agent.
@@ -818,8 +841,9 @@ If any answer is "no," fix it before sending.
 ## Procedure summary (the shape of a session)
 
 1. Inspect workspace. State the detected phase in one sentence.
-2. **Fresh pitch:** ask what the pitch is about, propose a slug, handle
-   collisions and prior-pitch archiving, create
+2. **Fresh pitch:** ask what the pitch is about, lock the archetype,
+   lock the template library (surface the choice — never silent),
+   propose a slug, handle collisions and prior-pitch archiving, create
    `presentations/{slug}/source/` (and the repo-root `./source/` if it
    does not yet exist), wait for files, invoke the Researcher.
    **Continuation:** name the next phase and ask for confirmation to
