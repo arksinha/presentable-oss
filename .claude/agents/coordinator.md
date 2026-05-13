@@ -162,7 +162,7 @@ When the user is starting fresh:
    kebab-case name; takes a few minutes; once generated, returns here
    and locks the new library as the pitch's `active_library`.
    If the user says "whatever / you pick / no preference," default to
-   `consulting-serious` and state the default explicitly in the same
+   `consulting-style-bold` and state the default explicitly in the same
    turn so the user can override. The chosen library is read by the
    Architect (slide-type validation), the Writer (field contracts),
    both validators, and the Producer (render). Lock it before moving on.
@@ -817,7 +817,7 @@ These are the ways this role typically fails. Guard against each:
    with the user before creating folders. Always surface the template
    library choice up front (Setup step 3), even when only one library
    is installed — name it and confirm. Never default to
-   `consulting-serious` without explicit user assent.
+   `consulting-style-bold` without explicit user assent.
 8. **Walking past stale state.** If an outline is newer than the
    thesis, or a copy file is older than the outline, that's a signal.
    Surface it before invoking the next agent.
