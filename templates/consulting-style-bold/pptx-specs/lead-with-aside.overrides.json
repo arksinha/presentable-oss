@@ -102,6 +102,50 @@
       "fill_token": "bg"
     },
     {
+      "id": "lwa-aside-top-accent",
+      "kind": "rect",
+      "rect_px": {
+        "x": 1260.0,
+        "y": 399.16,
+        "w": 540.0,
+        "h": 3.0
+      },
+      "fill_token": "accent"
+    },
+    {
+      "id": "lwa-aside-border-bottom",
+      "kind": "rect",
+      "rect_px": {
+        "x": 1260.0,
+        "y": 938.16,
+        "w": 540.0,
+        "h": 1.0
+      },
+      "fill_token": "rule"
+    },
+    {
+      "id": "lwa-aside-border-left",
+      "kind": "rect",
+      "rect_px": {
+        "x": 1260.0,
+        "y": 402.16,
+        "w": 1.0,
+        "h": 536.0
+      },
+      "fill_token": "rule"
+    },
+    {
+      "id": "lwa-aside-border-right",
+      "kind": "rect",
+      "rect_px": {
+        "x": 1799.0,
+        "y": 402.16,
+        "w": 1.0,
+        "h": 536.0
+      },
+      "fill_token": "rule"
+    },
+    {
       "id": "lwa-aside-label",
       "kind": "text-frame",
       "is_placeholder": true,
