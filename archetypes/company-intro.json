@@ -8,8 +8,10 @@
     "Goal is to earn a second meeting, not to close on scope or fees."
   ],
   "audience": "external",
-  "default_length_pages": [8, 14],
-
+  "default_length_pages": [
+    8,
+    14
+  ],
   "pipeline": {
     "agents": [
       "researcher",
@@ -19,12 +21,18 @@
       "producer"
     ],
     "overrides": {
-      "researcher": { "web_research": "encouraged", "focus": "company-self" },
-      "architect":  { "enforce_required_sequence": true },
-      "critic":     { "evidence_routing": "relaxed" }
+      "researcher": {
+        "web_research": "encouraged",
+        "focus": "company-self"
+      },
+      "architect": {
+        "enforce_required_sequence": true
+      },
+      "critic": {
+        "evidence_routing": "relaxed"
+      }
     }
   },
-
   "voice": {
     "register": "confident-positioning",
     "tense": "present",
@@ -36,19 +44,48 @@
       "lifted_bans": []
     }
   },
-
   "structure": {
     "required_sequence": [
-      { "slide_type": "cover",                 "count": 1, "position": "first" },
-      { "slide_type": "cross-cutting-insight", "count": 1 },
-      { "slide_type": "workstream",            "count": [1, 2] },
-      { "slide_type": "proof-grid",            "count": [1, 2] },
-      { "slide_type": "compare-2col",          "count": [0, 1] },
-      { "slide_type": "close",                 "count": 1, "position": "last" }
+      {
+        "slide_type": "cover",
+        "count": 1,
+        "position": "first"
+      },
+      {
+        "slide_type": "cross-cutting-insight",
+        "count": 1
+      },
+      {
+        "slide_type": "workstream",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "slide_type": "proof-grid",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "slide_type": "compare-2col",
+        "count": [
+          0,
+          1
+        ]
+      },
+      {
+        "slide_type": "close",
+        "count": 1,
+        "position": "last"
+      }
     ],
     "allowed_slide_types": [
       "cover",
       "cross-cutting-insight",
+      "lead-with-aside",
       "workstream",
       "proof-grid",
       "compare-2col",
@@ -63,28 +100,40 @@
       "timeline"
     ]
   },
-
   "data_artifacts": {
     "tables_supported": false,
     "image_fields_supported": true,
     "native_charts_supported": false
   },
-
   "validators": {
     "evidence_required_pages": "relaxed",
     "specificity_required_pages": "default",
     "caveat_density": "relaxed"
   },
-
   "intake": {
     "required": [
-      { "key": "company_name",  "prompt": "Which company are you introducing?" },
-      { "key": "audience_type", "prompt": "Who is the audience? (industry / role)" }
+      {
+        "key": "company_name",
+        "prompt": "Which company are you introducing?"
+      },
+      {
+        "key": "audience_type",
+        "prompt": "Who is the audience? (industry / role)"
+      }
     ],
     "optional": [
-      { "key": "meeting_context", "prompt": "What prompted this meeting?" },
-      { "key": "soft_cta",        "prompt": "What's the desired next step? (follow-up call, scoping workshop, ...)" },
-      { "key": "differentiation_angle", "prompt": "What's the angle you most want to land — if any?" }
+      {
+        "key": "meeting_context",
+        "prompt": "What prompted this meeting?"
+      },
+      {
+        "key": "soft_cta",
+        "prompt": "What's the desired next step? (follow-up call, scoping workshop, ...)"
+      },
+      {
+        "key": "differentiation_angle",
+        "prompt": "What's the angle you most want to land — if any?"
+      }
     ]
   }
 }

@@ -390,6 +390,36 @@ Evidence is carried at the page level in `content.json` (the `evidence` array), 
 
 ---
 
+## 13. `lead-with-aside`
+
+**Purpose:** A content page where one argument carries the page and a short bullet list sits next to it as supporting context. The 2/3 + 1/3 split is the load-bearing visual cue: the lead body is the page's claim, the aside is "what to remember alongside it" (key takeaways, why-this-matters callouts, caveats). Use when a single argument needs reinforcement that wouldn't be a peer column — i.e., it shouldn't be a `compare-2col`, and the support isn't symmetric evidence the way a `proof-grid` would be.
+
+**Structural elements:**
+- Optional thin top strip — section header / kicker text, treated like `stream-detail`'s `section_header`
+- Headline — the claim on the page
+- Lead body (2/3 of the content width) — the argument itself, one or two paragraphs
+- Aside (1/3 of the content width) — a short bullet list, optionally labeled
+
+**Field contract:**
+- `section_header` — string, optional, char_limit 40
+- `headline` — string, required, char_limit 120
+- `lead_body` — paragraph, required, word_limit 120
+- `aside_label` — string, optional, char_limit 40 (e.g., "Why this leads", "Key takeaways")
+- `aside_points` — string_list, required, 2–5 items
+
+**Layout:**
+- Section-header strip at the top in the standard section-marker style (uppercase, accent, small)
+- Headline in the library's primary heading size, full content-width
+- Two-column grid below: lead body left at 2fr, aside right at 1fr, with a comfortable column gap
+- Aside is visually distinct from the lead — a left rule in the restrained library, a bordered card with accent-top in the bolder library
+- No top section-marker chip when `section_header` is set (the chip is replaced by the strip)
+
+**Writer contract:** The lead body is one argument, not a recap. The aside is not a duplicate of the lead — it is the "alongside" content that helps the reader hold the page in memory. Bullets should be self-contained phrases, not sentence fragments cut off mid-thought.
+
+`requires_specificity: true`. `requires_evidence: false` — evidence belongs in `workstream` or `stream-detail`; this page argues from named claims, not from evidence rows.
+
+---
+
 ## Cross-cutting contract rules
 
 Every slide type's field contract must declare:

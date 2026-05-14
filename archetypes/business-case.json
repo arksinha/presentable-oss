@@ -8,14 +8,34 @@
     "Audience is internal decision-makers, not customers or investors."
   ],
   "audience": "internal",
-  "default_length_pages": [10, 18],
+  "default_length_pages": [
+    10,
+    18
+  ],
   "pipeline": {
-    "agents": ["researcher", "strategist", "architect", "writer", "critic", "producer"],
+    "agents": [
+      "researcher",
+      "strategist",
+      "architect",
+      "writer",
+      "critic",
+      "producer"
+    ],
     "overrides": {
-      "researcher": { "web_research": "gated", "focus": "mixed" },
-      "strategist": { "thesis_required": true, "stress_test_rounds": 1 },
-      "architect":  { "enforce_required_sequence": true },
-      "critic":     { "evidence_routing": "strict" }
+      "researcher": {
+        "web_research": "gated",
+        "focus": "mixed"
+      },
+      "strategist": {
+        "thesis_required": true,
+        "stress_test_rounds": 1
+      },
+      "architect": {
+        "enforce_required_sequence": true
+      },
+      "critic": {
+        "evidence_routing": "strict"
+      }
     }
   },
   "voice": {
@@ -24,25 +44,79 @@
     "person": "first-plural",
     "hedging": "moderate",
     "cta": "explicit",
-    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+    "voice_guide_overrides": {
+      "additional_banned_words": [],
+      "lifted_bans": []
+    }
   },
   "structure": {
     "required_sequence": [
-      { "slide_type": "cover",                 "count": 1, "position": "first" },
-      { "slide_type": "mandate-restatement",   "count": 1 },
-      { "slide_type": "cross-cutting-insight", "count": [1, 2] },
-      { "slide_type": "compare-2col",          "count": [1, 3] },
-      { "slide_type": "workstream",            "count": [1, 2] },
-      { "slide_type": "stream-detail",         "count": [1, 4] },
-      { "slide_type": "timeline",              "count": [0, 1] },
-      { "slide_type": "close",                 "count": 1, "position": "last" }
+      {
+        "slide_type": "cover",
+        "count": 1,
+        "position": "first"
+      },
+      {
+        "slide_type": "mandate-restatement",
+        "count": 1
+      },
+      {
+        "slide_type": "cross-cutting-insight",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "slide_type": "compare-2col",
+        "count": [
+          1,
+          3
+        ]
+      },
+      {
+        "slide_type": "workstream",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "slide_type": "stream-detail",
+        "count": [
+          1,
+          4
+        ]
+      },
+      {
+        "slide_type": "timeline",
+        "count": [
+          0,
+          1
+        ]
+      },
+      {
+        "slide_type": "close",
+        "count": 1,
+        "position": "last"
+      }
     ],
     "allowed_slide_types": [
-      "cover", "mandate-restatement", "cross-cutting-insight",
-      "compare-2col", "workstream", "stream-detail", "timeline",
-      "proof-grid", "section-break", "close"
+      "cover",
+      "mandate-restatement",
+      "cross-cutting-insight",
+      "lead-with-aside",
+      "compare-2col",
+      "workstream",
+      "stream-detail",
+      "timeline",
+      "proof-grid",
+      "section-break",
+      "close"
     ],
-    "banned_slide_types": ["engagement-model"]
+    "banned_slide_types": [
+      "engagement-model"
+    ]
   },
   "data_artifacts": {
     "tables_supported": true,
@@ -56,12 +130,24 @@
   },
   "intake": {
     "required": [
-      { "key": "ask_summary",   "prompt": "Headline ask in one sentence (e.g., $2M to fund 6 hires for 12 months)" },
-      { "key": "decision_body", "prompt": "Who decides? (CFO, exec team, IC, board)" }
+      {
+        "key": "ask_summary",
+        "prompt": "Headline ask in one sentence (e.g., $2M to fund 6 hires for 12 months)"
+      },
+      {
+        "key": "decision_body",
+        "prompt": "Who decides? (CFO, exec team, IC, board)"
+      }
     ],
     "optional": [
-      { "key": "deadline",      "prompt": "When does the decision need to be made?" },
-      { "key": "alternatives",  "prompt": "What alternatives have been considered?" }
+      {
+        "key": "deadline",
+        "prompt": "When does the decision need to be made?"
+      },
+      {
+        "key": "alternatives",
+        "prompt": "What alternatives have been considered?"
+      }
     ]
   }
 }

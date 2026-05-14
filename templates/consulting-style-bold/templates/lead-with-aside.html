@@ -1,0 +1,29 @@
+{% extends "_base.html" %}
+{% block page_class %}page-lead-with-aside{% endblock %}
+{% block section_number %}
+  {% if page.fields.get('section_header') %}
+    <div class="section-number">{{ page.fields.section_header }}</div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+{% block content %}
+<h2 class="lwa-headline">{{ page.fields.headline }}</h2>
+<div class="lwa-columns">
+  <section class="lwa-lead">
+    {% for para in page.fields.lead_body.split('\n\n') if para.strip() %}
+    <p>{{ para }}</p>
+    {% endfor %}
+  </section>
+  <aside class="lwa-aside">
+    {% if page.fields.get('aside_label') %}
+    <div class="lwa-aside-label">{{ page.fields.aside_label }}</div>
+    {% endif %}
+    <ul class="lwa-aside-points">
+      {% for point in page.fields.aside_points %}
+      <li>{{ point }}</li>
+      {% endfor %}
+    </ul>
+  </aside>
+</div>
+{% endblock %}

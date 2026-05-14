@@ -8,8 +8,10 @@
     "Output is intended to win or shape a paid engagement."
   ],
   "audience": "external",
-  "default_length_pages": [12, 18],
-
+  "default_length_pages": [
+    12,
+    18
+  ],
   "pipeline": {
     "agents": [
       "researcher",
@@ -20,13 +22,22 @@
       "producer"
     ],
     "overrides": {
-      "researcher": { "web_research": "encouraged", "focus": "client" },
-      "strategist": { "thesis_required": true, "stress_test_rounds": 2 },
-      "architect":  { "enforce_required_sequence": true },
-      "critic":     { "evidence_routing": "strict" }
+      "researcher": {
+        "web_research": "encouraged",
+        "focus": "client"
+      },
+      "strategist": {
+        "thesis_required": true,
+        "stress_test_rounds": 2
+      },
+      "architect": {
+        "enforce_required_sequence": true
+      },
+      "critic": {
+        "evidence_routing": "strict"
+      }
     }
   },
-
   "voice": {
     "register": "consulting-formal",
     "tense": "future",
@@ -38,21 +49,53 @@
       "lifted_bans": []
     }
   },
-
   "structure": {
     "required_sequence": [
-      { "slide_type": "cover",                 "count": 1, "position": "first" },
-      { "slide_type": "mandate-restatement",   "count": 1 },
-      { "slide_type": "cross-cutting-insight", "count": [1, 3] },
-      { "slide_type": "workstream",            "count": [1, 4] },
-      { "slide_type": "stream-detail",         "count": [1, 8] },
-      { "slide_type": "engagement-model",      "count": 1 },
-      { "slide_type": "close",                 "count": 1, "position": "last" }
+      {
+        "slide_type": "cover",
+        "count": 1,
+        "position": "first"
+      },
+      {
+        "slide_type": "mandate-restatement",
+        "count": 1
+      },
+      {
+        "slide_type": "cross-cutting-insight",
+        "count": [
+          1,
+          3
+        ]
+      },
+      {
+        "slide_type": "workstream",
+        "count": [
+          1,
+          4
+        ]
+      },
+      {
+        "slide_type": "stream-detail",
+        "count": [
+          1,
+          8
+        ]
+      },
+      {
+        "slide_type": "engagement-model",
+        "count": 1
+      },
+      {
+        "slide_type": "close",
+        "count": 1,
+        "position": "last"
+      }
     ],
     "allowed_slide_types": [
       "cover",
       "mandate-restatement",
       "cross-cutting-insight",
+      "lead-with-aside",
       "compare-2col",
       "proof-grid",
       "timeline",
@@ -65,28 +108,40 @@
     ],
     "banned_slide_types": []
   },
-
   "data_artifacts": {
     "tables_supported": true,
     "image_fields_supported": true,
     "native_charts_supported": false
   },
-
   "validators": {
     "evidence_required_pages": "default",
     "specificity_required_pages": "default",
     "caveat_density": "default"
   },
-
   "intake": {
     "required": [
-      { "key": "client_name",    "prompt": "Who is the client?" },
-      { "key": "stated_problem", "prompt": "What problem have they asked you to address?" }
+      {
+        "key": "client_name",
+        "prompt": "Who is the client?"
+      },
+      {
+        "key": "stated_problem",
+        "prompt": "What problem have they asked you to address?"
+      }
     ],
     "optional": [
-      { "key": "budget_range",      "prompt": "Have you been briefed on a budget or scope?" },
-      { "key": "decision_timeline", "prompt": "When does the client need to decide?" },
-      { "key": "incumbent",         "prompt": "Is there an incumbent advisor whose work you are responding to?" }
+      {
+        "key": "budget_range",
+        "prompt": "Have you been briefed on a budget or scope?"
+      },
+      {
+        "key": "decision_timeline",
+        "prompt": "When does the client need to decide?"
+      },
+      {
+        "key": "incumbent",
+        "prompt": "Is there an incumbent advisor whose work you are responding to?"
+      }
     ]
   }
 }

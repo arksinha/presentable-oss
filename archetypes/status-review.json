@@ -8,12 +8,25 @@
     "Goal is updating, surfacing blockers, and getting unblocked — not persuading."
   ],
   "audience": "internal",
-  "default_length_pages": [4, 10],
+  "default_length_pages": [
+    4,
+    10
+  ],
   "pipeline": {
-    "agents": ["researcher", "architect", "writer", "producer"],
+    "agents": [
+      "researcher",
+      "architect",
+      "writer",
+      "producer"
+    ],
     "overrides": {
-      "researcher": { "web_research": "off", "focus": "company-self" },
-      "architect":  { "enforce_required_sequence": true }
+      "researcher": {
+        "web_research": "off",
+        "focus": "company-self"
+      },
+      "architect": {
+        "enforce_required_sequence": true
+      }
     }
   },
   "voice": {
@@ -22,24 +35,68 @@
     "person": "first-plural",
     "hedging": "moderate",
     "cta": "soft",
-    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+    "voice_guide_overrides": {
+      "additional_banned_words": [],
+      "lifted_bans": []
+    }
   },
   "structure": {
     "required_sequence": [
-      { "slide_type": "cover",                 "count": 1, "position": "first" },
-      { "slide_type": "cross-cutting-insight", "count": [0, 1] },
-      { "slide_type": "workstream",            "count": [1, 2] },
-      { "slide_type": "stream-detail",         "count": [1, 4] },
-      { "slide_type": "timeline",              "count": [0, 1] },
-      { "slide_type": "close",                 "count": 1, "position": "last" }
+      {
+        "slide_type": "cover",
+        "count": 1,
+        "position": "first"
+      },
+      {
+        "slide_type": "cross-cutting-insight",
+        "count": [
+          0,
+          1
+        ]
+      },
+      {
+        "slide_type": "workstream",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "slide_type": "stream-detail",
+        "count": [
+          1,
+          4
+        ]
+      },
+      {
+        "slide_type": "timeline",
+        "count": [
+          0,
+          1
+        ]
+      },
+      {
+        "slide_type": "close",
+        "count": 1,
+        "position": "last"
+      }
     ],
     "allowed_slide_types": [
-      "cover", "cross-cutting-insight", "workstream", "stream-detail",
-      "timeline", "section-break", "close"
+      "cover",
+      "cross-cutting-insight",
+      "lead-with-aside",
+      "workstream",
+      "stream-detail",
+      "timeline",
+      "section-break",
+      "close"
     ],
     "banned_slide_types": [
-      "mandate-restatement", "engagement-model", "compare-2col",
-      "phase-detail", "proof-grid"
+      "mandate-restatement",
+      "engagement-model",
+      "compare-2col",
+      "phase-detail",
+      "proof-grid"
     ]
   },
   "data_artifacts": {
@@ -54,12 +111,24 @@
   },
   "intake": {
     "required": [
-      { "key": "project_name",   "prompt": "Project / program name?" },
-      { "key": "review_period",  "prompt": "Reporting period (week of, month, sprint #)?" }
+      {
+        "key": "project_name",
+        "prompt": "Project / program name?"
+      },
+      {
+        "key": "review_period",
+        "prompt": "Reporting period (week of, month, sprint #)?"
+      }
     ],
     "optional": [
-      { "key": "blockers",       "prompt": "Open blockers needing decisions?" },
-      { "key": "ragstatus",      "prompt": "Overall RAG status?" }
+      {
+        "key": "blockers",
+        "prompt": "Open blockers needing decisions?"
+      },
+      {
+        "key": "ragstatus",
+        "prompt": "Overall RAG status?"
+      }
     ]
   }
 }

@@ -34,7 +34,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES_ROOT = REPO_ROOT / "templates"
 RENDER_SCRIPT = REPO_ROOT / "render.py"
 
-# The 12 slide types a v1 library must declare. Order is the order
+# The 13 slide types a v1 library must declare. Order is the order
 # templates appear in the consulting-serious sample deck.
 REQUIRED_SLIDE_TYPES = (
     "cover",
@@ -43,6 +43,7 @@ REQUIRED_SLIDE_TYPES = (
     "compare-2col",
     "timeline",
     "cross-cutting-insight",
+    "lead-with-aside",
     "engagement-model",
     "close",
     "proof-grid",

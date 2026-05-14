@@ -45,7 +45,7 @@ Templates (`templates/{library}/`) and test fixtures live at the repo root and a
 # PDF only (existing behavior, unchanged)
 python3 render.py --content <path-to-content.json> --output <path-to.pdf> [--library <name>] [--keep-html]
 
-# PDF + PPTX (default mode — synthesizes a theme-only master from the library manifest, injects all 12 layouts)
+# PDF + PPTX (default mode — synthesizes a theme-only master from the library manifest, injects all 13 layouts)
 python3 render.py --content <path> --output <pdf-path> --pptx <pptx-path> [--library <name>]
 
 # PDF + PPTX (BYO master — user supplies a host .pptx; same injector adds our layouts inside the host's theme)

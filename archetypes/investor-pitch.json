@@ -8,14 +8,34 @@
     "There is a specific ask (round size, use of proceeds)."
   ],
   "audience": "external",
-  "default_length_pages": [10, 16],
+  "default_length_pages": [
+    10,
+    16
+  ],
   "pipeline": {
-    "agents": ["researcher", "strategist", "architect", "writer", "critic", "producer"],
+    "agents": [
+      "researcher",
+      "strategist",
+      "architect",
+      "writer",
+      "critic",
+      "producer"
+    ],
     "overrides": {
-      "researcher": { "web_research": "encouraged", "focus": "company-self" },
-      "strategist": { "thesis_required": true, "stress_test_rounds": 2 },
-      "architect":  { "enforce_required_sequence": true },
-      "critic":     { "evidence_routing": "strict" }
+      "researcher": {
+        "web_research": "encouraged",
+        "focus": "company-self"
+      },
+      "strategist": {
+        "thesis_required": true,
+        "stress_test_rounds": 2
+      },
+      "architect": {
+        "enforce_required_sequence": true
+      },
+      "critic": {
+        "evidence_routing": "strict"
+      }
     }
   },
   "voice": {
@@ -24,24 +44,82 @@
     "person": "first-plural",
     "hedging": "none",
     "cta": "explicit",
-    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+    "voice_guide_overrides": {
+      "additional_banned_words": [],
+      "lifted_bans": []
+    }
   },
   "structure": {
     "required_sequence": [
-      { "slide_type": "cover",                 "count": 1, "position": "first" },
-      { "slide_type": "cross-cutting-insight", "count": [1, 2] },
-      { "slide_type": "workstream",            "count": [1, 2] },
-      { "slide_type": "compare-2col",          "count": [0, 2] },
-      { "slide_type": "timeline",              "count": [0, 1] },
-      { "slide_type": "proof-grid",            "count": [1, 2] },
-      { "slide_type": "stream-detail",         "count": [0, 3] },
-      { "slide_type": "close",                 "count": 1, "position": "last" }
+      {
+        "slide_type": "cover",
+        "count": 1,
+        "position": "first"
+      },
+      {
+        "slide_type": "cross-cutting-insight",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "slide_type": "workstream",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "slide_type": "compare-2col",
+        "count": [
+          0,
+          2
+        ]
+      },
+      {
+        "slide_type": "timeline",
+        "count": [
+          0,
+          1
+        ]
+      },
+      {
+        "slide_type": "proof-grid",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "slide_type": "stream-detail",
+        "count": [
+          0,
+          3
+        ]
+      },
+      {
+        "slide_type": "close",
+        "count": 1,
+        "position": "last"
+      }
     ],
     "allowed_slide_types": [
-      "cover", "cross-cutting-insight", "workstream", "compare-2col",
-      "timeline", "proof-grid", "stream-detail", "section-break", "close"
+      "cover",
+      "cross-cutting-insight",
+      "lead-with-aside",
+      "workstream",
+      "compare-2col",
+      "timeline",
+      "proof-grid",
+      "stream-detail",
+      "section-break",
+      "close"
     ],
-    "banned_slide_types": ["mandate-restatement", "engagement-model"]
+    "banned_slide_types": [
+      "mandate-restatement",
+      "engagement-model"
+    ]
   },
   "data_artifacts": {
     "tables_supported": true,
@@ -55,14 +133,32 @@
   },
   "intake": {
     "required": [
-      { "key": "company_name",  "prompt": "Which company is raising?" },
-      { "key": "round_stage",   "prompt": "Which round? (pre-seed / seed / Series A / B / C / growth)" },
-      { "key": "ask_amount",    "prompt": "How much are you raising? (USD, range OK)" }
+      {
+        "key": "company_name",
+        "prompt": "Which company is raising?"
+      },
+      {
+        "key": "round_stage",
+        "prompt": "Which round? (pre-seed / seed / Series A / B / C / growth)"
+      },
+      {
+        "key": "ask_amount",
+        "prompt": "How much are you raising? (USD, range OK)"
+      }
     ],
     "optional": [
-      { "key": "lead_investor",     "prompt": "Is there a committed lead investor?" },
-      { "key": "use_of_proceeds",   "prompt": "Headline use of proceeds (3-5 buckets)" },
-      { "key": "current_traction",  "prompt": "Most recent traction milestones (ARR, users, contracts)" }
+      {
+        "key": "lead_investor",
+        "prompt": "Is there a committed lead investor?"
+      },
+      {
+        "key": "use_of_proceeds",
+        "prompt": "Headline use of proceeds (3-5 buckets)"
+      },
+      {
+        "key": "current_traction",
+        "prompt": "Most recent traction milestones (ARR, users, contracts)"
+      }
     ]
   }
 }

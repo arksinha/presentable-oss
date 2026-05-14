@@ -8,14 +8,34 @@
     "Decision is binary (proceed / don't proceed) or directional (continue diligence / walk)."
   ],
   "audience": "internal",
-  "default_length_pages": [14, 24],
+  "default_length_pages": [
+    14,
+    24
+  ],
   "pipeline": {
-    "agents": ["researcher", "strategist", "architect", "writer", "critic", "producer"],
+    "agents": [
+      "researcher",
+      "strategist",
+      "architect",
+      "writer",
+      "critic",
+      "producer"
+    ],
     "overrides": {
-      "researcher": { "web_research": "encouraged", "focus": "mixed" },
-      "strategist": { "thesis_required": true, "stress_test_rounds": 2 },
-      "architect":  { "enforce_required_sequence": true },
-      "critic":     { "evidence_routing": "strict" }
+      "researcher": {
+        "web_research": "encouraged",
+        "focus": "mixed"
+      },
+      "strategist": {
+        "thesis_required": true,
+        "stress_test_rounds": 2
+      },
+      "architect": {
+        "enforce_required_sequence": true
+      },
+      "critic": {
+        "evidence_routing": "strict"
+      }
     }
   },
   "voice": {
@@ -24,26 +44,87 @@
     "person": "first-plural",
     "hedging": "moderate",
     "cta": "explicit",
-    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+    "voice_guide_overrides": {
+      "additional_banned_words": [],
+      "lifted_bans": []
+    }
   },
   "structure": {
     "required_sequence": [
-      { "slide_type": "cover",                 "count": 1, "position": "first" },
-      { "slide_type": "mandate-restatement",   "count": 1 },
-      { "slide_type": "cross-cutting-insight", "count": [1, 3] },
-      { "slide_type": "compare-2col",          "count": [1, 4] },
-      { "slide_type": "workstream",            "count": [1, 2] },
-      { "slide_type": "stream-detail",         "count": [2, 8] },
-      { "slide_type": "timeline",              "count": [0, 2] },
-      { "slide_type": "phase-detail",          "count": [0, 4] },
-      { "slide_type": "close",                 "count": 1, "position": "last" }
+      {
+        "slide_type": "cover",
+        "count": 1,
+        "position": "first"
+      },
+      {
+        "slide_type": "mandate-restatement",
+        "count": 1
+      },
+      {
+        "slide_type": "cross-cutting-insight",
+        "count": [
+          1,
+          3
+        ]
+      },
+      {
+        "slide_type": "compare-2col",
+        "count": [
+          1,
+          4
+        ]
+      },
+      {
+        "slide_type": "workstream",
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "slide_type": "stream-detail",
+        "count": [
+          2,
+          8
+        ]
+      },
+      {
+        "slide_type": "timeline",
+        "count": [
+          0,
+          2
+        ]
+      },
+      {
+        "slide_type": "phase-detail",
+        "count": [
+          0,
+          4
+        ]
+      },
+      {
+        "slide_type": "close",
+        "count": 1,
+        "position": "last"
+      }
     ],
     "allowed_slide_types": [
-      "cover", "mandate-restatement", "cross-cutting-insight",
-      "compare-2col", "workstream", "stream-detail", "timeline",
-      "phase-detail", "proof-grid", "section-break", "close"
+      "cover",
+      "mandate-restatement",
+      "cross-cutting-insight",
+      "lead-with-aside",
+      "compare-2col",
+      "workstream",
+      "stream-detail",
+      "timeline",
+      "phase-detail",
+      "proof-grid",
+      "section-break",
+      "close"
     ],
-    "banned_slide_types": ["engagement-model"]
+    "banned_slide_types": [
+      "engagement-model"
+    ]
   },
   "data_artifacts": {
     "tables_supported": true,
@@ -57,13 +138,28 @@
   },
   "intake": {
     "required": [
-      { "key": "transaction_type", "prompt": "Transaction type (acquisition / divestiture / merger / JV)?" },
-      { "key": "target_name",      "prompt": "Target / counterparty name (or codename if anonymized)?" },
-      { "key": "decision_body",    "prompt": "Approval body (corp dev IC, board, executive committee)?" }
+      {
+        "key": "transaction_type",
+        "prompt": "Transaction type (acquisition / divestiture / merger / JV)?"
+      },
+      {
+        "key": "target_name",
+        "prompt": "Target / counterparty name (or codename if anonymized)?"
+      },
+      {
+        "key": "decision_body",
+        "prompt": "Approval body (corp dev IC, board, executive committee)?"
+      }
     ],
     "optional": [
-      { "key": "deal_size",         "prompt": "Indicative deal size (USD)?" },
-      { "key": "diligence_phase",   "prompt": "Where in diligence are you (initial / confirmatory / signed)?" }
+      {
+        "key": "deal_size",
+        "prompt": "Indicative deal size (USD)?"
+      },
+      {
+        "key": "diligence_phase",
+        "prompt": "Where in diligence are you (initial / confirmatory / signed)?"
+      }
     ]
   }
 }

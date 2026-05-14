@@ -15,7 +15,7 @@ Flow:
         a. With `--master`: run `pptx_byo_audit`. Halt on audit fail.
            Run `pptx_style_mapper` (load existing or prompt).
         b. Else: build a default master via `pptx_master_builder`.
-        c. Inject all 12 layouts via `pptx_injector` (passing the BYO
+        c. Inject all 13 layouts via `pptx_injector` (passing the BYO
            resolver if applicable).
         d. Populate via `pptx_populator.populate_deck`.
     4. If `--output` (PDF) requested: `pdf_renderer.render_pdf(...)`.
@@ -123,13 +123,14 @@ def _run_pptx(
     library_path = REPO_ROOT / "templates" / library
     pptx_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # 12 slide types we inject for every deck. Matches the smoke pipeline
+    # 13 slide types we inject for every deck. Matches the smoke pipeline
     # and the test_diff_pptx fixture; missing one breaks slides whose
     # slide_type isn't represented in the master.
     ALL_SLIDE_TYPES = [
         "cover", "mandate-restatement", "workstream", "compare-2col",
-        "timeline", "cross-cutting-insight", "proof-grid", "stream-detail",
-        "section-break", "engagement-model", "phase-detail", "close",
+        "timeline", "cross-cutting-insight", "lead-with-aside",
+        "proof-grid", "stream-detail", "section-break", "engagement-model",
+        "phase-detail", "close",
     ]
 
     artifacts_dir.mkdir(parents=True, exist_ok=True)
@@ -186,7 +187,7 @@ def _run_pptx(
         # ------------------------------------------------------------------
         mb.build_master(library_path, augmented_master)
 
-    # Inject all 12 layouts.
+    # Inject all 13 layouts.
     for st in ALL_SLIDE_TYPES:
         spec = inj._load_spec(library, st)
         if resolver is not None:

@@ -8,13 +8,29 @@
     "Decisions or board-level approvals are on the agenda."
   ],
   "audience": "internal",
-  "default_length_pages": [15, 30],
+  "default_length_pages": [
+    15,
+    30
+  ],
   "pipeline": {
-    "agents": ["researcher", "architect", "writer", "critic", "producer"],
+    "agents": [
+      "researcher",
+      "architect",
+      "writer",
+      "critic",
+      "producer"
+    ],
     "overrides": {
-      "researcher": { "web_research": "off", "focus": "company-self" },
-      "architect":  { "enforce_required_sequence": true },
-      "critic":     { "evidence_routing": "strict" }
+      "researcher": {
+        "web_research": "off",
+        "focus": "company-self"
+      },
+      "architect": {
+        "enforce_required_sequence": true
+      },
+      "critic": {
+        "evidence_routing": "strict"
+      }
     }
   },
   "voice": {
@@ -23,24 +39,82 @@
     "person": "first-plural",
     "hedging": "moderate",
     "cta": "explicit",
-    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+    "voice_guide_overrides": {
+      "additional_banned_words": [],
+      "lifted_bans": []
+    }
   },
   "structure": {
     "required_sequence": [
-      { "slide_type": "cover",                 "count": 1, "position": "first" },
-      { "slide_type": "cross-cutting-insight", "count": [1, 3] },
-      { "slide_type": "workstream",            "count": [1, 3] },
-      { "slide_type": "stream-detail",         "count": [2, 8] },
-      { "slide_type": "compare-2col",          "count": [0, 3] },
-      { "slide_type": "proof-grid",            "count": [0, 2] },
-      { "slide_type": "section-break",         "count": [0, 5] },
-      { "slide_type": "close",                 "count": 1, "position": "last" }
+      {
+        "slide_type": "cover",
+        "count": 1,
+        "position": "first"
+      },
+      {
+        "slide_type": "cross-cutting-insight",
+        "count": [
+          1,
+          3
+        ]
+      },
+      {
+        "slide_type": "workstream",
+        "count": [
+          1,
+          3
+        ]
+      },
+      {
+        "slide_type": "stream-detail",
+        "count": [
+          2,
+          8
+        ]
+      },
+      {
+        "slide_type": "compare-2col",
+        "count": [
+          0,
+          3
+        ]
+      },
+      {
+        "slide_type": "proof-grid",
+        "count": [
+          0,
+          2
+        ]
+      },
+      {
+        "slide_type": "section-break",
+        "count": [
+          0,
+          5
+        ]
+      },
+      {
+        "slide_type": "close",
+        "count": 1,
+        "position": "last"
+      }
     ],
     "allowed_slide_types": [
-      "cover", "cross-cutting-insight", "workstream", "stream-detail",
-      "compare-2col", "proof-grid", "timeline", "section-break", "close"
+      "cover",
+      "cross-cutting-insight",
+      "lead-with-aside",
+      "workstream",
+      "stream-detail",
+      "compare-2col",
+      "proof-grid",
+      "timeline",
+      "section-break",
+      "close"
     ],
-    "banned_slide_types": ["mandate-restatement", "engagement-model"]
+    "banned_slide_types": [
+      "mandate-restatement",
+      "engagement-model"
+    ]
   },
   "data_artifacts": {
     "tables_supported": true,
@@ -54,12 +128,24 @@
   },
   "intake": {
     "required": [
-      { "key": "company_name",    "prompt": "Which company's board?" },
-      { "key": "meeting_period",  "prompt": "Meeting period (Q3 2026, May 2026, etc.)" }
+      {
+        "key": "company_name",
+        "prompt": "Which company's board?"
+      },
+      {
+        "key": "meeting_period",
+        "prompt": "Meeting period (Q3 2026, May 2026, etc.)"
+      }
     ],
     "optional": [
-      { "key": "decisions_needed","prompt": "Decisions or approvals on the agenda?" },
-      { "key": "exec_attendees",  "prompt": "Which executives are presenting?" }
+      {
+        "key": "decisions_needed",
+        "prompt": "Decisions or approvals on the agenda?"
+      },
+      {
+        "key": "exec_attendees",
+        "prompt": "Which executives are presenting?"
+      }
     ]
   }
 }

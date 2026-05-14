@@ -132,6 +132,25 @@
     },
     {
       "page_number": 7,
+      "slide_type": "lead-with-aside",
+      "slug": "the-lever",
+      "section_number": 4,
+      "section_name": "What connects it",
+      "fields": {
+        "section_header": "04 / WHAT CONNECTS IT",
+        "headline": "Naming the segment boundary is the unlock — every downstream choice resolves once the line is drawn.",
+        "lead_body": "The CRO has carried an unsegmented account list for three quarters. Quota is set to last year's mix; CS hours follow the loudest customer; partner motion is unspecified. Every conversation we had pointed back to the same gap: nobody owns mid-market because mid-market is not formally defined.\n\nThe lever is not a better strategy document. The lever is a public boundary, set once, that the rest of the year operates against. Once the boundary is published, quota corrects, CS rebalances, and partner overlap becomes a tractable conversation rather than a recurring debate.",
+        "aside_label": "Why this slide leads",
+        "aside_points": [
+          "Three quarters of unresolved segmentation = the largest single ARR lever in the diagnosis.",
+          "Every downstream workstream (quota, CS, partner) inherits the boundary or argues around it.",
+          "Cost of ambiguity > cost of a boundary the CRO can move in Q4."
+        ]
+      },
+      "evidence": []
+    },
+    {
+      "page_number": 8,
       "slide_type": "proof-grid",
       "slug": "six-streams",
       "section_number": 5,
@@ -176,7 +195,7 @@
       "evidence": []
     },
     {
-      "page_number": 8,
+      "page_number": 9,
       "slide_type": "stream-detail",
       "slug": "stream-01-deep",
       "section_number": 5,
@@ -204,7 +223,7 @@
       "evidence": []
     },
     {
-      "page_number": 9,
+      "page_number": 10,
       "slide_type": "section-break",
       "slug": "part-two-the-approach",
       "fields": {
@@ -220,7 +239,7 @@
       "evidence": []
     },
     {
-      "page_number": 10,
+      "page_number": 11,
       "slide_type": "engagement-model",
       "slug": "how-we-would-work",
       "section_number": 6,
@@ -286,7 +305,7 @@
       "evidence": []
     },
     {
-      "page_number": 11,
+      "page_number": 12,
       "slide_type": "phase-detail",
       "slug": "phase-zero",
       "section_number": 6,
@@ -296,10 +315,22 @@
         "phase_label": "PHASE 0",
         "phase_name": "Acceleration plan — the two weeks before week one.",
         "metadata": [
-          { "key": "Duration", "value": "2 to 3 weeks, before Phase 1 starts" },
-          { "key": "Team", "value": "Whitfield (partner) + Kim (EM), 0.4 FTE each" },
-          { "key": "Cadence", "value": "Twice-weekly with Priya; full-team kickoff in week 2" },
-          { "key": "Starts", "value": "Week of May 5, subject to Thursday decision" }
+          {
+            "key": "Duration",
+            "value": "2 to 3 weeks, before Phase 1 starts"
+          },
+          {
+            "key": "Team",
+            "value": "Whitfield (partner) + Kim (EM), 0.4 FTE each"
+          },
+          {
+            "key": "Cadence",
+            "value": "Twice-weekly with Priya; full-team kickoff in week 2"
+          },
+          {
+            "key": "Starts",
+            "value": "Week of May 5, subject to Thursday decision"
+          }
         ],
         "left_column_label": "Who we engage",
         "left_column_points": [
@@ -323,7 +354,7 @@
       "evidence": []
     },
     {
-      "page_number": 12,
+      "page_number": 13,
       "slide_type": "close",
       "slug": "next-step",
       "section_number": 7,

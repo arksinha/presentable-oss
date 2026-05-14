@@ -275,6 +275,37 @@
         }
       }
     },
+    "lead-with-aside": {
+      "template_file": "lead-with-aside.html",
+      "requires_evidence": false,
+      "requires_specificity": true,
+      "field_contract": {
+        "section_header": {
+          "type": "string",
+          "required": false,
+          "char_limit": 40
+        },
+        "headline": {
+          "type": "string",
+          "required": true,
+          "char_limit": 120
+        },
+        "lead_body": {
+          "type": "paragraph",
+          "required": true,
+          "word_limit": 120
+        },
+        "aside_label": {
+          "type": "string",
+          "required": false,
+          "char_limit": 40
+        },
+        "aside_points": {
+          "type": "string_list",
+          "required": true
+        }
+      }
+    },
     "engagement-model": {
       "template_file": "engagement-model.html",
       "requires_evidence": false,

@@ -1,0 +1,233 @@
+{
+  "slide_type": "lead-with-aside",
+  "library": "consulting-serious",
+  "page_size_px": {
+    "w": 1920,
+    "h": 1080
+  },
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 96.0,
+        "w": 226.56,
+        "h": 19.5
+      },
+      "text": {
+        "value": "04 / WHAT CONNECTS IT",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.24,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "lwa-headline",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 120.0,
+        "w": 1500.0,
+        "h": 39.03
+      },
+      "text": {
+        "value": "Naming the segment boundary is the unlock \u2014 every downstream choice resolves once the line is drawn.",
+        "color_token": "accent",
+        "font_family_token": "heading",
+        "size_token": "h2",
+        "size_pt": 24.0,
+        "weight": 600,
+        "letter_spacing_em": -0.006,
+        "leading_pct": 122.0
+      }
+    },
+    {
+      "id": "p",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 195.03,
+        "w": 980.0,
+        "h": 86.39
+      },
+      "text": {
+        "value": "The CRO has carried an unsegmented account list for three quarters. Quota is set to last year's mix; CS hours follow the loudest customer; partner motion is unspecified. Every conversation we had pointed back to the same gap: nobody owns mid-market because mid-market is not formally defined.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 160.0
+      }
+    },
+    {
+      "id": "p",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 297.42,
+        "w": 980.0,
+        "h": 86.39
+      },
+      "text": {
+        "value": "The lever is not a better strategy document. The lever is a public boundary, set once, that the rest of the year operates against. Once the boundary is published, quota corrects, CS rebalances, and partner overlap becomes a tractable conversation rather than a recurring debate.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 160.0
+      }
+    },
+    {
+      "id": "lwa-aside-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1293.0,
+        "y": 195.03,
+        "w": 507.0,
+        "h": 19.5
+      },
+      "text": {
+        "value": "Why this slide leads",
+        "color_token": "accent",
+        "font_family_token": "metadata",
+        "size_token": "section-marker",
+        "size_pt": 9.75,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.14,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "li",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1293.0,
+        "y": 230.53,
+        "w": 507.0,
+        "h": 54.0
+      },
+      "text": {
+        "value": "Three quarters of unresolved segmentation = the largest single ARR lever in the diagnosis.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "li",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1293.0,
+        "y": 296.53,
+        "w": 507.0,
+        "h": 54.0
+      },
+      "text": {
+        "value": "Every downstream workstream (quota, CS, partner) inherits the boundary or argues around it.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "li",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1293.0,
+        "y": 362.53,
+        "w": 507.0,
+        "h": 54.0
+      },
+      "text": {
+        "value": "Cost of ambiguity > cost of a boundary the CRO can move in Q4.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 1015.5,
+        "w": 560.0,
+        "h": 16.5
+      },
+      "text": {
+        "value": "Meridian Partners",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "metadata",
+        "size_pt": 8.25,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.14,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 680.0,
+        "y": 1015.5,
+        "w": 560.0,
+        "h": 16.5
+      },
+      "text": {
+        "value": "Confidential",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "metadata",
+        "size_pt": 8.25,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.14,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1240.0,
+        "y": 1015.5,
+        "w": 560.0,
+        "h": 16.5
+      },
+      "text": {
+        "value": "7 / 13",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "metadata",
+        "size_pt": 8.25,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.14,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "slide_type": "lead-with-aside",
+  "library": "consulting-style-bold",
+  "page_size_px": {
+    "w": 1920,
+    "h": 1080
+  },
+  "shapes": [
+    {
+      "id": "page",
+      "kind": "rect",
+      "rect_px": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1920.0,
+        "h": 1080.0
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "page-logo",
+      "kind": "image",
+      "rect_px": {
+        "x": 1570.0,
+        "y": 64.0,
+        "w": 230.0,
+        "h": 43.19
+      }
+    },
+    {
+      "id": "section-number",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 96.0,
+        "w": 1680.0,
+        "h": 21.0
+      },
+      "text": {
+        "value": "04 / WHAT CONNECTS IT",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "section-marker",
+        "size_pt": 10.5,
+        "weight": 600,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.28,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "lwa-headline",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 231.0,
+        "w": 1500.0,
+        "h": 132.16
+      },
+      "text": {
+        "value": "Naming the segment boundary is the unlock \u2014 every downstream choice resolves once the line is drawn.",
+        "color_token": "accent",
+        "font_family_token": "body",
+        "size_token": "h2",
+        "size_pt": 42.0,
+        "weight": 700,
+        "letter_spacing_em": -0.012,
+        "leading_pct": 118.0
+      }
+    },
+    {
+      "id": "p",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 399.16,
+        "w": 980.0,
+        "h": 86.39
+      },
+      "text": {
+        "value": "The CRO has carried an unsegmented account list for three quarters. Quota is set to last year's mix; CS hours follow the loudest customer; partner motion is unspecified. Every conversation we had pointed back to the same gap: nobody owns mid-market because mid-market is not formally defined.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 160.0
+      }
+    },
+    {
+      "id": "p",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 501.55,
+        "w": 980.0,
+        "h": 86.39
+      },
+      "text": {
+        "value": "The lever is not a better strategy document. The lever is a public boundary, set once, that the rest of the year operates against. Once the boundary is published, quota corrects, CS rebalances, and partner overlap becomes a tractable conversation rather than a recurring debate.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body",
+        "size_pt": 13.5,
+        "leading_pct": 160.0
+      }
+    },
+    {
+      "id": "lwa-aside",
+      "kind": "rect",
+      "rect_px": {
+        "x": 1260.0,
+        "y": 399.16,
+        "w": 540.0,
+        "h": 267.28
+      },
+      "fill_token": "bg"
+    },
+    {
+      "id": "lwa-aside-label",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1289.0,
+        "y": 426.16,
+        "w": 482.0,
+        "h": 16.5
+      },
+      "text": {
+        "value": "Why this slide leads",
+        "color_token": "accent",
+        "font_family_token": "metadata",
+        "size_token": "label",
+        "size_pt": 8.25,
+        "weight": 700,
+        "transform": "uppercase",
+        "letter_spacing_em": 0.16,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "li",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1289.0,
+        "y": 460.66,
+        "w": 482.0,
+        "h": 49.59
+      },
+      "text": {
+        "value": "Three quarters of unresolved segmentation = the largest single ARR lever in the diagnosis.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body-medium",
+        "size_pt": 12.0,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "li",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1289.0,
+        "y": 524.25,
+        "w": 482.0,
+        "h": 49.59
+      },
+      "text": {
+        "value": "Every downstream workstream (quota, CS, partner) inherits the boundary or argues around it.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body-medium",
+        "size_pt": 12.0,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "li",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1289.0,
+        "y": 587.84,
+        "w": 482.0,
+        "h": 49.59
+      },
+      "text": {
+        "value": "Cost of ambiguity > cost of a boundary the CRO can move in Q4.",
+        "color_token": "ink",
+        "font_family_token": "body",
+        "size_token": "body-medium",
+        "size_pt": 12.0,
+        "leading_pct": 155.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 120.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Decks built for decisions",
+        "color_token": "ink",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "style": "italic",
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 680.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "Strictly Private & Confidential",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "leading_pct": 150.0
+      }
+    },
+    {
+      "id": "footer-zone",
+      "kind": "text-frame",
+      "rect_px": {
+        "x": 1240.0,
+        "y": 1006.0,
+        "w": 560.0,
+        "h": 18.0
+      },
+      "text": {
+        "value": "07 / 13",
+        "color_token": "ink-muted",
+        "font_family_token": "metadata",
+        "size_token": "section-label",
+        "size_pt": 9.0,
+        "weight": 500,
+        "letter_spacing_em": 0.04,
+        "leading_pct": 150.0
+      }
+    }
+  ]
+}

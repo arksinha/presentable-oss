@@ -1,9 +1,9 @@
 """Phase 11 — BYO end-to-end smoke test.
 
 Builds a synthetic `byo-clientco.pptx` master with a different palette than
-consulting-serious, audits it, style-maps it, injects all 12 layouts using
+consulting-serious, audits it, style-maps it, injects all 13 layouts using
 the BYO resolver, populates the sample content, and verifies the resulting
-deck has all 12 slides and references the host theme's scheme colors.
+deck has all 13 slides and references the host theme's scheme colors.
 
 Run: python3 .claude/skills/test_pptx_byo_e2e.py
 Exits 0 on all-pass, 1 on any failure.
@@ -146,7 +146,7 @@ slide_types = sorted(
     p.name[:-5] for p in specs_dir.glob("*.json")
     if not p.name.endswith(".overrides.json")
 )
-check("12 slide types in specs",           len(slide_types) == 12,
+check("13 slide types in specs",           len(slide_types) == 13,
       detail=f"got {len(slide_types)}: {slide_types}")
 
 for st in slide_types:
@@ -158,9 +158,9 @@ from pptx import Presentation
 prs = Presentation(str(byo_clientco))
 master = prs.slide_masters[0]
 layouts = master.slide_layouts
-# 1 (Blank) + 12 (injected) = 13
-check("master has 13 layouts (Blank + 12 injected)",
-      len(layouts) == 13, detail=f"got {len(layouts)}: {[l.name for l in layouts]}")
+# 1 (Blank) + 13 (injected) = 14
+check("master has 14 layouts (Blank + 13 injected)",
+      len(layouts) == 14, detail=f"got {len(layouts)}: {[l.name for l in layouts]}")
 
 # Each injected layout has the pres:layout annotation
 import pptx_oxml as ox
@@ -168,7 +168,7 @@ annotated_count = sum(
     1 for l in layouts
     if ox.parse_layout_annotation(l.element) is not None
 )
-check("12 layouts annotated",              annotated_count == 12,
+check("13 layouts annotated",              annotated_count == 13,
       detail=f"got {annotated_count}")
 
 
@@ -204,7 +204,7 @@ print("\nTask 11.5 — populate samples/content.json against BYO master:")
 content = json.loads(
     (LIB_PATH / "samples" / "content.json").read_text(encoding="utf-8")
 )
-check("content has 12 pages",              len(content["pages"]) == 12)
+check("content has 13 pages",              len(content["pages"]) == 13)
 
 deck_path = WORKDIR / "deck.pptx"
 report = pop.populate_deck(byo_clientco, content, "consulting-serious", deck_path)
@@ -213,7 +213,7 @@ check("deck.pptx written",                 deck_path.exists())
 
 # Re-open and verify
 deck = Presentation(str(deck_path))
-check("deck has 12 slides",                len(deck.slides) == 12,
+check("deck has 13 slides",                len(deck.slides) == 13,
       detail=f"got {len(deck.slides)}")
 # Each slide references a layout that's in the master
 for i, slide in enumerate(deck.slides):
