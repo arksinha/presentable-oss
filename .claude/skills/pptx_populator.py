@@ -281,15 +281,47 @@ def populate_text_placeholder(
     if transform == "uppercase":
         rendered = rendered.upper()
 
-    a_t = txBody.find(f"{a_ns}p/{a_ns}r/{a_ns}t")
-    if a_t is None:
-        # Defensive: rebuild a minimal <a:r><a:t>...</a:t></a:r>.
-        a_p = txBody.find(f"{a_ns}p")
-        if a_p is None:
-            a_p = etree.SubElement(txBody, f"{a_ns}p")
-        a_r = etree.SubElement(a_p, f"{a_ns}r")
-        a_t = etree.SubElement(a_r, f"{a_ns}t")
-    a_t.text = rendered
+    # Paragraph splitting: if the rendered value carries explicit
+    # paragraph breaks (`\n\n`), emit one `<a:p>` per chunk using the
+    # first paragraph's run-properties as the styling template. The
+    # text-placeholder otherwise emits a single line that wraps,
+    # collapsing list items and multi-paragraph bodies into a wall of
+    # comma- or space-separated text.
+    paragraphs = [p.strip() for p in rendered.split("\n\n") if p.strip()]
+    if not paragraphs:
+        paragraphs = [rendered]
+
+    existing_ps = list(txBody.findall(f"{a_ns}p"))
+    template_p = existing_ps[0] if existing_ps else None
+
+    if template_p is None:
+        # Defensive: build a minimal `<a:p><a:r><a:t/></a:r></a:p>`.
+        template_p = etree.SubElement(txBody, f"{a_ns}p")
+        template_r = etree.SubElement(template_p, f"{a_ns}r")
+        etree.SubElement(template_r, f"{a_ns}t")
+
+    # Make sure the template paragraph has a run + text element; some
+    # bodies arrive with only `<a:pPr/>` + `<a:endParaRPr/>`.
+    template_r = template_p.find(f"{a_ns}r")
+    if template_r is None:
+        template_r = etree.SubElement(template_p, f"{a_ns}r")
+        etree.SubElement(template_r, f"{a_ns}t")
+    elif template_r.find(f"{a_ns}t") is None:
+        etree.SubElement(template_r, f"{a_ns}t")
+
+    template_p.find(f"{a_ns}r/{a_ns}t").text = paragraphs[0]
+
+    # Drop any extra paragraphs from the layout body (we re-emit our own).
+    for extra in existing_ps[1:]:
+        txBody.remove(extra)
+
+    # Clone the template paragraph for each additional rendered chunk so
+    # the run properties (font, size, color, italic, etc.) carry across.
+    parent_idx = list(txBody).index(template_p)
+    for offset, chunk in enumerate(paragraphs[1:], start=1):
+        clone = etree.fromstring(etree.tostring(template_p))
+        clone.find(f"{a_ns}r/{a_ns}t").text = chunk
+        txBody.insert(parent_idx + offset, clone)
 
 
 # ---- Object-list population ----------------------------------------------
@@ -627,6 +659,44 @@ def populate_object_list(
 
 
 # ---- Image placeholder population ----------------------------------------
+# Slide types whose page background is the library's dark accent. The
+# `primary` logo variant (dark ink) is invisible on these, so we route to
+# the `light` variant instead. The PDF render handles this in CSS via
+# `.page-cover` / `.page-section-break` class rules.
+_DARK_BG_SLIDE_TYPES = frozenset({"cover", "section-break"})
+
+
+def _manifest_logo_path(library: str, slide_type: str | None = None) -> Path | None:
+    """Resolve the library's logo path from the manifest, picking the
+    variant that contrasts with the slide's background.
+
+    Returns None if the manifest has no logo block or the declared file
+    is missing — the page-logo branch in the populator drops the shape
+    in that case, matching the prior behavior.
+    """
+    import json as _json
+
+    manifest_path = TEMPLATES_ROOT / library / "manifest.json"
+    if not manifest_path.exists():
+        return None
+    try:
+        manifest = _json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    variants = manifest.get("logo", {}).get("variants", {})
+    variant_key = (
+        "light" if slide_type in _DARK_BG_SLIDE_TYPES else "primary"
+    )
+    variant = variants.get(variant_key) or variants.get("primary") or {}
+    rel = variant.get("path")
+    if not rel:
+        return None
+    p = Path(rel)
+    if not p.is_absolute():
+        p = TEMPLATES_ROOT / library / rel
+    return p if p.exists() else None
+
+
 def _resolve_image_path(value, library: str) -> Path:
     """Resolve an image typed-field value to an absolute file path.
 
@@ -748,14 +818,18 @@ def populate_image(
     img_path = _resolve_image_path(value, library)
     cache = image_cache if image_cache is not None else {}
 
+    # SlidePart.get_or_add_image_part dedupes the underlying image part at
+    # the package level (same SHA-1 → same part) but MUST be called once
+    # per slide to mint the slide-local relationship rId — slide-N rels
+    # are independent files. Caching the rId across slides leaves slide 2+
+    # pointing at a non-existent rId. Cache only the natural image size,
+    # which is path-stable.
     abs_key = str(img_path.resolve())
+    slide_part = slide.part
+    image_part, rId = slide_part.get_or_add_image_part(str(img_path))
     if abs_key in cache:
-        rId, img_w, img_h = cache[abs_key]
+        _, img_w, img_h = cache[abs_key]
     else:
-        # SlidePart.get_or_add_image_part handles package-level dedup
-        # (re-uses the same image part if the SHA-1 already matches).
-        slide_part = slide.part
-        image_part, rId = slide_part.get_or_add_image_part(str(img_path))
         with PILImage.open(img_path) as pil_img:
             img_w, img_h = pil_img.size
         cache[abs_key] = (rId, img_w, img_h)
@@ -1014,38 +1088,69 @@ def _clone_master_placeholder(slide, master_ph_elem, *, override_text: str) -> N
     spTree.append(clone)
 
 
-def populate_footer(slide, meta: dict, page: dict) -> None:
-    """Bake confidentiality / page number / date onto this slide instance.
+def populate_footer(
+    slide,
+    meta: dict,
+    page: dict,
+    *,
+    library: str | None = None,
+    page_total: int | None = None,
+) -> None:
+    """Bake the three footer slots onto this slide instance.
 
-    The default master places these in idx 15 (ftr) / 16 (sldNum) / 17
-    (dt). python-pptx does not auto-inherit master-only placeholders into
-    new slides, so we either (a) update an existing slide-instance copy
-    (set its text), or (b) clone the master placeholder into the slide
-    with the override text baked in. Approach (b) ensures the printed
-    values render reliably across PowerPoint, Keynote, and Google Slides.
+    Mirrors the PDF render's three-column footer:
+      - idx 15 (ftr, leftmost wide column)  → firm tagline from
+        `manifest.footer.left` (e.g. "Decks built for decisions"),
+        falling back to `meta.firm_name`.
+      - idx 17 (dt, center)                  → `meta.confidentiality`.
+      - idx 16 (sldNum, right)               → "NN / NN" (page / total).
+
+    python-pptx does not auto-inherit master-only placeholders into new
+    slides, so we either (a) update an existing slide-instance copy or
+    (b) clone the master placeholder into the slide with the override
+    text baked in. Approach (b) ensures the printed values render
+    reliably across PowerPoint, Keynote, and Google Slides.
 
     Missing master placeholders are silent no-ops (a custom library may
-    drop the date or footer slot).
+    drop a slot).
     """
     confidentiality = (meta or {}).get("confidentiality", "")
     page_number = (page or {}).get("page_number")
-    deck_date = (meta or {}).get("deck_date", "")
-    if deck_date:
-        from datetime import datetime
+
+    # Firm tagline — the left-column footer text. Prefer the manifest's
+    # footer.left token; fall back to meta.firm_name.
+    tagline = ""
+    if library:
         try:
-            deck_date_str = datetime.strptime(deck_date, "%Y-%m-%d").strftime("%B %-d, %Y")
-        except (ValueError, TypeError):
-            deck_date_str = str(deck_date)
+            import json as _json
+
+            manifest_path = TEMPLATES_ROOT / library / "manifest.json"
+            if manifest_path.exists():
+                manifest = _json.loads(
+                    manifest_path.read_text(encoding="utf-8")
+                )
+                tagline = (
+                    (manifest.get("footer") or {}).get("left") or ""
+                )
+        except Exception:
+            tagline = ""
+    if not tagline:
+        tagline = (meta or {}).get("firm_name", "")
+
+    # Page-number column: "NN / NN" (padded). Falls back to bare number
+    # when total is missing (defensive — callers should pass page_total).
+    if page_number is not None and page_total:
+        page_label = f"{page_number:02d} / {page_total:02d}"
+    elif page_number is not None:
+        page_label = str(page_number)
     else:
-        deck_date_str = ""
+        page_label = ""
 
     try:
         slide_plc = slide.placeholders
     except Exception:
         slide_plc = None
 
-    # First: update any inherited slide-instance placeholder with the right
-    # text. (Will be a no-op when the slide doesn't already carry one.)
     def _try_update(idx, value):
         if not value or slide_plc is None:
             return False
@@ -1057,12 +1162,12 @@ def populate_footer(slide, meta: dict, page: dict) -> None:
         return True
 
     updated = {
-        15: _try_update(15, confidentiality),
-        16: _try_update(16, page_number),
-        17: _try_update(17, deck_date_str),
+        15: _try_update(15, tagline),
+        16: _try_update(16, page_label),
+        17: _try_update(17, confidentiality),
     }
 
-    # Second: for any idx not present on the slide, clone from the master.
+    # For any idx not present on the slide, clone from the master.
     prs = slide.part.package.presentation_part.presentation
     master = prs.slide_masters[0]
     master_phs_by_idx: dict[int, object] = {}
@@ -1073,9 +1178,9 @@ def populate_footer(slide, meta: dict, page: dict) -> None:
         if idx is not None:
             master_phs_by_idx[idx] = sp
 
-    for idx, value in ((15, confidentiality),
-                       (16, str(page_number) if page_number is not None else ""),
-                       (17, deck_date_str)):
+    for idx, value in ((15, tagline),
+                       (16, page_label),
+                       (17, confidentiality)):
         if updated.get(idx):
             continue
         if not value:
@@ -1383,6 +1488,25 @@ def populate_deck(master_path, content: dict, library: str, out_path) -> dict:
             ph_type = ph_elem.get("type") if ph_elem is not None else None
 
             if value is None or value == "":
+                # `page-logo` is a layout-static brand mark (the firm's
+                # word-mark in the top-right of every page). Content.json
+                # never carries it; instead fall back to the manifest's
+                # primary logo so the slide renders with the same chrome
+                # as the PDF. The PDF's `_base.html` already pulls the
+                # same asset from `manifest.logo.variants.primary`.
+                # Detection is via the binding path — python-pptx renames
+                # cloned placeholders ("Picture Placeholder 1"), but the
+                # layout's `pres:bind path="fields.page-logo"` survives.
+                if ph_type == "pic" and bind.get("path") == "fields.page-logo":
+                    logo_path = _manifest_logo_path(library, slide_type)
+                    if logo_path is not None:
+                        populate_image(
+                            slide, sp, str(logo_path),
+                            library=library,
+                            image_cache=image_cache,
+                            fallback_rect_emu=layout_rect,
+                        )
+                        continue
                 # Picture placeholder bound to a missing field would inherit
                 # the layout's "Click icon to add picture" prompt at render
                 # time. Drop the shape from the slide instance so PowerPoint
@@ -1423,8 +1547,13 @@ def populate_deck(master_path, content: dict, library: str, out_path) -> dict:
                 continue
 
             if isinstance(value, list):
-                # Lists without an exemplar fall back to a joined string.
-                value = ", ".join(_stringify_item(v) for v in value)
+                # Lists without an exemplar (e.g., stream-detail's
+                # left_column_points, lead-with-aside's aside_points,
+                # section-break's preview_items) get joined with paragraph
+                # breaks rather than commas — populate_text_placeholder
+                # then renders each item as its own `<a:p>` so the slide
+                # shows separate lines, matching the PDF's `<li>` rows.
+                value = "\n\n".join(_stringify_item(v) for v in value)
 
             # Plain string (or coerced) — text substitution.
             transform = (bind.get("transform"))
@@ -1439,8 +1568,18 @@ def populate_deck(master_path, content: dict, library: str, out_path) -> dict:
             if warn:
                 warnings.append(warn)
 
-        # Per-slide footer + notes.
-        populate_footer(slide, meta, page)
+        # Per-slide footer + notes. `cover` and `section-break` are
+        # full-bleed display pages — the PDF render (via `_base.html`'s
+        # `{% block footer %}{% endblock %}` override on those templates)
+        # suppresses the footer, and we mirror that here so the printed
+        # confidentiality / date / page-number chrome doesn't compete
+        # with the display title.
+        if slide_type not in _DARK_BG_SLIDE_TYPES:
+            populate_footer(
+                slide, meta, page,
+                library=library,
+                page_total=len(pages),
+            )
         populate_speaker_notes(slide, page)
         pages_populated += 1
 

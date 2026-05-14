@@ -526,9 +526,14 @@ def _embed_fonts_in_presentation(prs, fonts: list[dict],
 # header positioning. These can be overridden per-library by extending
 # manifest with a `pptx_master.placeholders` block in a future revision.
 _PLACEHOLDER_GEOM_PX = {
-    "footer":         {"x": 120,  "y": 1040, "w": 900, "h": 30},
-    "page-number":    {"x": 1740, "y": 1040, "w": 120, "h": 30},
-    "date":           {"x": 900,  "y": 1040, "w": 120, "h": 30},
+    # Three equal-width footer columns mirroring the PDF render's
+    # 1fr 1fr 1fr `.page-footer` grid: left = firm tagline, center =
+    # confidentiality, right = "NN / NN" page indicator. Old geometry
+    # had a 900-wide left + two 120-wide stubs at x=900 and x=1740,
+    # which overlapped and wrapped the center text.
+    "footer":         {"x": 120,  "y": 1040, "w": 560, "h": 30},
+    "date":           {"x": 680,  "y": 1040, "w": 560, "h": 30},
+    "page-number":    {"x": 1240, "y": 1040, "w": 560, "h": 30},
     "section-marker": {"x": 120,  "y": 64,   "w": 600, "h": 24},
 }
 

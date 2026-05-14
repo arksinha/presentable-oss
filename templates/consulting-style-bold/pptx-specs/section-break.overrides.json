@@ -93,6 +93,17 @@
       }
     },
     {
+      "id": "sb-preview-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 888.0,
+        "w": 900.0,
+        "h": 1.0
+      },
+      "fill_token": "rule"
+    },
+    {
       "id": "sb-preview",
       "kind": "object-list",
       "binding": "fields.preview_items",
@@ -100,7 +111,7 @@
         "x": 120.0,
         "y": 910.0,
         "w": 900.0,
-        "h": 74.0
+        "h": 26.0
       },
       "layout": {
         "cols": 1,

@@ -119,6 +119,17 @@
       }
     },
     {
+      "id": "ws-evidence-bar",
+      "kind": "rect",
+      "rect_px": {
+        "x": 122.0,
+        "y": 875.0,
+        "w": 2.0,
+        "h": 63.0
+      },
+      "fill_token": "accent"
+    },
+    {
       "id": "evidence-label",
       "kind": "text-frame",
       "rect_px": {
@@ -138,6 +149,62 @@
         "letter_spacing_em": 0.28,
         "leading_pct": 150.0
       }
+    },
+    {
+      "id": "ws-evidence",
+      "kind": "object-list",
+      "binding": "page.evidence",
+      "rect_px": {
+        "x": 144.0,
+        "y": 912.0,
+        "w": 1476.0,
+        "h": 22.0
+      },
+      "layout": {
+        "cols": 1,
+        "gap_px": 6.0,
+        "max_items": 4
+      },
+      "item_template": [
+        {
+          "id": "evidence-claim",
+          "kind": "text-frame",
+          "binding": "claim",
+          "rect_px": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 1000.0,
+            "h": 22.0
+          },
+          "text": {
+            "value": "{{claim}}",
+            "color_token": "ink",
+            "font_family_token": "body",
+            "size_token": "body-tiny",
+            "size_pt": 9.0,
+            "leading_pct": 150.0
+          }
+        },
+        {
+          "id": "evidence-citation",
+          "kind": "text-frame",
+          "binding": "citation",
+          "rect_px": {
+            "x": 1010.0,
+            "y": 0.0,
+            "w": 466.0,
+            "h": 22.0
+          },
+          "text": {
+            "value": "{{citation}}",
+            "color_token": "ink-muted",
+            "font_family_token": "body",
+            "size_token": "body-tiny",
+            "size_pt": 9.0,
+            "leading_pct": 150.0
+          }
+        }
+      ]
     }
   ]
 }

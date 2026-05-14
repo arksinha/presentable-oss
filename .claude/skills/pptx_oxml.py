@@ -218,9 +218,19 @@ def text_frame(
     )
     list_style = "<a:lstStyle/>"
     paragraph_body = "".join(runs) if runs else ""
+    # Explicit `<a:buNone/>` overrides the master's body-style bullet
+    # (`<a:buChar char="•"/>`) that placeholders inherit. `marL="0"
+    # indent="0"` overrides the master's bodyStyle hanging indent
+    # (typically marL=342900 indent=-342900 for bullet hang) — without
+    # this, paragraph continuation lines appear indented relative to the
+    # first line on every wrap. None of our text frames render as
+    # PowerPoint-native bulleted lists — list-typed bindings are joined
+    # to separate paragraphs by the populator and grid layouts build
+    # per-item object-list shapes — so both the inherited bullet and
+    # the hanging indent are always leaks.
     paragraph = (
         f'<a:p>'
-        f'<a:pPr algn="{align}"/>'
+        f'<a:pPr marL="0" indent="0" algn="{align}"><a:buNone/></a:pPr>'
         f'{paragraph_body}'
         f'</a:p>'
     )

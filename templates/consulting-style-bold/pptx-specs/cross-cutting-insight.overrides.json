@@ -121,6 +121,17 @@
       }
     },
     {
+      "id": "insight-support-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 754.81,
+        "w": 1680.0,
+        "h": 1.0
+      },
+      "fill_token": "rule"
+    },
+    {
       "id": "insight-support",
       "kind": "object-list",
       "binding": "fields.support_points",

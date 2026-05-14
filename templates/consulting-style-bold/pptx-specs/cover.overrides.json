@@ -68,12 +68,23 @@
       }
     },
     {
+      "id": "cover-meta-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 905.0,
+        "w": 1680.0,
+        "h": 1.0
+      },
+      "fill_token": "rule"
+    },
+    {
       "id": "cover-meta-label",
       "kind": "text-frame",
       "rect_px": {
         "x": 120.0,
         "y": 933.0,
-        "w": 138.73,
+        "w": 320.0,
         "h": 19.5
       },
       "text": {
@@ -94,7 +105,7 @@
       "rect_px": {
         "x": 120.0,
         "y": 958.5,
-        "w": 138.73,
+        "w": 320.0,
         "h": 25.5
       },
       "text": {
@@ -111,9 +122,9 @@
       "id": "cover-meta-label",
       "kind": "text-frame",
       "rect_px": {
-        "x": 330.73,
+        "x": 480.0,
         "y": 933.0,
-        "w": 143.8,
+        "w": 320.0,
         "h": 19.5
       },
       "text": {
@@ -132,9 +143,9 @@
       "id": "cover-meta-value",
       "kind": "text-frame",
       "rect_px": {
-        "x": 330.73,
+        "x": 480.0,
         "y": 958.5,
-        "w": 143.8,
+        "w": 320.0,
         "h": 25.5
       },
       "text": {
@@ -153,9 +164,9 @@
       "id": "cover-meta-label",
       "kind": "text-frame",
       "rect_px": {
-        "x": 546.53,
+        "x": 840.0,
         "y": 933.0,
-        "w": 114.25,
+        "w": 320.0,
         "h": 19.5
       },
       "text": {
@@ -174,9 +185,9 @@
       "id": "cover-meta-value",
       "kind": "text-frame",
       "rect_px": {
-        "x": 546.53,
+        "x": 840.0,
         "y": 958.5,
-        "w": 114.25,
+        "w": 320.0,
         "h": 25.5
       },
       "text": {

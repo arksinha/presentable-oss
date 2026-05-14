@@ -47,6 +47,17 @@
       }
     },
     {
+      "id": "pd-label-chip",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 262.0,
+        "w": 140.0,
+        "h": 42.5
+      },
+      "fill_token": "warm"
+    },
+    {
       "id": "pd-label",
       "kind": "text-frame",
       "is_placeholder": true,
@@ -80,7 +91,7 @@
         "x": 279.11,
         "y": 235.0,
         "w": 1340.0,
-        "h": 66.08
+        "h": 132.0
       },
       "text": {
         "value": "{{fields.phase_name}}",
@@ -99,7 +110,7 @@
       "binding": "fields.metadata",
       "rect_px": {
         "x": 120.0,
-        "y": 340.5,
+        "y": 406.5,
         "w": 1680.0,
         "h": 111.88
       },
@@ -161,7 +172,7 @@
       "ph_type": "body",
       "rect_px": {
         "x": 120.0,
-        "y": 496.38,
+        "y": 562.38,
         "w": 804.0,
         "h": 30.5
       },
@@ -185,9 +196,9 @@
       "ph_type": "body",
       "rect_px": {
         "x": 120.0,
-        "y": 540.0,
+        "y": 606.0,
         "w": 804.0,
-        "h": 460.0
+        "h": 414.0
       },
       "text": {
         "value": "{{fields.left_column_points}}",
@@ -206,7 +217,7 @@
       "ph_type": "body",
       "rect_px": {
         "x": 996.0,
-        "y": 496.38,
+        "y": 562.38,
         "w": 804.0,
         "h": 30.5
       },
@@ -230,9 +241,9 @@
       "ph_type": "body",
       "rect_px": {
         "x": 996.0,
-        "y": 540.0,
+        "y": 606.0,
         "w": 804.0,
-        "h": 460.0
+        "h": 414.0
       },
       "text": {
         "value": "{{fields.right_column_points}}",

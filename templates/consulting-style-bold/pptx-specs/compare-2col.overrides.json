@@ -143,6 +143,17 @@
       }
     },
     {
+      "id": "compare-left-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 120.0,
+        "y": 465.95,
+        "w": 783.5,
+        "h": 1.0
+      },
+      "fill_token": "rule"
+    },
+    {
       "id": "compare-left-body",
       "kind": "text-frame",
       "is_placeholder": true,
@@ -197,6 +208,17 @@
         "letter_spacing_em": 0.16,
         "leading_pct": 150.0
       }
+    },
+    {
+      "id": "compare-right-rule",
+      "kind": "rect",
+      "rect_px": {
+        "x": 1016.5,
+        "y": 465.95,
+        "w": 783.5,
+        "h": 1.0
+      },
+      "fill_token": "rule"
     },
     {
       "id": "compare-right-body",

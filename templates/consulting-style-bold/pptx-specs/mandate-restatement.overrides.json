@@ -98,7 +98,7 @@
       }
     },
     {
-      "id": "p",
+      "id": "mandate-body",
       "kind": "text-frame",
       "is_placeholder": true,
       "binding": "fields.body",
@@ -107,28 +107,10 @@
         "x": 120.0,
         "y": 406.16,
         "w": 1040.0,
-        "h": 62.0
+        "h": 154.0
       },
       "text": {
-        "value": "You asked us to pressure-test the FY27 plan. The board believes mid-market is the growth engine. The CRO believes enterprise is. The product team thinks both assumptions miss the unit-economics story underneath.",
-        "color_token": "ink",
-        "font_family_token": "body",
-        "size_token": "body-large",
-        "size_pt": 15.0,
-        "leading_pct": 155.0
-      }
-    },
-    {
-      "id": "p2",
-      "kind": "text-frame",
-      "rect_px": {
-        "x": 120.0,
-        "y": 482.16,
-        "w": 1040.0,
-        "h": 62.0
-      },
-      "text": {
-        "value": "The ask is specific — by end of Q2, a defensible pick, a sequenced plan, and a team you can greenlight in the same meeting.",
+        "value": "{{fields.body}}",
         "color_token": "ink",
         "font_family_token": "body",
         "size_token": "body-large",
@@ -157,6 +139,17 @@
         "letter_spacing_em": 0.02,
         "leading_pct": 150.0
       }
+    },
+    {
+      "id": "mandate-pullquote-bar",
+      "kind": "rect",
+      "rect_px": {
+        "x": 1402.0,
+        "y": 406.16,
+        "w": 2.0,
+        "h": 237.0
+      },
+      "fill_token": "accent"
     },
     {
       "id": "blockquote",

@@ -114,6 +114,28 @@
       },
       "item_template": [
         {
+          "id": "phase-accent-bar",
+          "kind": "rect",
+          "rect_px": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 2.0,
+            "h": 518.95
+          },
+          "fill_token": "accent"
+        },
+        {
+          "id": "phase-duration-rule",
+          "kind": "rect",
+          "rect_px": {
+            "x": 18.0,
+            "y": 76.0,
+            "w": 381.0,
+            "h": 1.0
+          },
+          "fill_token": "rule"
+        },
+        {
           "id": "phase-name",
           "kind": "text-frame",
           "binding": "name",
