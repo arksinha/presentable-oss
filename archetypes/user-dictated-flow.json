@@ -1,0 +1,52 @@
+{
+  "id": "user-dictated-flow",
+  "name": "User-dictated flow",
+  "description": "User dictates the slide-by-slide flow in their own words; the Architect maps each described page to a slide_type from the manifest. No required sequence — the user owns the shape.",
+  "when_to_use": [
+    "User has a specific structure in mind and wants the pipeline to render it.",
+    "Re-creating an existing deck's flow with this pipeline.",
+    "Bespoke presentations where the off-the-shelf archetypes don't fit."
+  ],
+  "audience": "mixed",
+  "default_length_pages": [3, 50],
+  "pipeline": {
+    "agents": ["researcher", "strategist", "architect", "writer", "critic", "producer"],
+    "overrides": {
+      "researcher": { "web_research": "gated", "focus": "mixed" },
+      "strategist": { "thesis_required": false, "stress_test_rounds": 0 },
+      "architect":  { "mode": "user-dictated", "enforce_required_sequence": false }
+    }
+  },
+  "voice": {
+    "register": "neutral-flexible",
+    "tense": "mixed",
+    "person": "first-plural",
+    "hedging": "moderate",
+    "cta": "soft",
+    "voice_guide_overrides": { "additional_banned_words": [], "lifted_bans": [] }
+  },
+  "structure": {
+    "required_sequence": [],
+    "allowed_slide_types": [],
+    "banned_slide_types": []
+  },
+  "data_artifacts": {
+    "tables_supported": true,
+    "image_fields_supported": true,
+    "native_charts_supported": false
+  },
+  "validators": {
+    "evidence_required_pages": "default",
+    "specificity_required_pages": "default",
+    "caveat_density": "default"
+  },
+  "intake": {
+    "required": [
+      { "key": "deck_purpose", "prompt": "What's this deck for? (one sentence)" }
+    ],
+    "optional": [
+      { "key": "audience_context",  "prompt": "Who's the audience and what do they care about?" },
+      { "key": "page_count_target", "prompt": "Roughly how many slides do you have in mind?" }
+    ]
+  }
+}

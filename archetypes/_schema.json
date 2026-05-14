@@ -91,7 +91,12 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "enforce_required_sequence": { "type": "boolean" }
+                "enforce_required_sequence": { "type": "boolean" },
+                "mode": {
+                  "type": "string",
+                  "enum": ["default", "user-dictated"],
+                  "description": "How the Architect produces the outline. 'default' (the implicit default when omitted): Architect proposes a deck shape from a menu and writes the outline. 'user-dictated': Architect interviews the user slide-by-slide and maps each described page to a slide_type from the active manifest."
+                }
               }
             },
             "writer": {

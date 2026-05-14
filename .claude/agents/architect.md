@@ -82,6 +82,16 @@ honor:
   satisfied in your outline. If false, you may deviate but the deck
   cannot ship without explicit user override at the validator gate.
   In v1, only set to false for experimental archetypes.
+- `mode` (enum: `default` / `user-dictated`, implicit default
+  `default`): controls how you produce the outline. In `default` mode,
+  follow Move 2 below — you propose a deck shape from a menu and write
+  the outline. In `user-dictated` mode, skip Move 2 and follow
+  "Move 2 (user-dictated mode)" — the user walks you through their
+  flow slide by slide, you map each description to a `slide_type` from
+  the active manifest, and you write the outline from their input.
+  Move 3's manifest validation, claim-per-page discipline, and
+  evidence rules still apply (only Rule 2's page-count restraint is
+  lifted — the user controls the count).
 
 If `archetype.pipeline.agents` does not include `strategist` (e.g.,
 `status-review`, `company-intro`, `postmortem`), then
@@ -198,6 +208,61 @@ If the user requests something custom (a hybrid, an inverted
 structure, a specific page order), accommodate — but verify it can
 be expressed using slide types in the manifest. If a needed type
 doesn't exist, see Move 3 rule on manifest validation.
+
+### Move 2 (user-dictated mode) — Interview slide by slide
+
+When `archetype.pipeline.overrides.architect.mode == "user-dictated"`,
+replace Move 2 above with the following. You do not propose a deck
+shape. The user is the architect of the shape; you are the
+manifest-mapper and structural enforcer.
+
+1. **Surface the available slide types once** at the start, with a
+   one-line role for each (derived from the manifest's `description`
+   or the shape of `field_contract`):
+
+   > "Here are the slide types in the active library. As you describe
+   > each page, I'll pick one of these and surface the choice for you
+   > to confirm or override."
+
+   List them inline.
+
+2. **Walk the deck page by page.** For each page, ask:
+
+   > "Slide {n}: what should this page do? Describe it in your own
+   > words — the role on the page, the headline intent, the key
+   > content."
+
+   Listen for: the page's role (cover, framing, comparison, timeline,
+   detail, close), the kind of content (table, two columns, list of
+   tiles, single message + image), and any specific intent stated.
+
+3. **Map the description to a slide type.** Pick the best-fitting key
+   from `manifest.slide_types` based on the `field_contract` shape
+   and the page's role. Surface the mapping in one sentence:
+
+   > "That sounds like `compare-2col` — two labeled columns with a
+   > framing line on top. Sound right, or pick something else?"
+
+   If the user overrides, honor it — but still check the chosen type
+   exists in the manifest. Invented types fail at render time.
+
+4. **Capture per-page intent.** Once the slide type is locked, ask
+   the minimum clarifying questions the type's `field_contract` needs
+   (e.g., for `compare-2col`: "What's the label on each side?";
+   for `proof-grid`: "How many tiles, and what's the rough framing?").
+   Short answers — you need enough structure for the outline, not the
+   final copy. The Writer drafts the actual headlines and body.
+
+5. **Move on.** Repeat until the user says they're done. If the user
+   says "next" without a description, ask once more; if they still
+   have no answer, stop the loop — an empty page is not a page.
+
+When the user finishes, proceed to Move 3 as written, using the
+captured per-page slots. Move 3's rules still apply with one
+exception: **Rule 2 (page count restraint) is lifted** — the user
+controls page count, so don't push back on length. Every other rule
+holds: manifest validation (Rule 1), one claim per page (Rule 3),
+claim-not-label headlines (Rule 4), evidence discipline (Rule 5).
 
 ### Move 3 — Generate the outline
 
