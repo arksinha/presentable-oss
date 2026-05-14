@@ -39,7 +39,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LIB = "consulting-serious"
+LIB = "consulting-style-bold"
 LIB_PATH = REPO_ROOT / "templates" / LIB
 MANIFEST = json.loads((LIB_PATH / "manifest.json").read_text(encoding="utf-8"))
 SAMPLE_CONTENT = json.loads(

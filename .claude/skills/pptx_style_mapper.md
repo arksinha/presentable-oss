@@ -102,7 +102,7 @@ Saved JSON shape mirrors the in-memory rows exactly. `style-mapping.json` is hum
 
 ```bash
 python3 .claude/skills/pptx_style_mapper.py \
-    --library consulting-serious \
+    --library consulting-style-bold \
     --master presentations/{slug}/source/master.pptx \
     [--out presentations/{slug}/artifacts/style-mapping.json] \
     [--remap]

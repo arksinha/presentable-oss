@@ -2,7 +2,7 @@
 
 Usage (CLI):
     python3 .claude/skills/pptx_style_mapper.py \\
-        --library consulting-serious \\
+        --library consulting-style-bold \\
         --master presentations/{slug}/source/master.pptx \\
         [--out artifacts/{slug}/style-mapping.json] \\
         [--remap]

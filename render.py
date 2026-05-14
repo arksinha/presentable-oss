@@ -220,8 +220,8 @@ def main() -> int:
     parser.add_argument("--content", required=True, help="Path to content.json")
     parser.add_argument(
         "--library",
-        default="consulting-serious",
-        help="Template library name under templates/ (default: consulting-serious)",
+        default="consulting-style-bold",
+        help="Template library name under templates/ (default: consulting-style-bold)",
     )
     parser.add_argument("--output", help="Output PDF path (omit for PPTX-only)")
     parser.add_argument(

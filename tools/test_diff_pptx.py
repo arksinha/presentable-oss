@@ -44,7 +44,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 WORKDIR = Path(tempfile.mkdtemp(prefix="diff_pptx_"))
-LIB = "consulting-serious"
+LIB = "consulting-style-bold"
 LIB_PATH = REPO_ROOT / "templates" / LIB
 SAMPLE_CONTENT = json.loads(
     (LIB_PATH / "samples" / "content.json").read_text(encoding="utf-8")
@@ -61,8 +61,9 @@ deck_path = WORKDIR / "deck.pptx"
 mb.build_master(LIB_PATH, master_path)
 for st in [
     "cover", "mandate-restatement", "workstream", "compare-2col",
-    "timeline", "cross-cutting-insight", "proof-grid", "stream-detail",
-    "section-break", "engagement-model", "phase-detail", "close",
+    "timeline", "cross-cutting-insight", "lead-with-aside", "proof-grid",
+    "stream-detail", "section-break", "engagement-model", "phase-detail",
+    "close",
 ]:
     spec_dict = inj._load_spec(LIB, st)
     inj.inject_layout(master_path, spec_dict, LIB)
@@ -77,17 +78,6 @@ checked_in = LIB_PATH / "samples" / "sample.pptx"
 diffs = diff_pptx_mod.diff_pptx(deck_path, checked_in)
 check("regenerated == checked-in sample.pptx",  diffs == [],
       detail=f"first 3: {diffs[:3]}")
-
-
-# =========================================================================
-# Cross-library diff produces non-empty output.
-# =========================================================================
-print("\nCross-library diffs are detected:")
-ws_sample = REPO_ROOT / "templates" / "consulting-style-bold" / "samples" / "sample.pptx"
-diffs = diff_pptx_mod.diff_pptx(deck_path, ws_sample)
-check("cross-library diff is non-empty",     len(diffs) > 0)
-check("cross-library diff mentions theme",
-      any("theme color" in d for d in diffs))
 
 
 # =========================================================================

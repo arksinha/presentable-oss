@@ -32,7 +32,7 @@ presentations/{slug}/artifacts/pptx-render-report.md      # PPTX-specific findin
 
 Each library's `manifest.tokens` declares color tokens, font tokens, and size tokens. Every literal in that library's `styles/components.css` must resolve to one of these tokens — enforced at extraction time. The same vocabulary is the contract between intent specs, the default master builder, and the BYO style mapper.
 
-Color tokens (consulting-serious): `ink, ink-muted, rule, bg, accent, warm, accent-tint, accent-dark`.
+Color tokens (consulting-style-bold): `ink, ink-muted, rule, rule-strong, bg, accent, warm, accent-tint, accent-dark`.
 Font tokens: `heading, body, metadata`.
 Size tokens: `h1, h2, h3, body, body-small, section-marker, section-label, label, metadata` (in points; `pt = px × 0.75`).
 
@@ -40,7 +40,7 @@ Size tokens: `h1, h2, h3, body, body-small, section-marker, section-label, label
 
 `manifest.theme_mapping` declares which manifest token fills each of the 12 OOXML theme slots:
 
-| Theme slot | Default rule (consulting-serious) |
+| Theme slot | Default rule (consulting-style-bold) |
 |---|---|
 | `bg1` | `from_token: bg` |
 | `tx1` | `from_token: ink` |
@@ -100,14 +100,14 @@ If a future engine fix moves OOXML's defaults closer to CSS (or a different bran
 (Populated as discovered during implementation. Each entry: which platform, what behavior, mitigation.)
 
 - **PowerPoint text-fit auto-shrink fires on `display`-tier headlines.** When populated headlines push past the placeholder rect (close, mandate, cross-cutting-insight in particular), python-pptx logs `WARN: text-fit likely shrunk on page X field fields.headline`. This is the renderer's auto-shrink working as designed (`<a:normAutofit/>` is on every text-frame placeholder per spec); the rendered slide is correct but the text shrinks 1–2 sizes from the spec's nominal pt. Mitigation: keep `display` and `h1`-tier headlines under their declared `char_limit` so the warning doesn't fire. The warning is informational, not an error — exit code stays 0.
-- **consulting-style-bold headlines are 30–42pt vs consulting-serious's 24pt.** Bigger declared sizes make the auto-shrink warning fire more often on long headlines, even when consulting-serious doesn't. Same mitigation — char_limit discipline.
+- **consulting-style-bold display headlines reach 42–54pt.** Large declared sizes make the auto-shrink warning fire on long headlines. Mitigation — char_limit discipline.
 
 ### Open follow-ups
 
 - **Phase 2 manual smoke (deferred).** `pptx_master_builder.py` ships verified end-to-end via the Python test harness (slide size, layout count, theme presence, embedded font parts, master placeholder count) on all three libraries. The full plan-prescribed smoke (open in PowerPoint and Google Slides; visually verify Theme Colors, Theme Fonts, slide size, and "New Slide" menu) requires a desktop environment and is queued as a manual sign-off step. Findings land here.
 - **Phase 4 manual smoke (deferred).** `pptx_injector.py` ships verified end-to-end via the Python test harness (post-inject layout count, friendly name, `pres:layout` annotation round-trip, placeholder count matching spec, rId stability across re-inject, `LayoutNameCollision` halt on un-annotated name reuse, CLI exit codes) against a real master built by `pptx_master_builder`. The full plan-prescribed smoke (open in PowerPoint, "New Slide → Cover" creates an editable slide; long headline triggers auto-shrink) is desktop-only. Same deferral pattern as Phase 2.
 - **Master placeholder geometry is hard-coded** in `pptx_master_builder._PLACEHOLDER_GEOM_PX` (px in 1920×1080 reference space), not yet driven from a manifest block. If a future library needs different footer/section-marker positions, extend `manifest.json` with a `pptx_master.placeholders` overrides map and resolve in `_install_master_placeholders`.
-- **Phase 6 cover end-to-end smoke (deferred desktop check).** `tools/smoke_pptx.sh consulting-serious cover` is automated via `pptx_master_builder → pptx_injector → pptx_populator` and verified via python-pptx (slide present on the Cover layout with `pres:layout` annotation; footer / page number / formatted date baked in). Opening the resulting `deck.pptx` in PowerPoint and Google Slides — confirming fonts embed, theme colors render correctly, and the cover headline placeholder is editable — is queued as a manual sign-off step. Same deferral pattern as Phase 2 / Phase 4.
+- **Phase 6 cover end-to-end smoke (deferred desktop check).** `tools/smoke_pptx.sh consulting-style-bold cover` is automated via `pptx_master_builder → pptx_injector → pptx_populator` and verified via python-pptx (slide present on the Cover layout with `pres:layout` annotation; footer / page number / formatted date baked in). Opening the resulting `deck.pptx` in PowerPoint and Google Slides — confirming fonts embed, theme colors render correctly, and the cover headline placeholder is editable — is queued as a manual sign-off step. Same deferral pattern as Phase 2 / Phase 4.
 
 ## OOXML spec citations
 

@@ -199,7 +199,7 @@ def _initial_generate(
     library_dir = TEMPLATES_ROOT / library_name
 
     # Copy templates + base.css + components.css + assets/
-    tc.copy_templates(library_name, src_library=spec.get("src_library", "consulting-serious"))
+    tc.copy_templates(library_name, src_library=spec.get("src_library", "consulting-style-bold"))
 
     # Logo integration: copy logo files into the new library's assets and
     # build a logo block. Inject into the spec so it lands in the manifest.

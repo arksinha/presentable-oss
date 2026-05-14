@@ -36,7 +36,7 @@ def assemble_content() -> None:
             "slug": m.group(3),
         })
     lib_match = re.search(r"^\s*-\s*Library:\s*(\S+)", outline, re.MULTILINE)
-    library = lib_match.group(1) if lib_match else "consulting-serious"
+    library = lib_match.group(1) if lib_match else "consulting-style-bold"
     content = {"library": library, "meta": meta, "pages": []}
     for entry in sorted(page_order, key=lambda x: x["page_number"]):
         pn, slug = entry["page_number"], entry["slug"]
@@ -58,7 +58,7 @@ def run_pre() -> dict:
     r = subprocess.run([
         "python3", ".claude/skills/pre_render_validator.py",
         "--content", str(CONTENT_JSON),
-        "--library", "consulting-serious",
+        "--library", "consulting-style-bold",
         "--out-json", str(ART / "pre-render-report.json"),
         "--out-md",  str(ART / "pre-render-report.md"),
     ], cwd=REPO, capture_output=True, text=True)
@@ -69,7 +69,7 @@ def run_post() -> dict:
     r = subprocess.run([
         "python3", ".claude/skills/post_render_validator.py",
         "--content", str(CONTENT_JSON),
-        "--library", "consulting-serious",
+        "--library", "consulting-style-bold",
         "--out-json", str(ART / "post-render-report.json"),
         "--out-md",  str(ART / "post-render-report.md"),
     ], cwd=REPO, capture_output=True, text=True)

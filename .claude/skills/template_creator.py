@@ -11,7 +11,7 @@ rasterized page images via Claude Code's Read tool — and handed in as
 a structured spec.
 
 Canonical methodology lives at specs/template-creator.md.
-Library file structure mirrors templates/consulting-serious/.
+Library file structure mirrors templates/consulting-style-bold/.
 Slide-type field contracts are cross-library invariants per
 specs/slide-templates.md.
 """
@@ -35,7 +35,7 @@ TEMPLATES_ROOT = REPO_ROOT / "templates"
 RENDER_SCRIPT = REPO_ROOT / "render.py"
 
 # The 13 slide types a v1 library must declare. Order is the order
-# templates appear in the consulting-serious sample deck.
+# templates appear in the consulting-style-bold sample deck.
 REQUIRED_SLIDE_TYPES = (
     "cover",
     "mandate-restatement",
@@ -211,12 +211,12 @@ def classify_logo(path: Path) -> dict:
 # Step 4 — Manifest and tokens.css generation
 # ---------------------------------------------------------------------------
 
-def _load_reference_manifest(src_library: str = "consulting-serious") -> dict:
+def _load_reference_manifest(src_library: str = "consulting-style-bold") -> dict:
     p = TEMPLATES_ROOT / src_library / "manifest.json"
     return json.loads(p.read_text())
 
 
-def generate_manifest(spec: dict, out_path: Path, src_library: str = "consulting-serious") -> None:
+def generate_manifest(spec: dict, out_path: Path, src_library: str = "consulting-style-bold") -> None:
     """Build manifest.json from a visual spec.
 
     The slide_types map (the field contracts) is copied verbatim from
@@ -266,7 +266,7 @@ def generate_manifest(spec: dict, out_path: Path, src_library: str = "consulting
 def generate_tokens_css(spec: dict, out_path: Path) -> None:
     """Render tokens.css from a visual spec.
 
-    Token names follow the pattern in templates/consulting-serious/styles/tokens.css.
+    Token names follow the pattern in templates/consulting-style-bold/styles/tokens.css.
     """
     palette = spec["palette"]
     typo = spec["typography"]
@@ -351,7 +351,7 @@ def generate_tokens_css(spec: dict, out_path: Path) -> None:
 
 def copy_templates(
     library_name: str,
-    src_library: str = "consulting-serious",
+    src_library: str = "consulting-style-bold",
     components_overrides: dict | None = None,
 ) -> None:
     """Copy templates and styles from src_library to library_name.
@@ -402,7 +402,7 @@ def copy_templates(
         components_dst.write_text(text)
 
 
-def copy_sample_content(library_name: str, src_library: str = "consulting-serious") -> None:
+def copy_sample_content(library_name: str, src_library: str = "consulting-style-bold") -> None:
     """Copy samples/content.json from src_library, swapping the library field."""
     src = TEMPLATES_ROOT / src_library / "samples" / "content.json"
     dst = TEMPLATES_ROOT / library_name / "samples" / "content.json"
@@ -923,7 +923,7 @@ def _cli() -> int:
     p_g = sub.add_parser("generate", help="Generate a library from a spec JSON file.")
     p_g.add_argument("--spec", required=True)
     p_g.add_argument("--library", required=True)
-    p_g.add_argument("--src-library", default="consulting-serious")
+    p_g.add_argument("--src-library", default="consulting-style-bold")
 
     p_s = sub.add_parser("render-sample", help="Render the sample PDF for a library.")
     p_s.add_argument("--library", required=True)

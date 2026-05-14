@@ -30,7 +30,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LIB_PATH = REPO_ROOT / "templates" / "consulting-serious"
+LIB_PATH = REPO_ROOT / "templates" / "consulting-style-bold"
 MANIFEST = json.load(open(LIB_PATH / "manifest.json"))
 
 
@@ -38,13 +38,14 @@ MANIFEST = json.load(open(LIB_PATH / "manifest.json"))
 # Task 4.1 — _load_spec + overrides merge
 # =========================================================================
 print("Task 4.1 — _load_spec:")
-spec = inj._load_spec("consulting-serious", "cover")
+spec = inj._load_spec("consulting-style-bold", "cover")
 check("returns dict",                  isinstance(spec, dict))
 check("has slide_type",                spec.get("slide_type") == "cover")
-check("has library",                   spec.get("library") == "consulting-serious")
+check("has library",                   spec.get("library") == "consulting-style-bold")
 check("has page_size_px",              spec.get("page_size_px") == {"w": 1920, "h": 1080})
 check("has shapes list",               isinstance(spec.get("shapes"), list))
-check("9 shapes (1 rect + 8 text)",    len(spec["shapes"]) == 9,
+check("11 shapes (page rect + logo image + title + subtitle + meta-rule + 3 meta-label/value pairs)",
+      len(spec["shapes"]) == 11,
       detail=f"got {len(spec['shapes'])}")
 
 # Overrides take precedence over the base. cover.overrides.json replaces
@@ -53,10 +54,11 @@ check("9 shapes (1 rect + 8 text)",    len(spec["shapes"]) == 9,
 # the override (which we can verify by checking that shape order/types
 # match what's in the overrides file).
 check("first shape rect (page bg)",    spec["shapes"][0]["kind"] == "rect")
-check("second shape text-frame",       spec["shapes"][1]["kind"] == "text-frame")
-check("title size_pt 54",              spec["shapes"][1]["text"]["size_pt"] == 54.0)
-check("subtitle size_pt 18",           spec["shapes"][2]["text"]["size_pt"] == 18.0)
-check("meta value size_pt 12.75",      spec["shapes"][4]["text"]["size_pt"] == 12.75)
+check("second shape image (logo)",     spec["shapes"][1]["kind"] == "image")
+check("third shape text-frame (title)", spec["shapes"][2]["kind"] == "text-frame")
+check("title size_pt 54",              spec["shapes"][2]["text"]["size_pt"] == 54.0)
+check("subtitle size_pt 18",           spec["shapes"][3]["text"]["size_pt"] == 18.0)
+check("meta value size_pt 12.75",      spec["shapes"][6]["text"]["size_pt"] == 12.75)
 
 
 # Synthetic deep-merge test: arrays replace, dicts merge.
@@ -69,7 +71,7 @@ check("untouched key preserved",  merged["a"] == 1)
 
 # Missing spec -> FileNotFoundError
 try:
-    inj._load_spec("consulting-serious", "does-not-exist")
+    inj._load_spec("consulting-style-bold", "does-not-exist")
     check("missing spec raises", False)
 except FileNotFoundError:
     check("missing spec raises", True)
@@ -87,7 +89,7 @@ check("color ink -> scheme tx1",       resolver.color("ink") == ("scheme", "tx1"
 check("color accent -> scheme accent1", resolver.color("accent") == ("scheme", "accent1"))
 # 'ink-muted' -> tx2
 check("color ink-muted -> tx2",        resolver.color("ink-muted") == ("scheme", "tx2"))
-# 'warm' -> accent3 (per consulting-serious manifest)
+# 'warm' -> accent3 (per consulting-style-bold manifest)
 check("color warm -> accent3",         resolver.color("warm") == ("scheme", "accent3"))
 # 'bg' -> bg1
 check("color bg -> bg1",               resolver.color("bg") == ("scheme", "bg1"))
@@ -154,8 +156,8 @@ check("text-frame x EMU = 762000",     'x="762000"' in xml)
 check("text-frame size scaled (650)",  'sz="650"' in xml)
 # metadata font -> +mn-lt
 check("metadata -> +mn-lt",            '+mn-lt' in xml)
-# ink-muted -> tx2 schemeClr
-check("ink-muted -> tx2 schemeClr",    'val="tx2"' in xml)
+# warm -> accent3 schemeClr (style-bold cover labels use the warm/olive accent)
+check("warm -> accent3 schemeClr",     'val="accent3"' in xml)
 # Literal text shows up because is_placeholder is False. cover-meta-label
 # applies transform=uppercase, so the rendered text is the uppercase form.
 check("literal text rendered",         "PREPARED FOR" in xml)
@@ -227,13 +229,14 @@ check("weight 700 -> bold",       ' b="1"' in xml_bold)
 # =========================================================================
 print("\nTask 4.4 — _emit_rect_xml / _emit_line_xml:")
 
-# Page rect from real spec
+# Page rect from real spec. The style-bold cover is dark-navy filled, so
+# the page rect uses fill_token=accent which resolves to accent1.
 page_rect = spec["shapes"][0]
 rect_xml = inj._emit_rect_xml(page_rect, resolver, id_alloc=id_alloc)
 check("rect returns <p:sp>",            "<p:sp" in rect_xml)
 check("rect has prstGeom rect",         'prst="rect"' in rect_xml)
-# bg -> bg1
-check("rect bg fill -> bg1",            'val="bg1"' in rect_xml)
+# accent -> accent1
+check("rect accent fill -> accent1",    'val="accent1"' in rect_xml)
 # 1920px -> 1920*6350 = 12192000 EMU
 check("rect cx EMU = 12192000",         'cx="12192000"' in rect_xml)
 check("rect h cy EMU = 6858000",        'cy="6858000"' in rect_xml)
@@ -313,7 +316,7 @@ check("object-list name = tiles",         'name="tiles"' in ol_xml)
 # Task 4.7 — _build_layout_xml
 # =========================================================================
 print("\nTask 4.7 — _build_layout_xml:")
-layout_xml = inj._build_layout_xml(spec, "consulting-serious", resolver)
+layout_xml = inj._build_layout_xml(spec, "consulting-style-bold", resolver)
 
 # Top-level checks
 check("XML declaration",         layout_xml.startswith('<?xml '))
@@ -333,17 +336,17 @@ check("grpSpPr present",         '<p:grpSpPr>' in layout_xml)
 # Annotation inside cSld extLst
 check("pres:layout annotation",  '<pres:layout' in layout_xml)
 check("annotation slide_type",   'slide_type="cover"' in layout_xml)
-check("annotation lib",          'lib="consulting-serious"' in layout_xml)
+check("annotation lib",          'lib="consulting-style-bold"' in layout_xml)
 check("annotation in cSld",      "</p:spTree><p:extLst>" in layout_xml)
 
 # clrMapOvr
 check("clrMapOvr masterClrMapping", "<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>" in layout_xml)
 
-# Shape count: 9 shapes from cover spec, all emitted
+# Shape count: 11 shapes from cover spec, all emitted
 # Count <p:sp opening tags (excluding nvSpPr/spPr substring overlaps)
 import re
 sp_open_count = len(re.findall(r"<p:sp[ >]", layout_xml))
-check("9 shapes in spTree",      sp_open_count == 9, detail=f"got {sp_open_count}")
+check("11 shapes in spTree",     sp_open_count == 11, detail=f"got {sp_open_count}")
 
 # Layout parses as well-formed XML
 from lxml import etree as _et
@@ -360,11 +363,11 @@ check("annotation slide_type=cover",      ann["slide_type"] == "cover")
 
 # Test friendly name fallback for known slide_types
 xml_workstream = inj._build_layout_xml(
-    {"slide_type": "workstream", "shapes": []}, "consulting-serious", resolver
+    {"slide_type": "workstream", "shapes": []}, "consulting-style-bold", resolver
 )
 check("workstream -> Workstream",         '<p:cSld name="Workstream">' in xml_workstream)
 xml_compare = inj._build_layout_xml(
-    {"slide_type": "compare-2col", "shapes": []}, "consulting-serious", resolver
+    {"slide_type": "compare-2col", "shapes": []}, "consulting-style-bold", resolver
 )
 check("compare-2col -> Compare 2-Col",    '<p:cSld name="Compare 2-Col">' in xml_compare)
 
@@ -381,7 +384,7 @@ with tempfile.TemporaryDirectory() as td:
     master_path = Path(td) / "master.pptx"
     mb.build_master(LIB_PATH, master_path)
     # Master starts with 1 layout (Blank). Inject cover -> 2 layouts.
-    inj.inject_layout(master_path, spec, "consulting-serious")
+    inj.inject_layout(master_path, spec, "consulting-style-bold")
 
     prs = _P(str(master_path))
     layouts = prs.slide_masters[0].slide_layouts
@@ -397,7 +400,7 @@ with tempfile.TemporaryDirectory() as td:
     ann = inj.ox.parse_layout_annotation(cover_layout.element)
     check("Cover has annotation",        ann is not None)
     check("annotation slide_type=cover", ann["slide_type"] == "cover" if ann else False)
-    check("annotation lib correct",      ann["lib"] == "consulting-serious" if ann else False)
+    check("annotation lib correct",      ann["lib"] == "consulting-style-bold" if ann else False)
 
     # Cover has placeholders matching the cover spec. Phase 4 had no
     # is_placeholder=True shapes; Phase 7a's cover.overrides.json fix
@@ -409,13 +412,15 @@ with tempfile.TemporaryDirectory() as td:
     cSld = cover_layout.element.find(f"{{{NS_P}}}cSld")
     spTree = cSld.find(f"{{{NS_P}}}spTree")
     sps = spTree.findall(f"{{{NS_P}}}sp")
-    check(">=9 shapes in cover layout",   len(sps) >= 9, detail=f"got {len(sps)}")
+    check(">=11 shapes in cover layout",  len(sps) >= 11, detail=f"got {len(sps)}")
     placeholders = [
         sp for sp in sps
         if sp.find(f"{{{NS_P}}}nvSpPr/{{{NS_P}}}nvPr/{{{NS_P}}}ph") is not None
     ]
-    check("2 placeholders (cover-title + cover-subtitle, post-Phase-7a)",
-          len(placeholders) == 2, detail=f"got {len(placeholders)}")
+    # style-bold cover marks 3 layout-level placeholders: cover-title,
+    # cover-subtitle, and page-logo (a pic placeholder).
+    check("3 placeholders (cover-title + cover-subtitle + page-logo)",
+          len(placeholders) == 3, detail=f"got {len(placeholders)}")
 
     # sldLayoutIdLst now has 2 entries
     sld_layout_id_lst = prs.slide_masters[0].element.find(f"{{{NS_P}}}sldLayoutIdLst")
@@ -440,7 +445,7 @@ print("\nTask 4.9 — idempotency:")
 with tempfile.TemporaryDirectory() as td:
     master_path = Path(td) / "master.pptx"
     mb.build_master(LIB_PATH, master_path)
-    inj.inject_layout(master_path, spec, "consulting-serious")
+    inj.inject_layout(master_path, spec, "consulting-style-bold")
 
     prs1 = _P(str(master_path))
     layouts_1 = list(prs1.slide_masters[0].slide_layouts)
@@ -455,7 +460,7 @@ with tempfile.TemporaryDirectory() as td:
           detail=f"got {n_layouts_1}")
 
     # Re-inject the same spec - layout count must remain 2.
-    inj.inject_layout(master_path, spec, "consulting-serious")
+    inj.inject_layout(master_path, spec, "consulting-style-bold")
     prs2 = _P(str(master_path))
     layouts_2 = list(prs2.slide_masters[0].slide_layouts)
     n_layouts_2 = len(layouts_2)
@@ -505,7 +510,7 @@ with tempfile.TemporaryDirectory() as td:
     raised = False
     err_msg = ""
     try:
-        inj.inject_layout(master_path, spec, "consulting-serious")
+        inj.inject_layout(master_path, spec, "consulting-style-bold")
     except inj.LayoutNameCollision as e:
         raised = True
         err_msg = str(e)
@@ -520,7 +525,7 @@ print("\nTask 4.11 — CLI:")
 import subprocess
 
 # _list_specs_for_library returns just slide_type names (no .overrides files)
-specs = inj._list_specs_for_library("consulting-serious")
+specs = inj._list_specs_for_library("consulting-style-bold")
 check("specs list nonempty",     len(specs) >= 1, detail=f"got {specs}")
 check("specs contains cover",    "cover" in specs)
 check("specs excludes overrides",
@@ -535,7 +540,7 @@ with tempfile.TemporaryDirectory() as td:
     res = subprocess.run(
         ["python3", INJECTOR_CLI,
          "--master", str(master_path),
-         "--library", "consulting-serious",
+         "--library", "consulting-style-bold",
          "--slide-type", "cover"],
         capture_output=True, text=True,
     )
@@ -551,7 +556,7 @@ with tempfile.TemporaryDirectory() as td:
     res2 = subprocess.run(
         ["python3", INJECTOR_CLI,
          "--master", str(master_all),
-         "--library", "consulting-serious",
+         "--library", "consulting-style-bold",
          "--all"],
         capture_output=True, text=True,
     )
@@ -562,7 +567,7 @@ with tempfile.TemporaryDirectory() as td:
     res3 = subprocess.run(
         ["python3", INJECTOR_CLI,
          "--master", "/tmp/does_not_exist_zzz.pptx",
-         "--library", "consulting-serious",
+         "--library", "consulting-style-bold",
          "--slide-type", "cover"],
         capture_output=True, text=True,
     )
@@ -578,7 +583,7 @@ print("\nPhase 4 sign-off:")
 with tempfile.TemporaryDirectory() as td:
     master_path = Path(td) / "master.pptx"
     mb.build_master(LIB_PATH, master_path)
-    inj.inject_layout(master_path, spec, "consulting-serious")
+    inj.inject_layout(master_path, spec, "consulting-style-bold")
 
     p1 = _P(str(master_path))
     layouts1 = list(p1.slide_masters[0].slide_layouts)
@@ -591,8 +596,8 @@ with tempfile.TemporaryDirectory() as td:
         check("phase 4 sign-off: pres:layout annotation present",  ann1 is not None)
         check("phase 4 sign-off: annotation slide_type=cover",
               ann1.get("slide_type") == "cover" if ann1 else False)
-        # Count placeholders matching is_placeholder=True shapes (cover spec
-        # has none today, so 0 expected).
+        # Count <p:ph> elements; both is_placeholder=True text-frames and
+        # image-kind shapes (which always emit a pic placeholder) contribute.
         ph_count = sum(
             1 for sp in cover1.element.findall(
                 f"{{{inj.ox.NS_P}}}cSld/{{{inj.ox.NS_P}}}spTree/{{{inj.ox.NS_P}}}sp"
@@ -601,13 +606,16 @@ with tempfile.TemporaryDirectory() as td:
                 f"{{{inj.ox.NS_P}}}nvSpPr/{{{inj.ox.NS_P}}}nvPr/{{{inj.ox.NS_P}}}ph"
             ) is not None
         )
-        spec_ph_count = sum(1 for s in spec["shapes"] if s.get("is_placeholder"))
+        spec_ph_count = sum(
+            1 for s in spec["shapes"]
+            if s.get("is_placeholder") or s.get("kind") == "image"
+        )
         check("phase 4 sign-off: placeholder count matches spec",
               ph_count == spec_ph_count,
               detail=f"layout has {ph_count}, spec marks {spec_ph_count}")
 
     # Idempotent re-inject -> still 2 layouts.
-    inj.inject_layout(master_path, spec, "consulting-serious")
+    inj.inject_layout(master_path, spec, "consulting-style-bold")
     p2 = _P(str(master_path))
     check("phase 4 sign-off: idempotent re-inject (still 2 layouts)",
           len(p2.slide_masters[0].slide_layouts) == 2)
@@ -669,22 +677,22 @@ with tempfile.TemporaryDirectory() as td:
     master_path = Path(td) / "master.pptx"
     mb.build_master(LIB_PATH, master_path)
     # Build a BYO resolver that remaps `ink` to a literal hex.
+    # Map a token the cover spec actually uses (warm — on the meta labels).
     custom_mapping = [
-        {"token": "ink", "kind": "color", "best_match": "#DEADBE"},
+        {"token": "warm", "kind": "color", "best_match": "#DEADBE"},
     ]
     custom_resolver = inj._resolve_token_byo_mode(MANIFEST, custom_mapping)
 
     # inject_layout still backwards-compatible (no resolver= -> default)
-    inj.inject_layout(master_path, spec, "consulting-serious")
+    inj.inject_layout(master_path, spec, "consulting-style-bold")
     prs_default = _P(str(master_path))
     layouts_default = prs_default.slide_masters[0].slide_layouts
     check("inject_layout no-resolver still works",
           len(layouts_default) == 2)
 
     # Re-inject with custom resolver -> XML now contains the literal hex
-    # instead of a scheme reference for ink-coloured runs. The cover spec
-    # uses ink for several text runs, so the literal should appear.
-    inj.inject_layout(master_path, spec, "consulting-serious",
+    # instead of a scheme reference for warm-coloured runs.
+    inj.inject_layout(master_path, spec, "consulting-style-bold",
                       resolver=custom_resolver)
     prs_byo = _P(str(master_path))
     layouts_byo = prs_byo.slide_masters[0].slide_layouts
@@ -696,7 +704,7 @@ with tempfile.TemporaryDirectory() as td:
           b"DEADBE" in cover_blob.upper())
 
     # Re-inject with default resolver -> literal hex gone, scheme refs back.
-    inj.inject_layout(master_path, spec, "consulting-serious")
+    inj.inject_layout(master_path, spec, "consulting-style-bold")
     prs_back = _P(str(master_path))
     cover_back = next(
         l for l in prs_back.slide_masters[0].slide_layouts if l.name == "Cover"

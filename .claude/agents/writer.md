@@ -204,7 +204,7 @@ For each page, you:
    how the renderer pairs them.
 
 Slide types with `requires_evidence: true` in the manifest **must**
-have a non-empty evidence array. In `consulting-serious`, this
+have a non-empty evidence array. In `consulting-style-bold`, this
 applies to: `workstream`, `stream-detail`. (Re-check the manifest
 when invoked — the list can grow.)
 

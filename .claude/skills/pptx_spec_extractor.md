@@ -184,12 +184,12 @@ so spec authors can audit drift.
 
 ```
 python3 .claude/skills/pptx_spec_extractor.py \
-    --library consulting-serious \
+    --library consulting-style-bold \
     --slide-type cover \
-    --out templates/consulting-serious/pptx-specs/cover.json
+    --out templates/consulting-style-bold/pptx-specs/cover.json
 
 python3 .claude/skills/pptx_spec_extractor.py \
-    --library consulting-serious --all
+    --library consulting-style-bold --all
 ```
 
 `--all` iterates every slide type declared in the library's manifest

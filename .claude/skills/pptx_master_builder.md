@@ -36,7 +36,7 @@ A standalone `.pptx` containing:
 
 ```bash
 python3 .claude/skills/pptx_master_builder.py \
-    --library consulting-serious \
+    --library consulting-style-bold \
     --out presentations/{slug}/artifacts/master-default.pptx
 ```
 
@@ -91,17 +91,16 @@ All four use the body font (`+mn-lt`) and the `tx2` scheme color (which our them
 
 The test harness covers:
 
-- `build_theme_xml` against the real `consulting-serious` manifest (theme name, 12 slots, accent1 hex, font scheme typefaces).
+- `build_theme_xml` against the real `consulting-style-bold` manifest (theme name, 12 slots, accent1 hex, font scheme typefaces).
 - `_load_library_fonts` returns the expected dict shape and a non-empty inventory.
 - `build_master` writes a file that python-pptx can re-open with the right slide size, embedded font parts, exactly one Blank layout, and four named master placeholders.
 
-The cross-library smoke (consulting-serious, consulting-style-bold, consulting-style-bold) is currently a manual CLI invocation — see the bottom of this doc.
+The single-library smoke (consulting-style-bold) is currently a manual CLI invocation — see the bottom of this doc.
 
 ## Manual smoke (Phase 2 sign-off)
 
 ```bash
-python3 .claude/skills/pptx_master_builder.py --library consulting-serious --out /tmp/cs-master.pptx
-python3 .claude/skills/pptx_master_builder.py --library consulting-style-bold       --out /tmp/wissen-master.pptx
+python3 .claude/skills/pptx_master_builder.py --library consulting-style-bold --out /tmp/csb-master.pptx
 python3 .claude/skills/pptx_master_builder.py --library consulting-style-bold  --out /tmp/wissen-bold-master.pptx
 ```
 

@@ -60,7 +60,7 @@ the C5/C7/C9 overlays).
 ```jsonc
 // content.json shape with archetype field:
 {
-  "library":   "consulting-serious",
+  "library":   "consulting-style-bold",
   "archetype": "client-proposal",      // copy from presentations/{slug}/artifacts/.state.json
   "meta":      { ... },
   "pages":     [ ... ]
@@ -146,7 +146,7 @@ Rules:
   (look for a `library:` key near the top). If yes, use that. If not,
   halt and surface the choice to the user — do not pick silently.
 
-Default name for v1: `consulting-serious`.
+Default name for v1: `consulting-style-bold`.
 
 ### 2. Gather meta
 

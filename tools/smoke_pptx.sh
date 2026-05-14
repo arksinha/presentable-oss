@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-LIB="${1:?library required (e.g. consulting-serious)}"
+LIB="${1:?library required (e.g. consulting-style-bold)}"
 STYPE="${2:?slide_type required (e.g. cover)}"
 OUT="${3:-/tmp/smoke-${LIB}-${STYPE}}"
 

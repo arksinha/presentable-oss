@@ -144,7 +144,7 @@ Keys you do not recognize must be flagged to the user.
   present, additional evidence source.
 - **`templates/{active}/manifest.json`** — for verifying field-
   contract compliance (slide types declared, field limits, evidence
-  flags). Default library `consulting-serious`.
+  flags). Default library `consulting-style-bold`.
 
 ---
 

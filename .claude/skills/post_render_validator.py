@@ -10,7 +10,7 @@ Per spec at specs/post-render-validator.md.
 Usage:
     python3 .claude/skills/post_render_validator.py \
         --content artifacts/content.json \
-        --library consulting-serious \
+        --library consulting-style-bold \
         --out-json artifacts/post-render-report.json \
         --out-md  artifacts/post-render-report.md
 
@@ -466,7 +466,7 @@ def render_markdown_report(findings: list[dict], n_pages: int, library: str, ver
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--content", required=True)
-    ap.add_argument("--library", default="consulting-serious")
+    ap.add_argument("--library", default="consulting-style-bold")
     ap.add_argument("--out-json", required=True)
     ap.add_argument("--out-md", required=True)
     args = ap.parse_args()

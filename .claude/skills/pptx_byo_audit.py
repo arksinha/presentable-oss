@@ -3,7 +3,7 @@
 Usage (CLI):
     python3 .claude/skills/pptx_byo_audit.py \\
         --master presentations/{slug}/source/master.pptx \\
-        --library consulting-serious \\
+        --library consulting-style-bold \\
         [--out artifacts/byo-audit-report.md]
 
 Public API:

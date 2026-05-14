@@ -8,13 +8,13 @@ suitable for both default-mode and BYO-mode PPTX injection.
 
 Usage:
     python3 .claude/skills/pptx_spec_extractor.py \\
-        --library consulting-serious \\
+        --library consulting-style-bold \\
         --slide-type cover \\
-        --out templates/consulting-serious/pptx-specs/cover.json
+        --out templates/consulting-style-bold/pptx-specs/cover.json
 
 For all slide types in a library:
     python3 .claude/skills/pptx_spec_extractor.py \\
-        --library consulting-serious --all
+        --library consulting-style-bold --all
 
 Design rationale: docs/superpowers/specs/2026-05-03-pptx-output-design.md §4.
 """
@@ -332,7 +332,7 @@ def _resolve_font_to_token(
 
     Match is on the **first** family in the stack (the actually-resolved
     web font), case-insensitively. When multiple tokens share the same
-    family (e.g. consulting-serious has both `body` and `metadata`
+    family (e.g. consulting-style-bold has both `body` and `metadata`
     pointing at "Inter"), `class_hints` disambiguates: if any hint
     fragment in `_METADATA_CLASS_HINTS` matches one of the element's
     class names, we return `metadata`; otherwise `body`.

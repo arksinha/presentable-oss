@@ -46,7 +46,7 @@ Drop your input files in `presentations/acme-logistics/source/`. Shared material
 
 ### (Optional) Generate a template library first
 
-Two template libraries ship in the repo: `consulting-serious` and `consulting-style-bold`. If neither matches the visual identity you want, ask the Coordinator to make a new one **before** starting the pitch:
+One template library ships in the repo: `consulting-style-bold`. If it doesn't match the visual identity you want, ask the Coordinator to make a new one **before** starting the pitch:
 
 > "Before we start the pitch, can you generate a new template library? I have a reference deck I'd like to match."
 
@@ -119,8 +119,7 @@ A template library defines what a finished deck looks like — page size, palett
 
 | Library | When to use |
 |---|---|
-| `consulting-serious` | Default. Conservative consulting voice + restrained typography. |
-| `consulting-style-bold` | Heavier headlines, bordered card tiles, dark-navy POV callout, italic footer tagline. |
+| `consulting-style-bold` | Default. Heavier Inter headlines, bordered card tiles, dark-navy POV callout, italic footer tagline. |
 
 Custom libraries are generated on demand — ask the Coordinator (see Quick Start above) or invoke `.claude/skills/library_generator.py` directly with a reference PDF + spec.
 

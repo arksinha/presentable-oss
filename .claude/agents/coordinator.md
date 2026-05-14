@@ -628,7 +628,7 @@ next — want me to invoke the Architect?"
 ## Generating a new template library (on user request)
 
 Most pitches use one of the libraries already in `templates/` (e.g.,
-`consulting-serious`, `consulting-style-bold`). When the user explicitly asks
+`consulting-style-bold`, `consulting-style-bold`). When the user explicitly asks
 for a new one — to match a client's visual identity, their firm's
 brand, or because the existing libraries aren't a fit — **you drive
 the generation directly**. This is the one workspace-setup task that
@@ -668,7 +668,7 @@ report it. You only generate a library when the user explicitly asks.
      element (cover-title, section, body, footer).
    - `layout_patterns`: how cover / section-break / content pages are
      organized (title placement, grid, footer composition).
-   See `templates/consulting-serious/manifest.json` for a worked
+   See `templates/consulting-style-bold/manifest.json` for a worked
    example of the resulting library shape — the spec drives toward
    that target.
 3. **Invoke the generator.**

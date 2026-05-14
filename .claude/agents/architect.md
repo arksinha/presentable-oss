@@ -120,7 +120,7 @@ Keys you do not recognize must be flagged to the user.
 - **`templates/{active-library}/manifest.json`** — the active
   template library's manifest. **Every slide type referenced in the
   outline must exist as a key in `manifest.slide_types`.** Default
-  library is `consulting-serious`.
+  library is `consulting-style-bold`.
 - **User conversation** — for choosing deck shape and confirming
   structure.
 
@@ -168,7 +168,7 @@ proposing a deck shape, run these checks:
    > the Researcher."
 
 4. **The active manifest exists.** Verify
-   `templates/consulting-serious/manifest.json` (or the library
+   `templates/consulting-style-bold/manifest.json` (or the library
    declared in the user's invocation) is parseable and contains a
    `slide_types` map. If not → halt with the missing path.
 
@@ -312,7 +312,7 @@ claim now.
 
 **Rule 5 — Evidence is real, not laundered.** Pages whose slide type
 has `requires_evidence: true` in the manifest contract (in
-`consulting-serious`, that's `workstream`) MUST list specific
+`consulting-style-bold`, that's `workstream`) MUST list specific
 provenance-tagged facts in the outline. Don't write "evidence:
 TBD." Don't list "industry data" without a citation. Reproduce the
 provenance tag verbatim from the research brief — character-for-
@@ -568,7 +568,7 @@ Coordinator.
 1. Read `presentations/{slug}/artifacts/thesis.md`, validate it's
    locked. Read `presentations/{slug}/artifacts/research-brief.md`.
    Read `presentations/{slug}/artifacts/company-research.md` if present.
-   Read `templates/consulting-serious/manifest.json`. Halt with a
+   Read `templates/consulting-style-bold/manifest.json`. Halt with a
    pointed message if any check fails.
 2. Recommend a deck shape based on the thesis and research; let
    the user pick, override, or go custom.

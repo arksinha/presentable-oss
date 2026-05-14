@@ -2,7 +2,7 @@
 
 Usage (CLI):
     python3 .claude/skills/pptx_master_builder.py \
-        --library consulting-serious \
+        --library consulting-style-bold \
         --out artifacts/master-default.pptx
 
 Public API:

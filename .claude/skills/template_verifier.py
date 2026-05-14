@@ -309,7 +309,7 @@ def check_C3_footer_consistency(library_dir: Path) -> list[Finding]:
         if re.search(r"\{%\s*block\s+footer\s*%\}", text):
             overrides.append(f.name)
 
-    # In consulting-serious, cover.html and section-break.html legitimately
+    # In consulting-style-bold, cover.html and section-break.html legitimately
     # override the footer (no footer on those slides). So overrides are only
     # a problem if MANY templates override — that suggests inconsistency.
     if len(overrides) > 4:

@@ -297,8 +297,8 @@ The archetype layer is implemented end-to-end on branch `feat/archetypes`. What'
 | Agents | `.claude/agents/{researcher,strategist,architect,writer,critic,producer}.md` | Each reads the active archetype, halts if not in `pipeline.agents`, applies per-agent override keys. |
 | Validators | `.claude/skills/pre_render_validator.py` | C10 required-sequence check; C5/C7/caveat-density overlay (`off`/`relaxed`/`default`/`strict`); T1–T3 (table) and I1–I3 (image) typed-field checks. |
 | Validators | `.claude/skills/post_render_validator.py` | L1 extended to `.table-figure`/`.image-figure`; new L8 image-fit check. |
-| Render | `render.py` + `templates/consulting-serious/templates/_table.html` + `_image.html` | `render_field` Jinja filter dispatches typed dicts to partials; strings pass through. |
-| Sample | `templates/consulting-serious/samples/company-intro/` | End-to-end proof: 6-page deck, 0 pre-render issues, 0 post-render errors. |
+| Render | `render.py` + `templates/consulting-style-bold/templates/_table.html` + `_image.html` | `render_field` Jinja filter dispatches typed dicts to partials; strings pass through. |
+| Sample | `templates/consulting-style-bold/samples/company-intro/` | End-to-end proof: 6-page deck, 0 pre-render issues, 0 post-render errors. |
 
 The 15 archetypes:
 

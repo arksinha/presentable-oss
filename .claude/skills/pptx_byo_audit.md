@@ -106,7 +106,7 @@ Colors:
 - ...
 
 Fonts:
-- major (`+mj-lt`) → `Source Serif 4`
+- major (`+mj-lt`) → `Inter`
 - minor (`+mn-lt`) → `Inter`
 ```
 
@@ -117,7 +117,7 @@ The format mirrors `pre-render-report.md` and `post-render-report.md` so produce
 ```bash
 python3 .claude/skills/pptx_byo_audit.py \
     --master presentations/{slug}/source/master.pptx \
-    --library consulting-serious \
+    --library consulting-style-bold \
     [--out presentations/{slug}/artifacts/byo-audit-report.md]
 ```
 

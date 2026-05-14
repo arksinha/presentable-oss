@@ -34,7 +34,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LIB_PATH = REPO_ROOT / "templates" / "consulting-serious"
+LIB_PATH = REPO_ROOT / "templates" / "consulting-style-bold"
 
 
 # A synthetic intent spec with placeholder text-frames + an object-list +
@@ -44,7 +44,7 @@ LIB_PATH = REPO_ROOT / "templates" / "consulting-serious"
 def _synthetic_spec() -> dict:
     return {
         "page_size_px": {"w": 1920, "h": 1080},
-        "library":      "consulting-serious",
+        "library":      "consulting-style-bold",
         "slide_type":   "synthetic-multi",
         "shapes": [
             {
@@ -114,7 +114,7 @@ def _synthetic_spec() -> dict:
 # slide_type "cover" — since the cover spec has no placeholders, we
 # write the synthetic spec into a temp library, but reuse consulting-
 # serious's manifest for the resolver. Simpler: monkey-patch _load_spec.
-def _inject_synthetic(master_path: Path, library: str = "consulting-serious") -> dict:
+def _inject_synthetic(master_path: Path, library: str = "consulting-style-bold") -> dict:
     """Inject the synthetic spec into the master under slide_type 'cover'
     so it has a friendly-name registered. Returns the spec used."""
     spec = _synthetic_spec()
@@ -147,8 +147,8 @@ with tempfile.TemporaryDirectory() as td:
     layout0 = pop._find_layout_by_slide_type(prs0, "cover")
     check("returns None when slide_type not injected", layout0 is None)
 
-    cover_spec = inj._load_spec("consulting-serious", "cover")
-    inj.inject_layout(master_path, cover_spec, "consulting-serious")
+    cover_spec = inj._load_spec("consulting-style-bold", "cover")
+    inj.inject_layout(master_path, cover_spec, "consulting-style-bold")
 
     prs1 = _P(str(master_path))
     layout1 = pop._find_layout_by_slide_type(prs1, "cover")
@@ -351,7 +351,7 @@ def _synthetic_per_child_spec() -> dict:
     sub-shapes, each with a relative `binding` (label / heading / body)."""
     return {
         "page_size_px": {"w": 1920, "h": 1080},
-        "library":      "consulting-serious",
+        "library":      "consulting-style-bold",
         "slide_type":   "cover",  # piggyback the friendly name
         "shapes": [
             {
@@ -431,7 +431,7 @@ with tempfile.TemporaryDirectory() as td:
         return orig_load(_lib, _st)
     inj._load_spec = _fake_load  # type: ignore[assignment]
     try:
-        inj.inject_layout(master_path, spec, "consulting-serious")
+        inj.inject_layout(master_path, spec, "consulting-style-bold")
     finally:
         inj._load_spec = orig_load  # type: ignore[assignment]
 
@@ -565,11 +565,11 @@ with tempfile.TemporaryDirectory() as td:
 
     if image_ph is not None:
         cache: dict = {}
-        # Use absolute path (not under consulting-serious/assets).
+        # Use absolute path (not under consulting-style-bold/assets).
         idx = pop._placeholder_idx(image_ph)
         layout_rect = bindings[idx].get("rect_emu") if idx is not None else None
         pop.populate_image(slide, image_ph, str(WISSEN_LOGO),
-                           library="consulting-serious", image_cache=cache,
+                           library="consulting-style-bold", image_cache=cache,
                            fallback_rect_emu=layout_rect)
 
         # Verify a <p:pic> was inserted, the placeholder removed.
@@ -596,7 +596,7 @@ with tempfile.TemporaryDirectory() as td:
     # Missing asset path -> MissingAssetError.
     raised = False
     try:
-        pop._resolve_image_path("/no/such/file.png", "consulting-serious")
+        pop._resolve_image_path("/no/such/file.png", "consulting-style-bold")
     except pop.MissingAssetError:
         raised = True
     check("MissingAssetError on missing path", raised)
@@ -604,7 +604,7 @@ with tempfile.TemporaryDirectory() as td:
     # Typed-field dict form supported.
     typed_path = pop._resolve_image_path(
         {"type": "image", "path": str(WISSEN_LOGO)},
-        "consulting-serious",
+        "consulting-style-bold",
     )
     check("typed dict resolves",        typed_path == WISSEN_LOGO)
 
@@ -727,9 +727,12 @@ with tempfile.TemporaryDirectory() as td:
             "client_name": "Halcyon"}
     page = {"page_number": 5}
 
-    pop.populate_footer(slide, meta, page)
+    pop.populate_footer(slide, meta, page, library="consulting-style-bold",
+                        page_total=14)
 
-    # Inspect placeholders by idx. ftr=15, sldNum=16, dt=17.
+    # Inspect placeholders by idx. ftr=15 (firm tagline), sldNum=16
+    # ("NN / NN"), dt=17 (confidentiality). The library's manifest.footer.left
+    # is "Decks built for decisions".
     plc = slide.placeholders
     ftr_text = sld_num_text = dt_text = None
     try: ftr_text = plc[15].text_frame.text
@@ -739,14 +742,14 @@ with tempfile.TemporaryDirectory() as td:
     try: dt_text = plc[17].text_frame.text
     except KeyError: pass
 
-    check("footer placeholder filled",
-          ftr_text and "Strictly" in ftr_text,
+    check("footer placeholder = tagline",
+          ftr_text and "Decks built" in ftr_text,
           detail=f"got {ftr_text!r}")
-    check("page-number placeholder filled",
-          sld_num_text == "5",
+    check("page-number placeholder formatted NN / NN",
+          sld_num_text == "05 / 14",
           detail=f"got {sld_num_text!r}")
-    check("date placeholder formatted",
-          dt_text and "April" in dt_text and "2026" in dt_text,
+    check("dt placeholder = confidentiality",
+          dt_text and "Strictly" in dt_text,
           detail=f"got {dt_text!r}")
 
 
@@ -763,7 +766,7 @@ with tempfile.TemporaryDirectory() as td:
     _inject_synthetic(master_path)
 
     content = {
-        "library":  "consulting-serious",
+        "library":  "consulting-style-bold",
         "meta": {
             "client_name":     "Halcyon",
             "deck_date":       "2026-04-30",
@@ -790,7 +793,7 @@ with tempfile.TemporaryDirectory() as td:
             }
         ],
     }
-    result = pop.populate_deck(master_path, content, "consulting-serious", out_path)
+    result = pop.populate_deck(master_path, content, "consulting-style-bold", out_path)
     check("populate_deck succeeded",       isinstance(result, dict))
     check("pages_populated == 1",          result["pages_populated"] == 1)
     check("output file exists",            out_path.exists())
@@ -823,8 +826,8 @@ with tempfile.TemporaryDirectory() as td:
     master_path = Path(td) / "master.pptx"
     out_path = Path(td) / "deck.pptx"
     mb.build_master(LIB_PATH, master_path)
-    cover_spec = inj._load_spec("consulting-serious", "cover")
-    inj.inject_layout(master_path, cover_spec, "consulting-serious")
+    cover_spec = inj._load_spec("consulting-style-bold", "cover")
+    inj.inject_layout(master_path, cover_spec, "consulting-style-bold")
 
     content = json.loads(SAMPLES_CONTENT.read_text(encoding="utf-8"))
     # Trim to just the cover (page 1).
@@ -834,7 +837,7 @@ with tempfile.TemporaryDirectory() as td:
         "pages":   [p for p in content["pages"] if p["slide_type"] == "cover"],
     }
     result = pop.populate_deck(master_path, content_cover,
-                               "consulting-serious", out_path)
+                               "consulting-style-bold", out_path)
     check("smoke: populate_deck succeeded", isinstance(result, dict))
     check("smoke: pages_populated == 1",    result["pages_populated"] == 1)
     check("smoke: deck file present",       out_path.exists())
@@ -847,15 +850,18 @@ with tempfile.TemporaryDirectory() as td:
     check("smoke: slide on cover layout",
           ann is not None and ann.get("slide_type") == "cover")
 
-    # Footer/page-number/date should be set.
+    # The cover suppresses the footer populator (per populate_deck), so the
+    # slide-level spTree carries only its bound placeholders — title and
+    # subtitle from content.json. Layout-static text (meta labels/values like
+    # "April 30, 2026" and the confidentiality strip) lives on the layout,
+    # not the slide.
     spTree = slide.element.find(f"{{{ox.NS_P}}}cSld/{{{ox.NS_P}}}spTree")
     all_text = " ".join(
         (a_t.text or "")
         for a_t in spTree.iter(f"{{{ox.NS_A}}}t")
     )
-    check("smoke: confidentiality in slide", "Strictly" in all_text)
-    check("smoke: page_number in slide",     "1" in all_text)
-    check("smoke: formatted date in slide",  "April" in all_text and "2026" in all_text)
+    check("smoke: title text in slide",   "From $180M" in all_text)
+    check("smoke: subtitle text in slide", "go-to-market reset" in all_text)
 
 
 # 5.8c — Missing layout halts.
@@ -869,10 +875,10 @@ with tempfile.TemporaryDirectory() as td:
     try:
         pop.populate_deck(
             master_path,
-            {"library": "consulting-serious", "meta": {}, "pages": [
+            {"library": "consulting-style-bold", "meta": {}, "pages": [
                 {"page_number": 1, "slide_type": "cover", "slug": "x", "fields": {}, "evidence": []}
             ]},
-            "consulting-serious", out_path,
+            "consulting-style-bold", out_path,
         )
     except pop.LayoutMissingError:
         raised = True
@@ -903,7 +909,7 @@ with tempfile.TemporaryDirectory() as td:
     mb.build_master(LIB_PATH, master_path)
     _inject_synthetic(master_path)
     content = {
-        "library": "consulting-serious",
+        "library": "consulting-style-bold",
         "meta":    {"client_name": "X", "deck_date": "2026-04-30",
                     "confidentiality": "Internal"},
         "pages":   [{
@@ -916,7 +922,7 @@ with tempfile.TemporaryDirectory() as td:
             "evidence": [],
         }],
     }
-    result = pop.populate_deck(master_path, content, "consulting-serious", out_path)
+    result = pop.populate_deck(master_path, content, "consulting-style-bold", out_path)
     check("warnings collected",       len(result["warnings"]) >= 1)
     check("warn formatted as WARN:",  any(w.startswith("WARN:") for w in result["warnings"]))
     # Critical: never halts.
@@ -935,8 +941,8 @@ with tempfile.TemporaryDirectory() as td:
     out_path = Path(td) / "deck.pptx"
     content_path = Path(td) / "content.json"
     mb.build_master(LIB_PATH, master_path)
-    cover_spec = inj._load_spec("consulting-serious", "cover")
-    inj.inject_layout(master_path, cover_spec, "consulting-serious")
+    cover_spec = inj._load_spec("consulting-style-bold", "cover")
+    inj.inject_layout(master_path, cover_spec, "consulting-style-bold")
 
     samples = json.loads((LIB_PATH / "samples" / "content.json").read_text())
     cover_only = {
@@ -950,7 +956,7 @@ with tempfile.TemporaryDirectory() as td:
         ["python3", POP_CLI,
          "--master",  str(master_path),
          "--content", str(content_path),
-         "--library", "consulting-serious",
+         "--library", "consulting-style-bold",
          "--out",     str(out_path)],
         capture_output=True, text=True,
     )
@@ -963,7 +969,7 @@ with tempfile.TemporaryDirectory() as td:
         ["python3", POP_CLI,
          "--master", "/tmp/no-such.pptx",
          "--content", str(content_path),
-         "--library", "consulting-serious",
+         "--library", "consulting-style-bold",
          "--out", str(out_path)],
         capture_output=True, text=True,
     )
@@ -977,7 +983,7 @@ with tempfile.TemporaryDirectory() as td:
         ["python3", POP_CLI,
          "--master", str(fresh_master),
          "--content", str(content_path),
-         "--library", "consulting-serious",
+         "--library", "consulting-style-bold",
          "--out", str(fresh_out)],
         capture_output=True, text=True,
     )

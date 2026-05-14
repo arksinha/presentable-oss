@@ -30,7 +30,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LIB_PATH = REPO_ROOT / "templates" / "consulting-serious"
+LIB_PATH = REPO_ROOT / "templates" / "consulting-style-bold"
 
 # Load real manifest
 M = json.load(open(LIB_PATH / "manifest.json"))
@@ -48,9 +48,9 @@ check(
         "hlink", "folHlink",
     ]),
 )
-# accent1 -> consulting-serious accent token #1a2847 -> theme literal in xml
-check("accent1 hex 1A2847",   "1A2847" in xml.upper())
-check("major Source Serif 4", "Source Serif 4" in xml)
+# accent1 -> consulting-style-bold accent token #0B1A2E -> theme literal in xml
+check("accent1 hex 0B1A2E",   "0B1A2E" in xml.upper())
+check("major Inter",          "Inter" in xml)
 check("minor Inter",          ">Inter<" in xml or 'typeface="Inter"' in xml)
 
 
@@ -84,9 +84,9 @@ with tempfile.TemporaryDirectory() as td:
         if rel.reltype.endswith("/theme"):
             theme_blob = rel.target_part.blob
             check("theme has Presentable name", b"Presentable" in theme_blob)
-            check("theme has Source Serif 4",   b"Source Serif 4" in theme_blob)
+            check("theme has Inter major",      b"Inter" in theme_blob)
             check("theme has Inter typeface",   b'typeface="Inter"' in theme_blob)
-            check("theme has accent1 1A2847",   b"1A2847" in theme_blob.upper())
+            check("theme has accent1 0B1A2E",   b"0B1A2E" in theme_blob.upper())
             break
 
 
@@ -164,7 +164,7 @@ with tempfile.TemporaryDirectory() as td:
 # PowerPoint / Google Slides smoke in plan Task 2.8). Asserts the
 # critical invariants on every shipped library, not just CS.
 print("\nPhase 2 sign-off (all libraries):")
-LIBS = ("consulting-serious", "consulting-style-bold")
+LIBS = ("consulting-style-bold",)
 for lib_name in LIBS:
     lib_path = REPO_ROOT / "templates" / lib_name
     if not lib_path.exists():

@@ -15,7 +15,7 @@ file is the invocation / CLI contract.
 ```bash
 python3 .claude/skills/post_render_validator.py \
     --content presentations/{slug}/artifacts/content.json \
-    --library consulting-serious \
+    --library consulting-style-bold \
     --out-json presentations/{slug}/artifacts/post-render-report.json \
     --out-md  presentations/{slug}/artifacts/post-render-report.md
 ```
@@ -43,7 +43,7 @@ Exit codes mirror pre-render-validator:
 | L3 | Multi-column grids (`compare-grid`, `sd-columns`, `pd-columns`) have equal column widths within ±2px | error | Producer |
 | L4 | Image padding | *skipped in v1* (no images in any template yet) | — |
 | L5 | Workstream body line count within manifest `line_range [6,14]` | over = error · under = warning | Writer / Architect |
-| L6 | First-family in computed `font-family` is a declared web font (`Inter` or `Source Serif 4`), not a fallback | error | Producer (asset pipeline) |
+| L6 | First-family in computed `font-family` is a declared web font (e.g. `Inter`), not a fallback | error | Producer (asset pipeline) |
 | L7 | WCAG contrast ratio ≥ 4.5 (normal text) or ≥ 3.0 (large text: ≥24px or ≥600 weight ≥18.66px) | <3.0 = error · 3.0–min = warning | Producer (or user if a supplied logo forces the combination) |
 
 ### Overflow severity rationale
@@ -74,7 +74,7 @@ background `#fdfdfc`) back up through each layer.
 {
   "passed": true,
   "checks_run": 7,
-  "library": "consulting-serious",
+  "library": "consulting-style-bold",
   "version": "0.3.0",
   "pages": 12,
   "summary": {"errors": 0, "warnings": 2},

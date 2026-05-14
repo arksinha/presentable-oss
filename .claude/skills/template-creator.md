@@ -205,7 +205,7 @@ tc.generate_tokens_css(spec, out_dir / "styles" / "tokens.css")
 ```
 
 The manifest's `slide_types` map is **copied verbatim** from
-`templates/consulting-serious/manifest.json` — same slide-type IDs,
+`templates/consulting-style-bold/manifest.json` — same slide-type IDs,
 same `field_contract` per type, same `requires_evidence` and
 `requires_specificity` flags, same `template_file` paths. The
 contract is a cross-library invariant; only the visual spec changes
@@ -215,7 +215,7 @@ per library.
 
 ```python
 tc.copy_templates(
-    src_library="consulting-serious",
+    src_library="consulting-style-bold",
     dst_library=library_name,
     overrides={  # optional CSS class adjustments
         # e.g., if the new library uses sans throughout and the
@@ -225,7 +225,7 @@ tc.copy_templates(
 )
 ```
 
-Templates are copied from `consulting-serious` because the field
+Templates are copied from `consulting-style-bold` because the field
 contracts are identical. Visual differences are expressed in
 `tokens.css` (palette, fonts) and `components.css` (component
 styling). The HTML structure is library-invariant.
@@ -239,7 +239,7 @@ visual language of the new library. Specific edits the driver should
 make based on visual analysis:
 
 - Heading font-family swap (if the new library uses a different
-  heading family from `consulting-serious`'s Source Serif 4)
+  heading family from `consulting-style-bold`'s Inter)
 - Section-marker treatment (color, tracking, weight)
 - Cover layout style (left-aligned vs centered, rule weight, etc.)
 - Section-break background color and text treatment
@@ -248,11 +248,11 @@ make based on visual analysis:
 ### Step 6 — Render sample and verify
 
 ```python
-tc.copy_sample_content(library_name)  # copies dummy content from consulting-serious/samples/
+tc.copy_sample_content(library_name)  # copies dummy content from consulting-style-bold/samples/
 tc.render_sample(library_name)  # invokes render.py
 ```
 
-`samples/content.json` is copied from the consulting-serious sample
+`samples/content.json` is copied from the consulting-style-bold sample
 (adjusting only the `library` field). This tests that field
 contracts are preserved AND gives the new library a real render to
 inspect.
@@ -298,7 +298,7 @@ visual spec (per `specs/template-creator.md`):
 - Palette: near-black headline (#0B1220), deep-blue accent
   (#1F4B8C), neutral background (#FFFFFF), muted body (#3A4252),
   subtle rule (#D9DFE8)
-- Typography: Inter for body, Source Serif for headings
+- Typography: Inter for body and headings
 - Grid: 12 columns, 24px gutter
 - Footer: client name left, date center, page number right
 
@@ -319,7 +319,7 @@ python3 .claude/skills/template_creator.py palette \
 python3 .claude/skills/template_creator.py generate \
     --spec /tmp/wissen-spec.json \
     --library consulting-style-bold \
-    --src-library consulting-serious
+    --src-library consulting-style-bold
 
 # Render the sample
 python3 .claude/skills/template_creator.py render-sample \

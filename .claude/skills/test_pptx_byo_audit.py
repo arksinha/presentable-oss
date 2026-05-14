@@ -37,12 +37,12 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LIB_PATH = REPO_ROOT / "templates" / "consulting-serious"
+LIB_PATH = REPO_ROOT / "templates" / "consulting-style-bold"
 WORKDIR = Path(tempfile.mkdtemp(prefix="byo_audit_"))
 
 
 def _build_clean_master(out_path: Path) -> Path:
-    """Generate a clean 16:9 consulting-serious master."""
+    """Generate a clean 16:9 consulting-style-bold master."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     mb.build_master(LIB_PATH, out_path)
     return out_path
@@ -218,9 +218,9 @@ check("clean major font extracted",
       report["host_theme"]["fonts"]["major"] is not None)
 check("clean minor font extracted",
       report["host_theme"]["fonts"]["minor"] is not None)
-# consulting-serious has Source Serif 4 + Inter
-check("clean major font is Source Serif 4",
-      report["host_theme"]["fonts"]["major"] == "Source Serif 4")
+# consulting-style-bold is Inter for both major and minor
+check("clean major font is Inter",
+      report["host_theme"]["fonts"]["major"] == "Inter")
 check("clean minor font is Inter",
       report["host_theme"]["fonts"]["minor"] == "Inter")
 
@@ -245,9 +245,9 @@ check("missing fontScheme fails",            no_fs["status"] == "fail")
 # Task 9.5 — fsType embeddability
 # =========================================================================
 print("\nTask 9.5 — fsType embeddability:")
-# v1 master_builder embeds the brand fonts (Inter + Source Serif 4) referenced
-# by the theme's fontScheme. The audit's fsType check returns "pass" because
-# both shipped fonts have fsType=0 (installable, no licensing restriction).
+# v1 master_builder embeds the brand font (Inter) referenced by the theme's
+# fontScheme. The audit's fsType check returns "pass" because the shipped
+# font has fsType=0 (installable, no licensing restriction).
 # A BYO master with no fonts (mutated fixture) gets "warn" — recipients will
 # need the brand fonts installed locally.
 clean_embed = next(
@@ -350,7 +350,7 @@ CLI = REPO_ROOT / ".claude" / "skills" / "pptx_byo_audit.py"
 # missing master → exit 2
 res = subprocess.run(
     ["python3", str(CLI), "--master", str(WORKDIR / "no-such.pptx"),
-     "--library", "consulting-serious"],
+     "--library", "consulting-style-bold"],
     capture_output=True, text=True,
 )
 check("CLI missing master → exit 2",         res.returncode == 2,
@@ -368,7 +368,7 @@ check("CLI bad library → exit 2",            res.returncode == 2)
 out_md = WORKDIR / "cli-clean.md"
 res = subprocess.run(
     ["python3", str(CLI), "--master", str(clean),
-     "--library", "consulting-serious", "--out", str(out_md)],
+     "--library", "consulting-style-bold", "--out", str(out_md)],
     capture_output=True, text=True,
 )
 check("CLI clean → exit 0",                  res.returncode == 0,
@@ -379,7 +379,7 @@ check("CLI clean wrote md",                  out_md.exists())
 out_md = WORKDIR / "cli-bad.md"
 res = subprocess.run(
     ["python3", str(CLI), "--master", str(fx_4x3),
-     "--library", "consulting-serious", "--out", str(out_md)],
+     "--library", "consulting-style-bold", "--out", str(out_md)],
     capture_output=True, text=True,
 )
 check("CLI bad ratio → exit 3",              res.returncode == 3,
@@ -390,7 +390,7 @@ check("CLI bad ratio → exit 3",              res.returncode == 3,
 # Cross-library smoke
 # =========================================================================
 print("\nCross-library smoke (audit clean masters from all 3 libraries):")
-for lib_name in ("consulting-serious", "consulting-style-bold"):
+for lib_name in ("consulting-style-bold",):
     lib = REPO_ROOT / "templates" / lib_name
     out = WORKDIR / f"{lib_name}-clean.pptx"
     mb.build_master(lib, out)

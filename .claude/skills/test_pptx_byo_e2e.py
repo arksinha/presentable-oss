@@ -1,7 +1,7 @@
 """Phase 11 — BYO end-to-end smoke test.
 
 Builds a synthetic `byo-clientco.pptx` master with a different palette than
-consulting-serious, audits it, style-maps it, injects all 13 layouts using
+consulting-style-bold, audits it, style-maps it, injects all 13 layouts using
 the BYO resolver, populates the sample content, and verifies the resulting
 deck has all 13 slides and references the host theme's scheme colors.
 
@@ -41,7 +41,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LIB_PATH = REPO_ROOT / "templates" / "consulting-serious"
+LIB_PATH = REPO_ROOT / "templates" / "consulting-style-bold"
 WORKDIR = Path(tempfile.mkdtemp(prefix="byo_e2e_"))
 
 
@@ -87,7 +87,7 @@ with zipfile.ZipFile(str(byo_clientco)) as zf:
             break
 
 check("ClientCo theme has C8102E (red)",  b"C8102E" in theme_blob.upper())
-check("ClientCo theme lacks 1A2847 (CS blue)", b"1A2847" not in theme_blob.upper())
+check("ClientCo theme lacks 0B1A2E (style-bold blue)", b"0B1A2E" not in theme_blob.upper())
 
 
 # =========================================================================
@@ -117,17 +117,17 @@ check("mapping saved",                     mapping_path.exists())
 
 loaded = sm.load_mapping(mapping_path)
 check("mapping round-trip same length",    len(loaded) == len(rows))
-# CS `accent` (#1a2847 deep blue) has no near-color in the ClientCo theme
-# (which is red+gold). Lab puts deep-blue closer to near-black tx1 than to
-# any red accent. We just check a best_match was produced; the user is
-# expected to override this in the edit loop in real-world flows.
+# style-bold `accent` (#0B1A2E deep navy) has no near-color in the ClientCo
+# theme (which is red+gold). Lab puts deep-navy closer to near-black tx1
+# than to any red accent. We just check a best_match was produced; the
+# user is expected to override this in the edit loop in real-world flows.
 mapping_by = {r["token"]: r for r in loaded}
-check("CS accent token has a best_match",
+check("accent token has a best_match",
       mapping_by["accent"]["best_match"] is not None,
       detail=f"got {mapping_by['accent']['best_match']}")
-check("CS ink token maps to tx1",
-      mapping_by["ink"]["best_match"] == "tx1")
-check("CS warm token has a best_match",
+check("ink token maps to dk1/tx1",
+      mapping_by["ink"]["best_match"] in ("dk1", "tx1"))
+check("warm token has a best_match",
       mapping_by["warm"]["best_match"] is not None)
 
 
@@ -150,8 +150,8 @@ check("13 slide types in specs",           len(slide_types) == 13,
       detail=f"got {len(slide_types)}: {slide_types}")
 
 for st in slide_types:
-    spec = inj._load_spec("consulting-serious", st)
-    inj.inject_layout(byo_clientco, spec, "consulting-serious",
+    spec = inj._load_spec("consulting-style-bold", st)
+    inj.inject_layout(byo_clientco, spec, "consulting-style-bold",
                       resolver=byo_resolver)
 
 from pptx import Presentation
@@ -175,7 +175,7 @@ check("13 layouts annotated",              annotated_count == 13,
 # =========================================================================
 # Theme integrity: layouts must reference scheme not literals (mostly)
 # =========================================================================
-print("\nLayouts use scheme references (not literal CS hexes):")
+print("\nLayouts use scheme references (not literal style-bold hexes):")
 import re
 all_layouts_blob = b""
 for l in layouts:
@@ -183,16 +183,16 @@ for l in layouts:
         from lxml import etree
         all_layouts_blob += etree.tostring(l.element)
 
-# CS-blue literal must NOT appear in injected layouts (we mapped to a slot).
-check("layouts lack CS-blue (1A2847)",
-      b"1A2847" not in all_layouts_blob.upper(),
-      detail="found CS literal blue in BYO-injected layouts")
+# style-bold blue literal must NOT appear in injected layouts (we mapped to a slot).
+check("layouts lack style-bold blue (0B1A2E)",
+      b"0B1A2E" not in all_layouts_blob.upper(),
+      detail="found style-bold literal blue in BYO-injected layouts")
 # Scheme refs to accent slots SHOULD appear
 scheme_refs = re.findall(rb'<a:schemeClr val="([a-zA-Z0-9]+)"', all_layouts_blob)
 unique_schemes = set(scheme_refs)
 check("layouts reference scheme slots",     len(unique_schemes) > 0,
       detail=f"schemes: {unique_schemes}")
-# accent1 should be referenced (CS accent token mapped to it)
+# accent1 should be referenced (accent token mapped to it)
 check("layouts reference accent1",          b"accent1" in unique_schemes)
 check("layouts reference tx1 (ink slot)",   b"tx1" in unique_schemes)
 
@@ -207,7 +207,7 @@ content = json.loads(
 check("content has 13 pages",              len(content["pages"]) == 13)
 
 deck_path = WORKDIR / "deck.pptx"
-report = pop.populate_deck(byo_clientco, content, "consulting-serious", deck_path)
+report = pop.populate_deck(byo_clientco, content, "consulting-style-bold", deck_path)
 check("populator returned dict",           isinstance(report, dict))
 check("deck.pptx written",                 deck_path.exists())
 
@@ -236,8 +236,8 @@ with zipfile.ZipFile(str(deck_path)) as zf:
 
 check("deck theme has ClientCo red (C8102E)",
       b"C8102E" in deck_theme.upper())
-check("deck theme lacks CS blue (1A2847)",
-      b"1A2847" not in deck_theme.upper())
+check("deck theme lacks style-bold blue (0B1A2E)",
+      b"0B1A2E" not in deck_theme.upper())
 
 # Deck slide blobs reference scheme colors (they'll resolve through the host theme)
 slide_blobs = b""
@@ -249,10 +249,10 @@ slide_schemes = set(re.findall(rb'<a:schemeClr val="([a-zA-Z0-9]+)"', slide_blob
 check("deck slides reference scheme refs (host theme flow-through)",
       len(slide_schemes) > 0, detail=f"schemes: {slide_schemes}")
 
-# Sanity: no CS-literal blue anywhere in the slide bodies
-check("deck slides lack CS-literal blue",
-      b"1A2847" not in slide_blobs.upper(),
-      detail="found CS literal blue in deck slides — BYO mapping leaked")
+# Sanity: no style-bold literal blue anywhere in the slide bodies
+check("deck slides lack style-bold literal blue",
+      b"0B1A2E" not in slide_blobs.upper(),
+      detail="found style-bold literal blue in deck slides — BYO mapping leaked")
 
 
 # =========================================================================

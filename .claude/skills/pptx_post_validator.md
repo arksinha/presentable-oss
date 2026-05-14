@@ -151,7 +151,7 @@ Same convention as `pre_render_validator` and `post_render_validator`.
 ```bash
 python3 .claude/skills/pptx_post_validator.py \
     --content presentations/{slug}/artifacts/content.json \
-    --library consulting-serious \
+    --library consulting-style-bold \
     --pptx presentations/{slug}/deck.pptx \
     --augmented-master presentations/{slug}/artifacts/master-augmented.pptx \
     --out-json presentations/{slug}/artifacts/pptx-render-report.json \

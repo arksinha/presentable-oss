@@ -33,7 +33,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LIB_PATH = REPO_ROOT / "templates" / "consulting-serious"
+LIB_PATH = REPO_ROOT / "templates" / "consulting-style-bold"
 WORKDIR = Path(tempfile.mkdtemp(prefix="style_mapper_"))
 
 
@@ -102,7 +102,8 @@ check("empty -> sans",                  sm._classify_font_kind("") == "sans")
 # Task 10.4/10.5 — propose_mapping + confidence buckets
 # =========================================================================
 print("\nTask 10.4 — propose_mapping (identity case):")
-# Build a synthetic host_theme that matches consulting-serious exactly.
+# Build a synthetic host_theme that matches consulting-style-bold exactly.
+# (style-bold uses Inter for every font token, so all font rows are sans-kind matches.)
 manifest = json.loads((LIB_PATH / "manifest.json").read_text())
 tokens = manifest["tokens"]
 identity_theme = {
@@ -162,7 +163,7 @@ by_font_token = {r["token"]: r for r in font_rows}
 check("heading -> +mj-lt",              by_font_token["heading"]["best_match"] == "+mj-lt")
 check("body -> +mn-lt",                 by_font_token["body"]["best_match"] == "+mn-lt")
 check("metadata -> +mn-lt",             by_font_token["metadata"]["best_match"] == "+mn-lt")
-# heading is serif vs identity major (Source Serif 4) -> kind-match
+# style-bold heading is Inter (sans) and identity major is Inter -> kind-match
 check("heading kind-match",             by_font_token["heading"]["confidence"] == "kind-match")
 
 
@@ -191,8 +192,8 @@ client_by = {r["token"]: r for r in client_rows}
 check("ink -> tx1 (clientco)",          client_by["ink"]["best_match"] == "tx1")
 check("ink-muted -> tx2 (clientco)",    client_by["ink-muted"]["best_match"] == "tx2")
 check("bg -> bg1 (clientco)",           client_by["bg"]["best_match"] == "bg1")
-# accent: cs accent #1a2847 (deep blue) vs clientco accent1 #C8102E (red).
-# All the cs blue tokens should match a slot. Confidence is presumably 'no-match' or
+# accent: style-bold accent #0B1A2E (deep navy) vs clientco accent1 #C8102E (red).
+# All the navy tokens should match a slot. Confidence is presumably 'no-match' or
 # 'approximate'; just ensure the mapping is produced.
 check("accent has best_match (clientco)",
       client_by["accent"]["best_match"] is not None)
@@ -203,9 +204,9 @@ check("rule has a best_match (clientco)",
       client_by["rule"]["best_match"] in
       ("accent4", "accent6", "tx2", "bg2", "bg1", "accent5"))
 
-# Font kind-mismatch: cs heading is serif, clientco major is sans
-check("heading kind-mismatch in clientco",
-      client_by["heading"]["confidence"] == "kind-mismatch")
+# Font kind-match: style-bold heading is Inter (sans), clientco major is Helvetica Neue (sans).
+check("heading kind-match in clientco",
+      client_by["heading"]["confidence"] == "kind-match")
 
 
 # Confidence bucketing edge cases
@@ -351,7 +352,7 @@ CLI = REPO_ROOT / ".claude" / "skills" / "pptx_style_mapper.py"
 # missing master -> exit 2
 res = subprocess.run(
     ["python3", str(CLI), "--master", str(WORKDIR / "no.pptx"),
-     "--library", "consulting-serious"],
+     "--library", "consulting-style-bold"],
     capture_output=True, text=True,
 )
 check("CLI missing master -> exit 2",   res.returncode == 2,
@@ -370,7 +371,7 @@ out_path = WORKDIR / "existing.json"
 sm.save_mapping(rows, out_path)
 res = subprocess.run(
     ["python3", str(CLI), "--master", str(clean),
-     "--library", "consulting-serious", "--out", str(out_path)],
+     "--library", "consulting-style-bold", "--out", str(out_path)],
     capture_output=True, text=True,
 )
 check("CLI existing -> exit 0",         res.returncode == 0,
@@ -380,7 +381,7 @@ check("CLI existing -> exit 0",         res.returncode == 0,
 out_path2 = WORKDIR / "from-cli.json"
 res = subprocess.run(
     ["python3", str(CLI), "--master", str(clean),
-     "--library", "consulting-serious", "--out", str(out_path2)],
+     "--library", "consulting-style-bold", "--out", str(out_path2)],
     input="accept\n", capture_output=True, text=True,
 )
 check("CLI accept -> exit 0",           res.returncode == 0,
@@ -391,7 +392,7 @@ check("CLI wrote mapping",              out_path2.exists())
 out_path3 = WORKDIR / "cancelled.json"
 res = subprocess.run(
     ["python3", str(CLI), "--master", str(clean),
-     "--library", "consulting-serious", "--out", str(out_path3)],
+     "--library", "consulting-style-bold", "--out", str(out_path3)],
     input="cancel\n", capture_output=True, text=True,
 )
 check("CLI cancel -> exit 3",           res.returncode == 3,
@@ -400,7 +401,7 @@ check("CLI cancel -> exit 3",           res.returncode == 3,
 # --remap forces re-prompt even when mapping exists
 res = subprocess.run(
     ["python3", str(CLI), "--master", str(clean),
-     "--library", "consulting-serious", "--out", str(out_path), "--remap"],
+     "--library", "consulting-style-bold", "--out", str(out_path), "--remap"],
     input="accept\n", capture_output=True, text=True,
 )
 check("CLI --remap accept -> exit 0",   res.returncode == 0,

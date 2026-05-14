@@ -10,7 +10,7 @@ for image dimensions.
 Usage:
     python3 .claude/skills/pptx_post_validator.py \\
         --content artifacts/{slug}/content.json \\
-        --library consulting-serious \\
+        --library consulting-style-bold \\
         --pptx output/{slug}/deck.pptx \\
         --augmented-master artifacts/{slug}/master-augmented.pptx \\
         [--out-json artifacts/{slug}/pptx-render-report.json] \\

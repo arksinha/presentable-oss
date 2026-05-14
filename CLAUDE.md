@@ -9,7 +9,7 @@ A multi-agent pipeline that turns raw client context in `presentations/{slug}/so
 - `.claude/agents/*.md` — system prompts (with frontmatter `tools:` allowlists) for seven agents: a **coordinator** that orchestrates workflow, plus the six pipeline agents that do the substantive work — **researcher, strategist, architect, writer, critic, producer**. The coordinator is the user's entry point and invokes the others; it does not research, strategize, outline, draft, critique, or render itself. Claude is dispatched with these. Auto-discovered by Claude Code when the repo is opened.
 - `.claude/skills/*.py` + `.claude/skills/*.md` — implemented Python modules for the deterministic skills (PDF + PPTX renderers, pre/post-render validators, template creator/verifier, library generator orchestrator, web research helpers). Each `.py` has a sibling `.md` with the methodology.
 
-Read `specs/artifact-flow.md` first — it is the canonical map of what flows between agents and the schema for every artifact. Reference template libraries: `templates/consulting-serious/` (canonical) and `templates/consulting-style-bold/`.
+Read `specs/artifact-flow.md` first — it is the canonical map of what flows between agents and the schema for every artifact. Reference template library: `templates/consulting-style-bold/`. New libraries are generated on demand by the Coordinator via `library_generator.py`.
 
 ## Getting started
 
@@ -58,7 +58,7 @@ python3 render.py --content <path> --pptx <pptx-path> [--library <name>] [--mast
 tools/smoke_pptx.sh <library> <slide_type>
 ```
 
-- Default library is `consulting-serious`. Libraries live under `templates/{name}/`.
+- Default library is `consulting-style-bold`. Libraries live under `templates/{name}/`.
 - `--keep-html` writes the assembled HTML next to the PDF — use this when debugging layout.
 - `--master` is meaningful only with `--pptx`; `--remap` is meaningful only with `--master` (forces re-running the style mapper instead of reusing the cached `style-mapping.json`).
 - `--artifacts-dir` overrides the directory for intermediate render artifacts (default `<repo>/artifacts`). Pipeline agents pass `presentations/{slug}/artifacts` so per-pitch state stays co-located with inputs and outputs. The smoke test and standalone debugging may use the default.
@@ -69,9 +69,9 @@ tools/smoke_pptx.sh <library> <slide_type>
 
 ```bash
 # PDF
-python3 render.py --content templates/consulting-serious/samples/content.json --output templates/consulting-serious/samples/sample.pdf
+python3 render.py --content templates/consulting-style-bold/samples/content.json --output templates/consulting-style-bold/samples/sample.pdf
 # PDF + PPTX (the full smoke that exercises the orchestrator)
-python3 render.py --content templates/consulting-serious/samples/content.json --output templates/consulting-serious/samples/sample.pdf --pptx templates/consulting-serious/samples/sample.pptx
+python3 render.py --content templates/consulting-style-bold/samples/content.json --output templates/consulting-style-bold/samples/sample.pdf --pptx templates/consulting-style-bold/samples/sample.pptx
 ```
 
 These are the smoke tests — if `sample.pdf` or `sample.pptx` in git stop matching a fresh render, something in the pipeline broke. Use `tools/diff_pptx.py <a.pptx> <b.pptx>` for the structural-equivalence check (ignores rId churn + timestamps).
@@ -88,11 +88,11 @@ For per-pitch runs, substitute `presentations/{slug}/artifacts/...` and `present
 
 ```bash
 # Pre-render (content.json shape + voice). C11 is PPTX-aware; pass --format pptx when targeting PPTX.
-python3 .claude/skills/pre_render_validator.py  --content presentations/{slug}/artifacts/content.json --library consulting-serious --out-json presentations/{slug}/artifacts/pre-render-report.json  --out-md presentations/{slug}/artifacts/pre-render-report.md
+python3 .claude/skills/pre_render_validator.py  --content presentations/{slug}/artifacts/content.json --library consulting-style-bold --out-json presentations/{slug}/artifacts/pre-render-report.json  --out-md presentations/{slug}/artifacts/pre-render-report.md
 # Post-render PDF (Playwright DOM walk on assembled HTML).
-python3 .claude/skills/post_render_validator.py --content presentations/{slug}/artifacts/content.json --library consulting-serious --out-json presentations/{slug}/artifacts/post-render-report.json --out-md presentations/{slug}/artifacts/post-render-report.md
+python3 .claude/skills/post_render_validator.py --content presentations/{slug}/artifacts/content.json --library consulting-style-bold --out-json presentations/{slug}/artifacts/post-render-report.json --out-md presentations/{slug}/artifacts/post-render-report.md
 # Post-render PPTX (P1–P11 checks on the generated .pptx).
-python3 .claude/skills/pptx_post_validator.py   --content presentations/{slug}/artifacts/content.json --library consulting-serious --pptx presentations/{slug}/deck.pptx
+python3 .claude/skills/pptx_post_validator.py   --content presentations/{slug}/artifacts/content.json --library consulting-style-bold --pptx presentations/{slug}/deck.pptx
 ```
 
 Exit codes: `0` pass, `2` config/IO error, `3` error-severity findings.
@@ -141,7 +141,7 @@ When adding a slide type: update the manifest AND add the matching Jinja templat
 1. Load `content.json`, validate against `CONTENT_SCHEMA`.
 2. Load the library's `manifest.json`; check that every page's `slide_type` is declared and that all `required` fields on each contract are present.
 3. For each page, pick `manifest.slide_types[type].template_file` and render it with Jinja. `Environment` uses `StrictUndefined` — any missing variable raises. Autoescape is on for `.html`.
-4. Concatenate all page sections into one HTML document. The three CSS files (`styles/tokens.css`, `styles/base.css`, `styles/components.css`) are inlined into a single `<style>` block. Google Fonts are loaded via `<link>` per the manifest's typography (e.g., Fraunces+Inter for `consulting-serious`, Inter-only for `consulting-style-bold`).
+4. Concatenate all page sections into one HTML document. The three CSS files (`styles/tokens.css`, `styles/base.css`, `styles/components.css`) are inlined into a single `<style>` block. Google Fonts are loaded via `<link>` per the manifest's typography (Inter-only for `consulting-style-bold`).
 5. Playwright (chromium, headless) loads the HTML at the manifest's declared viewport, waits for `networkidle` AND `document.fonts.ready` (critical — omitting the fonts wait produces fallback-font PDFs), then `page.pdf()` with `prefer_css_page_size` and zero margins.
 
 The `@page` rule in `build_shell` uses the manifest's `width_px` / `height_px`, matching what Playwright is told to use. Keep those in sync when changing page size.
@@ -181,7 +181,7 @@ The banned-word list in `specs/voice-guide.md` is load-bearing for C6. Edit that
 ### Template creation
 
 Three template-creation modules under `.claude/skills/` (the validators and `web_research.py` are documented in their own sections above):
-- `template_creator.py` — rasterizes the reference PDF, clusters palette, copies/adapts the source library (defaults to `consulting-serious`), generates manifest + tokens.css, renders the sample. Exposes `remediate(library_path, verifier_findings)` for the retry loop.
+- `template_creator.py` — rasterizes the reference PDF, clusters palette, copies/adapts the source library (defaults to `consulting-style-bold`), generates manifest + tokens.css, renders the sample. Exposes `remediate(library_path, verifier_findings)` for the retry loop.
 - `template_verifier.py` — four-layer quality gate: F1–F7 fidelity to reference (Layer 1, skipped in `defaults` mode), C1–C? internal consistency (Layer 2), R1–R? render quality via Playwright (Layer 3, reuses `post_render_validator.py`), optional A1–A2 bounded vision review (Layer 4, never blocking alone).
 - `library_generator.py` — orchestrates Creator → Verifier → retry (budget 3). Escalates if findings persist or grow across retries, or if the same check fails twice. Writes `templates/{lib}/generation-report.md` and `verification-report.md`.
 

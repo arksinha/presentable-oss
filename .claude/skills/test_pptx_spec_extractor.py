@@ -33,8 +33,8 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 # ============================================================================
 # Task 3.1: _render_sample_html
 # ============================================================================
-print("_render_sample_html (cover, consulting-serious):")
-html = pse._render_sample_html("consulting-serious", "cover")
+print("_render_sample_html (cover, consulting-style-bold):")
+html = pse._render_sample_html("consulting-style-bold", "cover")
 check("returns str",                      isinstance(html, str))
 check("non-empty",                        len(html) > 100)
 check("contains <html>",                  "<html" in html.lower())
@@ -47,16 +47,16 @@ check("contains @page rule",              "@page" in html)
 # ============================================================================
 # Task 3.3: _resolve_color_to_token
 # ============================================================================
-print("\n_resolve_color_to_token (consulting-serious):")
+print("\n_resolve_color_to_token (consulting-style-bold):")
 manifest_cs_for_color = json.loads(
-    (Path(__file__).resolve().parents[2] / "templates" / "consulting-serious" / "manifest.json").read_text()
+    (Path(__file__).resolve().parents[2] / "templates" / "consulting-style-bold" / "manifest.json").read_text()
 )
-check("rgb(26,40,71) -> accent",   pse._resolve_color_to_token("rgb(26, 40, 71)", manifest_cs_for_color) == "accent")
-check("rgb(26,26,26) -> ink",      pse._resolve_color_to_token("rgb(26, 26, 26)", manifest_cs_for_color) == "ink")
-check("hex #1a2847 -> accent",     pse._resolve_color_to_token("#1a2847", manifest_cs_for_color) == "accent")
-check("rgba alpha ignored",        pse._resolve_color_to_token("rgba(26, 40, 71, 0.5)", manifest_cs_for_color) == "accent")
+check("rgb(11,26,46) -> accent",   pse._resolve_color_to_token("rgb(11, 26, 46)", manifest_cs_for_color) == "accent")
+check("rgb(14,22,38) -> ink",      pse._resolve_color_to_token("rgb(14, 22, 38)", manifest_cs_for_color) == "ink")
+check("hex #0b1a2e -> accent",     pse._resolve_color_to_token("#0b1a2e", manifest_cs_for_color) == "accent")
+check("rgba alpha ignored",        pse._resolve_color_to_token("rgba(11, 26, 46, 0.5)", manifest_cs_for_color) == "accent")
 # Tiny ΔE drift acceptable (one channel off by 1).
-check("near-match within tol",     pse._resolve_color_to_token("rgb(26, 26, 27)", manifest_cs_for_color) == "ink")
+check("near-match within tol",     pse._resolve_color_to_token("rgb(14, 22, 39)", manifest_cs_for_color) == "ink")
 # Unknown color must raise.
 try:
     pse._resolve_color_to_token("rgb(255, 0, 200)", manifest_cs_for_color)
@@ -77,7 +77,7 @@ with _tf.TemporaryDirectory() as td:
     out_path = Path(td) / "out.json"
     r = subprocess.run(
         ["python3", str(script),
-         "--library", "consulting-serious",
+         "--library", "consulting-style-bold",
          "--slide-type", "cover",
          "--out", str(out_path),
          "--no-strict"],
@@ -175,16 +175,16 @@ check("single child -> no list",  pse._detect_object_lists(single) == [])
 
 
 # ============================================================================
-# Task 3.6: extract_spec end-to-end (cover, consulting-serious)
+# Task 3.6: extract_spec end-to-end (cover, consulting-style-bold)
 # ============================================================================
-print("\nextract_spec (cover, consulting-serious):")
+print("\nextract_spec (cover, consulting-style-bold):")
 # strict=False so this end-to-end plumbing test is independent of any
 # unresolved literals in cover.html (Task 3.10 walks those down to either
 # a CSS fix or an entry in cover.overrides.json).
-spec = pse.extract_spec("consulting-serious", "cover", strict=False)
+spec = pse.extract_spec("consulting-style-bold", "cover", strict=False)
 check("dict shape",                    isinstance(spec, dict))
 check("slide_type=cover",              spec.get("slide_type") == "cover")
-check("library=consulting-serious",    spec.get("library") == "consulting-serious")
+check("library=consulting-style-bold",    spec.get("library") == "consulting-style-bold")
 check("page_size_px set",
       spec.get("page_size_px") == {"w": 1920, "h": 1080})
 check("shapes is list",                isinstance(spec.get("shapes"), list))
@@ -204,25 +204,28 @@ title_shapes = [s for s in text_shapes if "From $180M" in (s["text"].get("value"
 check("title shape exists",            len(title_shapes) == 1)
 if title_shapes:
     ts = title_shapes[0]
-    check("title color=ink",           ts["text"]["color_token"] == "ink")
-    check("title font=heading",        ts["text"]["font_family_token"] == "heading")
+    # style-bold cover is dark navy with white text.
+    check("title color=bg",            ts["text"]["color_token"] == "bg")
+    # All font tokens point at Inter; resolver defaults to body without a hint.
+    check("title font=body",           ts["text"]["font_family_token"] == "body")
 
 
 # ============================================================================
 # Task 3.5: _resolve_size_to_token
 # ============================================================================
-print("\n_resolve_size_to_token (consulting-serious):")
+print("\n_resolve_size_to_token (consulting-style-bold):")
 mfsz = manifest_cs_for_color  # reuse same manifest
 # 18px / 1.333 = 13.5pt -> body
 check("18px -> body (13.5pt)",  pse._resolve_size_to_token("18px", mfsz)[0] == "body")
 check("18px returns 13.5pt",    abs(pse._resolve_size_to_token("18px", mfsz)[1] - 13.5) < 0.05)
-# 48px / 1.333 = 36pt -> h1
-check("48px -> h1 (36pt)",      pse._resolve_size_to_token("48px", mfsz)[0] == "h1")
-# 13px / 1.333 = 9.75pt -> section-marker (or section-label / label, all 9.75 / 9.0)
-res = pse._resolve_size_to_token("13px", mfsz)
-check("13px -> section-marker", res[0] in ("section-marker", "section-label"))
-# 11px / 1.333 = 8.25pt -> metadata
-check("11px -> metadata",       pse._resolve_size_to_token("11px", mfsz)[0] == "metadata")
+# 64px / 1.333 = 48pt -> h1
+check("64px -> h1 (48pt)",      pse._resolve_size_to_token("64px", mfsz)[0] == "h1")
+# 14px / 1.333 = 10.5pt -> section-marker
+res = pse._resolve_size_to_token("14px", mfsz)
+check("14px -> section-marker", res[0] == "section-marker")
+# 12px / 1.333 = 9pt -> section-label or metadata (both 9pt)
+check("12px -> section-label/metadata",
+      pse._resolve_size_to_token("12px", mfsz)[0] in ("section-label", "metadata"))
 # Off-scale literal — 28px = 21pt is not in the size_pt scale.
 try:
     pse._resolve_size_to_token("28px", mfsz)
@@ -234,13 +237,10 @@ except pse.UntokenizedValueError:
 # ============================================================================
 # Task 3.4: _resolve_font_to_token
 # ============================================================================
-print("\n_resolve_font_to_token (consulting-serious):")
+print("\n_resolve_font_to_token (consulting-style-bold):")
 mfs = manifest_cs_for_color  # reuse same manifest
-# Heading family is unambiguous (only one token points at Source Serif 4).
-check("Source Serif 4 -> heading",
-      pse._resolve_font_to_token('"Source Serif 4", Georgia, serif', mfs) == "heading")
-# Inter is shared by body + metadata; default disambiguation uses class hint.
-# No class hint -> body.
+# style-bold uses Inter for all three font tokens (heading/body/metadata).
+# Default disambiguation when no hint: prefer body if present.
 check("Inter (no hint) -> body",
       pse._resolve_font_to_token('"Inter", -apple-system, sans-serif', mfs) == "body")
 # class hint = metadata-y class -> metadata.
@@ -261,9 +261,9 @@ except pse.UntokenizedValueError:
 # ============================================================================
 # Task 3.2: _walk_dom
 # ============================================================================
-print("\n_walk_dom (cover, consulting-serious):")
+print("\n_walk_dom (cover, consulting-style-bold):")
 manifest_cs = json.loads(
-    (Path(__file__).resolve().parents[2] / "templates" / "consulting-serious" / "manifest.json").read_text()
+    (Path(__file__).resolve().parents[2] / "templates" / "consulting-style-bold" / "manifest.json").read_text()
 )
 viewport = {"w": manifest_cs["page_size"]["width_px"], "h": manifest_cs["page_size"]["height_px"]}
 elements = pse._walk_dom(html, viewport)

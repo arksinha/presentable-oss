@@ -42,7 +42,7 @@ Every layout we create carries an invisible OOXML annotation under `<p:cSld><p:e
 ```xml
 <p:ext uri="{presentable-injector-v1}">
   <pres:layout xmlns:pres="https://presentable.dev/ppt/v1"
-               slide_type="cover" spec_version="1" lib="consulting-serious"/>
+               slide_type="cover" spec_version="1" lib="consulting-style-bold"/>
 </p:ext>
 ```
 
@@ -110,13 +110,13 @@ The injector compensates by scaling every emitted `<a:rPr sz>` value by `1/1.5` 
 # Inject one slide_type
 python3 .claude/skills/pptx_injector.py \
     --master /tmp/master.pptx \
-    --library consulting-serious \
+    --library consulting-style-bold \
     --slide-type cover
 
 # Inject every spec under templates/{lib}/pptx-specs/
 python3 .claude/skills/pptx_injector.py \
     --master /tmp/master.pptx \
-    --library consulting-serious \
+    --library consulting-style-bold \
     --all
 ```
 

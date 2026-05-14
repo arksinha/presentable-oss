@@ -15,7 +15,7 @@ file is the invocation / CLI contract for the script.
 ```bash
 python3 .claude/skills/pre_render_validator.py \
     --content presentations/{slug}/artifacts/content.json \
-    --library consulting-serious \
+    --library consulting-style-bold \
     --out-json presentations/{slug}/artifacts/pre-render-report.json \
     --out-md  presentations/{slug}/artifacts/pre-render-report.md
 ```
@@ -25,7 +25,7 @@ Arguments:
 | flag | required | meaning |
 |---|---|---|
 | `--content` | yes | path to assembled `content.json` |
-| `--library` | no (default `consulting-serious`) | library name under `templates/` |
+| `--library` | no (default `consulting-style-bold`) | library name under `templates/` |
 | `--out-json` | yes | structured report path |
 | `--out-md` | yes | human-readable report path |
 
@@ -70,7 +70,7 @@ Any check not listed above is a v1 scope cut — see `specs/open-questions.md`.
 {
   "passed": false,
   "checks_run": 9,
-  "library": "consulting-serious",
+  "library": "consulting-style-bold",
   "pages": 12,
   "summary": {"errors": 1, "warnings": 0},
   "findings": [

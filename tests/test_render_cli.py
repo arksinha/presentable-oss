@@ -3,7 +3,7 @@
 Run: python3 tests/test_render_cli.py
 Exits 0 on all-pass, 1 on any failure.
 
-Smokes the orchestrator's flag wiring against the consulting-serious
+Smokes the orchestrator's flag wiring against the consulting-style-bold
 sample content. Each call invokes render.py via subprocess so the
 arg-parsing path is exercised end-to-end.
 """
@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_CONTENT = (
-    REPO_ROOT / "templates" / "consulting-serious" / "samples" / "content.json"
+    REPO_ROOT / "templates" / "consulting-style-bold" / "samples" / "content.json"
 )
 RENDER = REPO_ROOT / "render.py"
 

@@ -98,12 +98,12 @@ except ValueError:
 
 
 print("\npres_layout_annotation:")
-xml = ox.pres_layout_annotation(slide_type="workstream", lib="consulting-serious")
+xml = ox.pres_layout_annotation(slide_type="workstream", lib="consulting-style-bold")
 check("contains extLst",          "<p:extLst" in xml)
 check("contains marker URI",      "{presentable-injector-v1}" in xml)
 check("contains pres namespace",  ox.NS_PRES in xml)
 check("contains slide_type attr", 'slide_type="workstream"' in xml)
-check("contains lib attr",        'lib="consulting-serious"' in xml)
+check("contains lib attr",        'lib="consulting-style-bold"' in xml)
 check("contains spec_version",    'spec_version="1"' in xml)
 
 
@@ -253,7 +253,7 @@ from lxml import etree as _et
 xml = (
     '<p:sldLayout xmlns:p="' + ox.NS_P + '" xmlns:pres="' + ox.NS_PRES + '">'
     '<p:cSld><p:extLst><p:ext uri="{presentable-injector-v1}">'
-    '<pres:layout slide_type="cover" spec_version="1" lib="consulting-serious"/>'
+    '<pres:layout slide_type="cover" spec_version="1" lib="consulting-style-bold"/>'
     '</p:ext></p:extLst></p:cSld>'
     '</p:sldLayout>'
 )
@@ -261,7 +261,7 @@ elem = _et.fromstring(xml)
 ann = ox.parse_layout_annotation(elem)
 check("annotation found",         ann is not None)
 check("slide_type extracted",     ann["slide_type"] == "cover")
-check("lib extracted",            ann["lib"] == "consulting-serious")
+check("lib extracted",            ann["lib"] == "consulting-style-bold")
 check("spec_version extracted",   ann["spec_version"] == "1")
 
 # Layout without our annotation -> None

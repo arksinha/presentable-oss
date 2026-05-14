@@ -10,7 +10,7 @@ specs/pre-render-validator.md.
 Usage:
     python3 .claude/skills/pre_render_validator.py \
         --content artifacts/content.json \
-        --library consulting-serious \
+        --library consulting-style-bold \
         --out-json artifacts/pre-render-report.json \
         --out-md artifacts/pre-render-report.md
 
@@ -825,8 +825,8 @@ def render_markdown_report(findings, content, manifest) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--content", required=True, help="Path to content.json")
-    ap.add_argument("--library", default="consulting-serious",
-                    help="Template library name under templates/ (default: consulting-serious)")
+    ap.add_argument("--library", default="consulting-style-bold",
+                    help="Template library name under templates/ (default: consulting-style-bold)")
     ap.add_argument("--out-json", required=True)
     ap.add_argument("--out-md", required=True)
     ap.add_argument("--format", default="pdf",

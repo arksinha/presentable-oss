@@ -88,7 +88,7 @@ The renderer is exercised end-to-end by:
 - `tools/test_diff_pptx.py` (indirect; PPTX side compares against the
   same content.json the PDF reads).
 - The CLI smoke test: `python3 render.py --content
-  templates/consulting-serious/samples/content.json --output
+  templates/consulting-style-bold/samples/content.json --output
   /tmp/regression.pdf`. Should match `samples/sample.pdf` modulo the
   CreationDate.
 

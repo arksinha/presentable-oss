@@ -1,6 +1,6 @@
 """Plain-Python test harness for pptx_post_validator (P1-P11).
 
-Builds a real consulting-serious deck via the existing pipeline once, then
+Builds a real consulting-style-bold deck via the existing pipeline once, then
 mutates the deck's OOXML in memory to introduce specific failures and
 verifies each P-check catches them. This pattern follows
 test_pptx_byo_e2e.py (build a fixture, then exercise checks against it).
@@ -42,7 +42,7 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LIB = "consulting-serious"
+LIB = "consulting-style-bold"
 LIB_PATH = REPO_ROOT / "templates" / LIB
 SAMPLE_CONTENT = json.loads(
     (LIB_PATH / "samples" / "content.json").read_text(encoding="utf-8")
@@ -53,14 +53,15 @@ WORKDIR = Path(tempfile.mkdtemp(prefix="post_val_"))
 # =========================================================================
 # Build the fixture deck once. Every P-check probes against this baseline.
 # =========================================================================
-print("Setup — build a real consulting-serious deck:")
+print("Setup — build a real consulting-style-bold deck:")
 master_path = WORKDIR / "master.pptx"
 deck_path = WORKDIR / "deck.pptx"
 mb.build_master(LIB_PATH, master_path)
 for st in [
     "cover", "mandate-restatement", "workstream", "compare-2col",
-    "timeline", "cross-cutting-insight", "proof-grid", "stream-detail",
-    "section-break", "engagement-model", "phase-detail", "close",
+    "timeline", "cross-cutting-insight", "lead-with-aside", "proof-grid",
+    "stream-detail", "section-break", "engagement-model", "phase-detail",
+    "close",
 ]:
     # Load spec WITH overrides merged — that's what the CLI does, and
     # overrides flip several shapes from free-shapes to placeholders
@@ -204,8 +205,12 @@ check("P3 emits zero findings on a clean baseline",
 
 # Without the manifest, P3 falls back to strict mode (no allowlist).
 p3_strict = pv.check_p3(prs)
-check("P3 strict mode (no manifest) still catches literals",
-      len(p3_strict) >= 2)
+# consulting-style-bold maps every token in theme_mapping, so the clean
+# deck contains no literal-by-design hexes — strict mode therefore also
+# finds 0. The mutant-injection check below covers the "catches literals"
+# behavior with a synthetic literal.
+check("P3 strict mode finding count >= clean count",
+      len(p3_strict) >= len(p3_findings))
 
 # Mutate a layout to inject a fake srgbClr that does NOT match any manifest
 # token — verify the check still surfaces it.
@@ -246,12 +251,18 @@ new_finding = [f for f in p3_after if "DEADBE" in f["detail"]]
 check("P3 reports the injected hex value",  len(new_finding) == 1)
 
 # Verify literal-by-design helper: a token-absent-from-theme_mapping is
-# in the by-design set; a mapped token is not.
-by_design = pv._literal_by_design_hexes(manifest)
-check("P3 by-design hexes contain unmapped 'paper' token",
-      "f3f0ea" in by_design)
-check("P3 by-design hexes exclude mapped 'bg' token",
-      "fdfdfc" not in by_design)
+# in the by-design set; a mapped token is not. Use a synthetic manifest
+# so the assertion is library-independent (consulting-style-bold maps
+# every token, so its by-design set is empty).
+synthetic_manifest = {
+    "tokens": {"color": {"unmapped": "#ABCDEF", "mapped": "#123456"}},
+    "theme_mapping": {"accent1": {"from_token": "mapped"}},
+}
+by_design = pv._literal_by_design_hexes(synthetic_manifest)
+check("P3 by-design hexes contain unmapped token",
+      "abcdef" in by_design)
+check("P3 by-design hexes exclude mapped token",
+      "123456" not in by_design)
 
 
 # =========================================================================
